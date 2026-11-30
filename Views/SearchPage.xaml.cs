@@ -24,18 +24,11 @@ namespace Projekt_c4.Views
             {
                 // Pobierz użytkowników z Firebase oraz z lokalnej bazy (żeby działało nawet gdy FirebaseURL 404 testowo)
                 var cloudUsers = await App.FirebaseCloud.GetAllUsersAsync();
-                var localUsers = await App.Database.GetAllUsersAsync();
 
-                // Łączymy wyniki aby upewnić się, że widzimy też ludzi utworzonych offline
-                var mergedUsers = cloudUsers.Concat(localUsers)
-                    .GroupBy(u => u.Email)
-                    .Select(g => g.First()) // bierzemy unikalnych po e-mailu
-                    .ToList();
+                _allUsers = cloudUsers;
 
-                _allUsers = mergedUsers;
-
-                // Odfiltrowujemy siebie samego
-                _allUsers = _allUsers.Where(u => u.Id != MainViewModel.Instance.CurrentUserId).ToList();
+                // Odfiltrowujemy siebie samego ORAZ profile ustawione na prywatne
+                _allUsers = _allUsers.Where(u => u.Id != MainViewModel.Instance.CurrentUserId && !u.IsPrivate).ToList();
 
                 FilterUsers(UserSearchBar.Text);
             }
@@ -74,6 +67,26 @@ namespace Projekt_c4.Views
             if (e.Parameter is User selectedUser)
             {
                 await Navigation.PushModalAsync(new OtherUserProfilePage(selectedUser));
+            }
+        }
+
+        private async void OnAddFriendTapped(object sender, TappedEventArgs e)
+        {
+            if (e.Parameter is User targetUser)
+            {
+                int myId = MainViewModel.Instance.CurrentUserId;
+                if (myId == 0) return;
+
+                var newRequest = new FriendRequest
+                {
+                    SenderId = myId,
+                    ReceiverId = targetUser.Id,
+                    SenderName = MainViewModel.Instance.CurrentUserName,
+                    Status = "Pending"
+                };
+
+                await App.FirebaseCloud.SendFriendRequestAsync(newRequest);
+                await DisplayAlert("Wysłano", $"Wysłano zaproszenie do znajomych do: {targetUser.FullName}", "OK");
             }
         }
 

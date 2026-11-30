@@ -39,12 +39,18 @@
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'tizen'">6.5</SupportedOSPlatformVersion>
 	</PropertyGroup>
 
+	<!-- WYŁĄCZENIE TRIMMOWANIA W WERSJI RELEASE, ŻEBY SQLITE I FIREBASE DZIAŁAŁY NA INNYCH TELEFONACH -->
+	<PropertyGroup Condition="'$(Configuration)' == 'Release'">
+		<PublishTrimmed>false</PublishTrimmed>
+		<RunAOTCompilation>false</RunAOTCompilation>
+	</PropertyGroup>
+
 	<ItemGroup>
-		<!-- App Icon -->
-		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\logo_xd.svg" Color="#16181F" />
+		<!-- App Icon (Nowa nazwa pliku by zresetować pamięć launchera Androida!) -->
+		<MauiIcon Include="Resources\AppIcon\runnnericon.svg" Color="#16181F" />
 
 		<!-- Splash Screen -->
-		<MauiSplashScreen Include="Resources\AppIcon\logo_xd.svg" Color="#16181F" BaseSize="128,128" />
+		<MauiSplashScreen Include="Resources\AppIcon\runnnericon.svg" Color="#16181F" BaseSize="128,128" />
 
 		<!-- Images -->
 		<MauiImage Include="Resources\Images\*" />

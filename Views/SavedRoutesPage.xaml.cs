@@ -43,11 +43,8 @@ namespace Projekt_c4.Views
                 {
                     workoutToEdit.Title = newTitle;
 
-                    // Zapisanie nowej nazwy w bazie danych
-                    await App.Database.SaveWorkoutAsync(workoutToEdit);
-
-                    // Jeśli chcesz, można tu także dodać wysłanie zmian do FirebaseCloud:
-                    // _ = App.FirebaseCloud.PushWorkoutAsync(workoutToEdit);
+                    // Zapisanie nowej nazwy w chmurze
+                    _ = App.FirebaseCloud.PushWorkoutAsync(workoutToEdit);
 
                     // Odświeżenie listy z widokiem (wyciąga najnowsze dane z powrotem z bazy)
                     await ViewModels.MainViewModel.Instance.LoadWorkoutsAsync();

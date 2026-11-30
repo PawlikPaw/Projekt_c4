@@ -44,11 +44,33 @@ namespace Projekt_c4.ViewModels
                 OnPropertyChanged();
                 OnPropertyChanged(nameof(HasProfileImage));
                 OnPropertyChanged(nameof(HasNoProfileImage));
+                OnPropertyChanged(nameof(ProfileImageSource));
             }
         }
 
         public bool HasProfileImage => !string.IsNullOrEmpty(ProfileImagePath);
         public bool HasNoProfileImage => string.IsNullOrEmpty(ProfileImagePath);
+
+        public ImageSource? ProfileImageSource
+        {
+            get
+            {
+                if (string.IsNullOrEmpty(ProfileImagePath))
+                    return null;
+
+                if (ProfileImagePath.Length > 200)
+                {
+                    try
+                    {
+                        byte[] imageBytes = Convert.FromBase64String(ProfileImagePath);
+                        return ImageSource.FromStream(() => new System.IO.MemoryStream(imageBytes));
+                    }
+                    catch { return null; }
+                }
+
+                return ImageSource.FromFile(ProfileImagePath);
+            }
+        }
 
         private int _currentUserId;
         public int CurrentUserId
@@ -122,48 +144,19 @@ namespace Projekt_c4.ViewModels
                 return;
             }
 
-            var user = await App.Database.GetUserByIdAsync(CurrentUserId);
+            var user = await App.FirebaseCloud.GetUserByIdAsync(CurrentUserId);
             if (user != null)
             {
                 ProfileImagePath = user.ProfileImagePath;
             }
 
-            // --- 1. Zaciągnij lokalnie offline (SQLite) ---
-            var dbWorkouts = await App.Database.GetWorkoutsAsync(CurrentUserId);
-
-            // --- 2. Synchronizuj nowości z chmurą (Firebase) ---
+            // Pociągnij od razu z chmury (Firebase)
             var cloudWorkouts = await App.FirebaseCloud.PullWorkoutsAsync(CurrentUserId);
-
-            // Prosty mechanizm merge'owania (łączenia): Dodajemy z chmury to, czego nam brakuje
-            foreach (var cloudWorkout in cloudWorkouts)
-            {
-                // Unikaj duplikatów po tytule i dystansie
-                if (!dbWorkouts.Any(w => w.Date.ToString() == cloudWorkout.Date.ToString() && w.DistanceKm == cloudWorkout.DistanceKm))
-                {
-                    await App.Database.SaveWorkoutAsync(cloudWorkout);
-                    dbWorkouts.Add(cloudWorkout);
-                }
-            }
-
-            // Wypchnij do chmury (Firebase) te treningi, które są u nas lokalnie, a których chmura jeszcze nie zna
-            foreach (var localWorkout in dbWorkouts)
-            {
-                if (!cloudWorkouts.Any(w => w.Date.ToString() == localWorkout.Date.ToString() && w.DistanceKm == localWorkout.DistanceKm))
-                {
-                    _ = App.FirebaseCloud.PushWorkoutAsync(localWorkout);
-                }
-            }
-
-            // Jeśli konto istnieje, a jakimś cudem nie ma go na Firebase, naprawiamy to na żywo
-            if (user != null)
-            {
-                _ = App.FirebaseCloud.UpdateUserAsync(user);
-            }
 
             // Odśwież i wyświetl wszystko!
             Workouts.Clear();
             int stepsSum = 0;
-            foreach (var workout in dbWorkouts.OrderByDescending(w => w.Date))
+            foreach (var workout in cloudWorkouts.OrderByDescending(w => w.Date))
             {
                 Workouts.Add(workout);
                 stepsSum += (int)(workout.DistanceKm * 1300);
@@ -175,13 +168,13 @@ namespace Projekt_c4.ViewModels
         {
             if (workout == null) return;
 
-            // Usuń z lokalnej bazy
-            await App.Database.DeleteWorkoutAsync(workout);
+            // Usuń z bazy Firebase
+            await App.FirebaseCloud.DeleteWorkoutAsync(workout);
 
             // Usuń z widoku
             Workouts.Remove(workout);
 
-            // W przyszłości można dodać: await App.FirebaseCloud.DeleteWorkoutAsync(workout.Id);
+            TotalSteps -= (int)(workout.DistanceKm * 1300);
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;

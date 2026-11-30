@@ -4,10 +4,10 @@
              xmlns:viewmodels="clr-namespace:Projekt_c4.ViewModels"
              x:Class="Projekt_c4.Views.SavedRoutesPage"
              Shell.NavBarIsVisible="False"
-             BackgroundColor="#16181F">
+             BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#16181F}">
 
     <Grid RowDefinitions="Auto, *">
-        <Label Grid.Row="0" Text="Zapisane Trasy" FontSize="26" FontAttributes="Bold" TextColor="White" Margin="20,40,20,10"/>
+        <Label Grid.Row="0" Text="Zapisane Trasy" FontSize="26" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}" Margin="20,40,20,10"/>
 
         <!-- Wyleciało zbugowane SelectionMode z CollectionView. Celowanie naprawione przez rzucenie twardego Click-targetu na całą ramkę (Frame)! -->
         <CollectionView Grid.Row="1" ItemsSource="{Binding Workouts}" Margin="20,0,20,0" IsVisible="{Binding IsLoggedIn}">
@@ -15,16 +15,16 @@
             <CollectionView.EmptyView>
                 <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="15" Margin="0,100,0,0">
                     <Label Text="🏃‍♂️💨" FontSize="60" HorizontalOptions="Center" />
-                    <Label Text="Brak zapisanych tras!" FontSize="22" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" />
-                    <Label Text="Zrób swój pierwszy krok i zacznij biegać." FontSize="14" TextColor="#888" HorizontalOptions="Center" HorizontalTextAlignment="Center" Margin="20,0"/>
+                    <Label Text="Brak zapisanych tras!" FontSize="22" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}" HorizontalOptions="Center" />
+                    <Label Text="Zrób swój pierwszy krok i zacznij biegać." FontSize="14" TextColor="{AppThemeBinding Light=#666, Dark=#888}" HorizontalOptions="Center" HorizontalTextAlignment="Center" Margin="20,0"/>
                 </VerticalStackLayout>
             </CollectionView.EmptyView>
 
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <Frame Margin="0,5,0,10" Padding="20" CornerRadius="15" BackgroundColor="#1A1D24" BorderColor="Transparent">
+                    <Frame Margin="0,5,0,10" Padding="20" CornerRadius="15" BackgroundColor="{AppThemeBinding Light=#E0E0E0, Dark=#1A1D24}" BorderColor="Transparent">
                         <Grid ColumnDefinitions="*, Auto, Auto, Auto">
-                            <Label Grid.Column="0" Text="{Binding Title}" FontSize="18" FontAttributes="Bold" TextColor="White" VerticalOptions="Center"/>
+                            <Label Grid.Column="0" Text="{Binding Title}" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}" VerticalOptions="Center"/>
                             <Label Grid.Column="1" Text="✏️" FontSize="18" VerticalOptions="Center" Margin="0,0,15,0" TextColor="#FFB300">
                                 <Label.GestureRecognizers>
                                     <TapGestureRecognizer Tapped="OnEditTapped" CommandParameter="{Binding .}" />
@@ -49,8 +49,8 @@
         <!-- WIDOK DLA NIEZALOGOWANYCH -->
         <VerticalStackLayout Grid.Row="1" HorizontalOptions="Center" VerticalOptions="Center" Spacing="15" Margin="0,0,0,100" IsVisible="{Binding IsNotLoggedIn}">
             <Label Text="🔒" FontSize="60" HorizontalOptions="Center" />
-            <Label Text="Musisz się zalogować" FontSize="22" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" />
-            <Label Text="Zaloguj się, aby zapisywać i przeglądać swoje biegi." FontSize="14" TextColor="#888" HorizontalOptions="Center" HorizontalTextAlignment="Center" Margin="20,0"/>
+            <Label Text="Musisz się zalogować" FontSize="22" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}" HorizontalOptions="Center" />
+            <Label Text="Zaloguj się, aby zapisywać i przeglądać swoje biegi." FontSize="14" TextColor="{AppThemeBinding Light=#666, Dark=#888}" HorizontalOptions="Center" HorizontalTextAlignment="Center" Margin="20,0"/>
             <Button Text="PRZEJDŹ DO LOGOWANIA" CornerRadius="25" HeightRequest="50" BackgroundColor="#00E676" TextColor="Black" FontAttributes="Bold" FontSize="14" Clicked="OnGoToLoginClicked" Margin="0,15,0,0" WidthRequest="250"/>
         </VerticalStackLayout>
     </Grid>

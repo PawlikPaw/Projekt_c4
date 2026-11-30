@@ -108,9 +108,23 @@ namespace Projekt_c4.Views
             }
         }
 
+        protected override void OnNavigatedTo(NavigatedToEventArgs args)
+        {
+            base.OnNavigatedTo(args);
+
+            // W MAUI OnAppearing czasem nie włącza się na zakładkach, używamy OnNavigatedTo!
+            stepGoal = Microsoft.Maui.Storage.Preferences.Default.Get("DailyStepGoal", 10000);
+            StepGoalLabel.Text = stepGoal.ToString("N0");
+        }
+
         protected override async void OnAppearing()
         {
             base.OnAppearing();
+
+            // Ładowanie zaktualizowanego celu kroków za każdym wejściem
+            stepGoal = Microsoft.Maui.Storage.Preferences.Default.Get("DailyStepGoal", 10000);
+            StepGoalLabel.Text = stepGoal.ToString("N0");
+
             await RequestLocationPermission();
 
             // Zawsze uruchamiaj lokalizację gdy jesteśmy na ekranie, by gracz widział gdzie jest przed startem!
@@ -389,10 +403,8 @@ namespace Projekt_c4.Views
 
             ResetUI();
 
-            App.Database.SaveWorkoutAsync(newWorkout).ContinueWith(t =>
+            App.FirebaseCloud.PushWorkoutAsync(newWorkout).ContinueWith(t =>
             {
-                _ = App.FirebaseCloud.PushWorkoutAsync(newWorkout);
-
                 if (ViewModels.MainViewModel.Instance != null)
                 {
                     MainThread.BeginInvokeOnMainThread(async () =>

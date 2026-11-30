@@ -1,5 +1,10 @@
 using System;
+using System.IO;
 using Microsoft.Maui.Controls;
+using Microsoft.Maui.Graphics;
+#if ANDROID || IOS || MACCATALYST || WINDOWS
+using Microsoft.Maui.Graphics.Platform;
+#endif
 using Projekt_c4.Models;
 using Projekt_c4.ViewModels;
 using Plugin.Fingerprint;
@@ -10,6 +15,9 @@ namespace Projekt_c4.Views
     public partial class SettingsPage : ContentPage
     {
         private User _currentUser = null!;
+
+        private string _oldEmail = string.Empty;
+        private string _oldPassword = string.Empty;
 
         public SettingsPage()
         {
@@ -23,23 +31,40 @@ namespace Projekt_c4.Views
             int userId = MainViewModel.Instance.CurrentUserId;
             if (userId > 0)
             {
-                _currentUser = await App.Database.GetUserByIdAsync(userId);
+                _currentUser = await App.FirebaseCloud.GetUserByIdAsync(userId);
                 if (_currentUser != null)
                 {
                     FirstNameEntry.Text = _currentUser.FirstName;
                     LastNameEntry.Text = _currentUser.LastName;
                     EmailEntry.Text = _currentUser.Email;
                     UseBiometricsCheckbox.IsChecked = _currentUser.UseBiometrics;
+                    IsPrivateCheckbox.IsChecked = _currentUser.IsPrivate;
+
+                    _oldEmail = _currentUser.Email;
+                    _oldPassword = _currentUser.PasswordHash;
 
                     if (!string.IsNullOrEmpty(_currentUser.ProfileImagePath))
                     {
-                        ProfileImage.Source = _currentUser.ProfileImagePath;
+                        if (_currentUser.ProfileImagePath.Length > 200)
+                        {
+                            // Ładowanie obrazka z Base64 (Firebase)
+                            byte[] imageBytes = Convert.FromBase64String(_currentUser.ProfileImagePath);
+                            ProfileImage.Source = ImageSource.FromStream(() => new MemoryStream(imageBytes));
+                        }
+                        else
+                        {
+                            ProfileImage.Source = _currentUser.ProfileImagePath;
+                        }
+
                         ProfileImage.IsVisible = true;
                         ProfileEmoji.IsVisible = false;
                         ProfileDarkOverlay.IsVisible = true;
                     }
                 }
             }
+
+            // Inicjalizacja motywu
+            ThemeSwitch.IsToggled = Application.Current?.UserAppTheme == AppTheme.Light;
 
             int stepGoal = Microsoft.Maui.Storage.Preferences.Default.Get("DailyStepGoal", 10000);
             StepGoalDisplay.Text = stepGoal.ToString("N0");
@@ -55,9 +80,11 @@ namespace Projekt_c4.Views
         private void OnCloseStepGoalOverlayTapped(object sender, EventArgs e)
         {
             StepGoalOverlay.IsVisible = false;
-            if (int.TryParse(StepGoalEntry.Text, out int newGoal) && newGoal > 0)
+            string rawText = StepGoalEntry.Text?.Replace(" ", "").Replace(",", "") ?? "";
+            if (int.TryParse(rawText, out int newGoal) && newGoal > 0)
             {
                 StepGoalDisplay.Text = newGoal.ToString("N0");
+                StepGoalEntry.Text = newGoal.ToString(); // KRYTYCZNE DLA PÓŹNIEJSZEGO ODCZYTU
             }
         }
 
@@ -72,17 +99,34 @@ namespace Projekt_c4.Views
 
                 if (result != null && _currentUser != null)
                 {
-                    var stream = await result.OpenReadAsync();
+                    using var stream = await result.OpenReadAsync();
+                    using var memoryStream = new MemoryStream();
 
-                    // Zapisujemy wybraną ścieżkę do bazy użytkownika
-                    _currentUser.ProfileImagePath = result.FullPath;
-                    await App.Database.SaveUserAsync(_currentUser);
+#if ANDROID || IOS || MACCATALYST || WINDOWS
+                    Microsoft.Maui.Graphics.IImage image = Microsoft.Maui.Graphics.Platform.PlatformImage.FromStream(stream);
+                    if (image != null)
+                    {
+                        var newImage = image.Downsize(200, 200, true);
+                        newImage.Save(memoryStream, Microsoft.Maui.Graphics.ImageFormat.Jpeg, 0.7f);
+                    }
+                    else
+                    {
+                        await stream.CopyToAsync(memoryStream);
+                    }
+#else
+                    await stream.CopyToAsync(memoryStream);
+#endif
+                    byte[] imageBytes = memoryStream.ToArray();
+                    string base64String = Convert.ToBase64String(imageBytes);
+
+                    _currentUser.ProfileImagePath = base64String;
+                    await App.FirebaseCloud.UpdateUserAsync(_currentUser);
 
                     // Aktualizacja ViewModelu od razu
-                    MainViewModel.Instance.ProfileImagePath = result.FullPath;
+                    MainViewModel.Instance.ProfileImagePath = base64String;
 
                     // Aktualizacja obecnego okna Settings
-                    ProfileImage.Source = result.FullPath;
+                    ProfileImage.Source = ImageSource.FromStream(() => new MemoryStream(imageBytes));
                     ProfileImage.IsVisible = true;
                     ProfileEmoji.IsVisible = false;
                     ProfileDarkOverlay.IsVisible = true;
@@ -99,6 +143,14 @@ namespace Projekt_c4.Views
             await Navigation.PopModalAsync();
         }
 
+        private void OnThemeSwitchToggled(object sender, ToggledEventArgs e)
+        {
+            if (Application.Current != null)
+            {
+                Application.Current.UserAppTheme = e.Value ? AppTheme.Light : AppTheme.Dark;
+            }
+        }
+
         private async void OnSaveClicked(object sender, EventArgs e)
         {
             if (_currentUser == null) return;
@@ -107,50 +159,61 @@ namespace Projekt_c4.Views
             _currentUser.FirstName = FirstNameEntry.Text?.Trim() ?? "";
             _currentUser.LastName = LastNameEntry.Text?.Trim() ?? "";
             _currentUser.Email = EmailEntry.Text?.Trim() ?? "";
+            _currentUser.IsPrivate = IsPrivateCheckbox.IsChecked;
+
+            bool credentialsChanged = (_currentUser.Email != _oldEmail);
 
             // Zapis hasła
             if (!string.IsNullOrWhiteSpace(PasswordEntry.Text))
             {
                 _currentUser.PasswordHash = PasswordEntry.Text;
+                credentialsChanged = true;
             }
 
             // Obsługa biometrii
-            if (UseBiometricsCheckbox.IsChecked && !_currentUser.UseBiometrics)
+            if (UseBiometricsCheckbox.IsChecked)
             {
-                var request = new AuthenticationRequestConfiguration("Uwierzytelnianie", "Przyłóż palec, aby powiązać odcisk z kontem.");
-                var result = await CrossFingerprint.Current.AuthenticateAsync(request);
+                // Jeśli biometria jest włączana PO RAZ PIERWSZY lub ZMIENIONO DANE LOGOWANIA
+                if (!_currentUser.UseBiometrics || credentialsChanged)
+                {
+                    var request = new AuthenticationRequestConfiguration("Uwierzytelnianie", "Przyłóż palec, aby powiązać odcisk z nowymi danymi.");
+                    var result = await CrossFingerprint.Current.AuthenticateAsync(request);
 
-                if (result.Authenticated)
-                {
-                    _currentUser.UseBiometrics = true;
-                    Microsoft.Maui.Storage.Preferences.Default.Set("BiometricUserEmail", _currentUser.Email);
-                    Microsoft.Maui.Storage.Preferences.Default.Set("BiometricUserPassword", _currentUser.PasswordHash);
-                }
-                else
-                {
-                    UseBiometricsCheckbox.IsChecked = false;
-                    await DisplayAlert("Błąd", "Nie udało się przypisać odcisku palca.", "OK");
+                    if (result.Authenticated)
+                    {
+                        _currentUser.UseBiometrics = true;
+                        Microsoft.Maui.Storage.Preferences.Default.Set("BiometricUserEmail", _currentUser.Email);
+                        Microsoft.Maui.Storage.Preferences.Default.Set("BiometricUserPassword", _currentUser.PasswordHash);
+                    }
+                    else
+                    {
+                        UseBiometricsCheckbox.IsChecked = false;
+                        _currentUser.UseBiometrics = false;
+                        await DisplayAlert("Uwaga", "Nie udało się przypisać odcisku palca. Ustawienie cofnięto.", "OK");
+                        return; // Blokujemy zapis, jeśli autoryzacja się nie powiodła
+                    }
                 }
             }
-            else if (!UseBiometricsCheckbox.IsChecked)
+            else
             {
                 _currentUser.UseBiometrics = false;
                 Microsoft.Maui.Storage.Preferences.Default.Remove("BiometricUserEmail");
                 Microsoft.Maui.Storage.Preferences.Default.Remove("BiometricUserPassword");
             }
 
-            await App.Database.SaveUserAsync(_currentUser);
-
             // Wysyłamy zmianę danych do Chmury (Firebase)
-            _ = App.FirebaseCloud.UpdateUserAsync(_currentUser);
+            await App.FirebaseCloud.UpdateUserAsync(_currentUser);
 
             MainViewModel.Instance.CurrentUserName = _currentUser.FirstName;
             Microsoft.Maui.Storage.Preferences.Default.Set("CurrentUserName", _currentUser.FirstName);
 
             // Zapis celu biegowego
-            if (int.TryParse(StepGoalEntry.Text, out int newGoal) && newGoal > 0)
+            string rawGoal = StepGoalEntry.Text?.Replace(" ", "").Replace(",", "") ?? "";
+            if (int.TryParse(rawGoal, out int newGoal) && newGoal > 0)
             {
                 Microsoft.Maui.Storage.Preferences.Default.Set("DailyStepGoal", newGoal);
+                // "Ręczne" wywołanie zmiany wewnątrz działającego ViewModelu aby apka zauważyła natychmiast
+                MainViewModel.Instance.TotalSteps = MainViewModel.Instance.TotalSteps;
             }
 
             await DisplayAlert("Sukces", "Twoje ustawienia zostały zaktualizowane.", "OK");
@@ -183,13 +246,9 @@ namespace Projekt_c4.Views
                 return;
             }
 
-            // Usunięcie z bazy lokalnej
-            await App.Database.DeleteWorkoutsByUserIdAsync(_currentUser.Id);
-            await App.Database.DeleteUserAsync(_currentUser);
-
-            // Usunięcie z bazy Firebase (w tle, bez blokowania GUI)
-            _ = App.FirebaseCloud.DeleteUserWorkoutsAsync(_currentUser.Id);
-            _ = App.FirebaseCloud.DeleteUserAsync(_currentUser.Id);
+            // Usunięcie z bazy Firebase
+            await App.FirebaseCloud.DeleteUserWorkoutsAsync(_currentUser.Id);
+            await App.FirebaseCloud.DeleteUserAsync(_currentUser.Id);
 
             // Całkowite czyszczenie sesji i pamięci telefonu
             Microsoft.Maui.Storage.Preferences.Default.Remove("CurrentUserId");

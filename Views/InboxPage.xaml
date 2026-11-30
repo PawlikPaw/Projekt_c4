@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:Projekt_c4.ViewModels"
+             x:Class="Projekt_c4.Views.InboxPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#16181F}">
+
+    <ContentPage.BindingContext>
+        <viewmodels:MainViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto, *">
+        <Label Grid.Row="0" Text="Skrzynka odbiorcza" FontSize="26" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}" Margin="20,40,20,10"/>
+
+        <!-- WIDOK ZALOGOWANY -->
+        <Grid Grid.Row="1" IsVisible="{Binding IsLoggedIn}">
+            <CollectionView x:Name="RequestsCollectionView" Margin="20,10,20,0">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="15" Margin="0,50,0,0">
+                        <Label Text="📭" FontSize="60" HorizontalOptions="Center" />
+                        <Label Text="Brak nowych zaproszeń" FontSize="20" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}" HorizontalOptions="Center" />
+                        <Label Text="Zaproszenia do znajomych pojawią się tutaj." FontSize="14" TextColor="{AppThemeBinding Light=#666, Dark=#888}" HorizontalOptions="Center" HorizontalTextAlignment="Center" Margin="20,0"/>
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="0,5,0,10" Padding="15" CornerRadius="15" BackgroundColor="{AppThemeBinding Light=#E0E0E0, Dark=#1A1D24}" BorderColor="Transparent">
+                            <Grid ColumnDefinitions="*, Auto, Auto">
+                                <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                                    <Label Text="{Binding SenderName}" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                                    <Label Text="chce zostać Twoim znajomym!" TextColor="{AppThemeBinding Light=#666, Dark=#888}" FontSize="12" Margin="0,3,0,0"/>
+                                </VerticalStackLayout>
+
+                                <Label Grid.Column="1" Text="✔️" FontSize="26" VerticalOptions="Center" Margin="0,0,15,0">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnAcceptTapped" CommandParameter="{Binding .}" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+
+                                <Label Grid.Column="2" Text="❌" FontSize="26" VerticalOptions="Center" TextColor="#FF5252">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnRejectTapped" CommandParameter="{Binding .}" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+
+        <!-- WIDOK DLA NIEZALOGOWANYCH -->
+        <VerticalStackLayout Grid.Row="1" HorizontalOptions="Center" VerticalOptions="Center" Spacing="15" Margin="0,0,0,100" IsVisible="{Binding IsNotLoggedIn}">
+            <Label Text="🔒" FontSize="60" HorizontalOptions="Center" />
+            <Label Text="Musisz się zalogować" FontSize="22" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}" HorizontalOptions="Center" />
+            <Label Text="Zaloguj się, aby sprawdzać skrzynkę." FontSize="14" TextColor="{AppThemeBinding Light=#666, Dark=#888}" HorizontalOptions="Center" HorizontalTextAlignment="Center" Margin="20,0"/>
+            <Button Text="PRZEJDŹ DO LOGOWANIA" CornerRadius="25" HeightRequest="50" BackgroundColor="#00E676" TextColor="Black" FontAttributes="Bold" FontSize="14" Clicked="OnGoToLoginClicked" Margin="0,15,0,0" WidthRequest="250"/>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

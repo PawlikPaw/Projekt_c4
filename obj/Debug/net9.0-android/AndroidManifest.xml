@@ -15,7 +15,7 @@
   <uses-permission android:name="android.permission.USE_FINGERPRINT" />
   <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
   <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-  <application android:allowBackup="true" android:icon="@mipmap/appicon" android:roundIcon="@mipmap/appicon_round" android:supportsRtl="true" android:name="crc64843dd1bb685f84d5.MainApplication" android:label="Runnner" android:debuggable="true" android:extractNativeLibs="true">
+  <application android:allowBackup="true" android:icon="@mipmap/runnnericon" android:roundIcon="@mipmap/runnnericon_round" android:supportsRtl="true" android:name="crc64843dd1bb685f84d5.MainApplication" android:label="Runnner" android:debuggable="true" android:extractNativeLibs="true">
     <!-- TUTAJ MUSISZ WKLEIĆ SWÓJ KLUCZ GOOGLE MAPS API ABY WIDZIEĆ ULICE -->
     <meta-data android:name="com.google.android.geo.API_KEY" android:value="AIzaSyAaUOsTLWEoZ0oYF4WP4VOX4ifFZ7RiMm4" />
     <uses-library android:name="org.apache.http.legacy" android:required="false" />

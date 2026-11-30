@@ -4,7 +4,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:Projekt_c4.Views"
-    Shell.TabBarBackgroundColor="#16181F"
+    Shell.TabBarBackgroundColor="{AppThemeBinding Light=White, Dark=#16181F}"
     Shell.TabBarTitleColor="#00E676"
     Shell.TabBarUnselectedColor="#555555"
     Shell.TabBarForegroundColor="#00E676"
@@ -26,7 +26,12 @@
             <ShellContent ContentTemplate="{DataTemplate views:SearchPage}" />
         </Tab>
 
-        <!-- ZAKŁADKA 4: PROFIL / HISTORIA (DAWNY MAINPAGE) -->
+        <!-- ZAKŁADKA 4: SKRZYNKA ODBIORCZA -->
+        <Tab x:Name="InboxTab" Route="InboxTab" Title="Skrzynka" Icon="skrzynkainactive.png">
+            <ShellContent ContentTemplate="{DataTemplate views:InboxPage}" />
+        </Tab>
+
+        <!-- ZAKŁADKA 5: PROFIL / HISTORIA (DAWNY MAINPAGE) -->
         <Tab x:Name="ProfileTab" Route="ProfileTab" Title="Profil" Icon="profileinactive.png">
             <ShellContent ContentTemplate="{DataTemplate views:MainPage}" />
         </Tab>

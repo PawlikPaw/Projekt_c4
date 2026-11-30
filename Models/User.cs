@@ -1,29 +1,54 @@
-using SQLite;
+using System;
+using System.IO;
+using Microsoft.Maui.Controls;
+using Newtonsoft.Json;
 
 namespace Projekt_c4.Models
 {
     public class User
     {
-        [PrimaryKey]
         public int Id { get; set; }
 
         public string FirstName { get; set; } = string.Empty;
         public string LastName { get; set; } = string.Empty;
 
-        [Unique]
         public string Email { get; set; } = string.Empty;
 
         public string PasswordHash { get; set; } = string.Empty;
 
         public bool UseBiometrics { get; set; } = false;
 
+        public bool IsPrivate { get; set; } = false;
+
         public string ProfileImagePath { get; set; } = string.Empty;
 
-        [Ignore]
+        [JsonIgnore]
         public string FullName => $"{FirstName} {LastName}".Trim();
-        [Ignore]
+        [JsonIgnore]
         public bool HasProfileImage => !string.IsNullOrEmpty(ProfileImagePath);
-        [Ignore]
+        [JsonIgnore]
         public bool HasNoProfileImage => string.IsNullOrEmpty(ProfileImagePath);
+
+        [JsonIgnore]
+        public ImageSource? ProfileImageSource
+        {
+            get
+            {
+                if (string.IsNullOrEmpty(ProfileImagePath))
+                    return null;
+
+                if (ProfileImagePath.Length > 200)
+                {
+                    try
+                    {
+                        byte[] imageBytes = Convert.FromBase64String(ProfileImagePath);
+                        return ImageSource.FromStream(() => new MemoryStream(imageBytes));
+                    }
+                    catch { return null; }
+                }
+
+                return ImageSource.FromFile(ProfileImagePath);
+            }
+        }
     }
 }

@@ -67,29 +67,7 @@ namespace Projekt_c4.Views
             }
 
             // Próba zalogowania i znalezienia gościa przez internet z chmury
-            var cloudUser = await App.FirebaseCloud.LoginUserAsync(email, password);
-            User? user = cloudUser;
-
-            if (user != null)
-            {
-                // Konto istnieje w chmurze! Sprawdzamy czy mamy je już u nas, jeśli to np. świeży telefon
-                var localCheck = await App.Database.GetUserByIdAsync(user.Id);
-                if (localCheck == null)
-                    await App.Database.SaveUserAsync(user);
-                else
-                {
-                    // Uaktualniamy lokalne dane (np. ktoś zmienił awatar na innym urządzeniu)
-                    localCheck.FirstName = user.FirstName;
-                    localCheck.LastName = user.LastName;
-                    localCheck.ProfileImagePath = user.ProfileImagePath;
-                    await App.Database.SaveUserAsync(localCheck);
-                }
-            }
-            else
-            {
-                // Jak nie ma neta albo usterka - polegamy w 100% na starym dobrym, zapisanym offline SQLite!
-                user = await App.Database.GetUserAsync(email, password);
-            }
+            var user = await App.FirebaseCloud.LoginUserAsync(email, password);
 
             if (user != null)
             {
@@ -128,6 +106,11 @@ namespace Projekt_c4.Views
         private async void OnSettingsTapped(object sender, EventArgs e)
         {
             await Navigation.PushModalAsync(new SettingsPage());
+        }
+
+        private async void OnFriendsTapped(object sender, EventArgs e)
+        {
+            await Navigation.PushModalAsync(new FriendsPage());
         }
 
         private void OnShowLoginClicked(object sender, EventArgs e)
@@ -237,8 +220,7 @@ namespace Projekt_c4.Views
             }
 
             var existingCloudUser = await App.FirebaseCloud.GetUserByEmailAsync(email);
-            var existingLocalUser = await App.Database.GetUserByEmailAsync(email);
-            if (existingLocalUser != null || existingCloudUser != null)
+            if (existingCloudUser != null)
             {
                 RegisterErrorLabel.Text = "Konto z tym adresem już istnieje!";
                 RegisterErrorLabel.IsVisible = true;
@@ -247,7 +229,7 @@ namespace Projekt_c4.Views
             {
                 var newUser = new User
                 {
-                    Id = Math.Abs(Guid.NewGuid().GetHashCode()), // Ręcznie generujemy globalne ID dla spójności
+                    Id = Math.Abs(Guid.NewGuid().GetHashCode()), // Ręcznie generujemy losowe ID dla nowej chmury
                     FirstName = firstName,
                     LastName = lastName,
                     Email = email,
@@ -255,12 +237,11 @@ namespace Projekt_c4.Views
                     UseBiometrics = UseBiometricsCheckbox.IsChecked
                 };
 
-                // Zapisujemy od razu w obu miejscach używając tego samego globalnego ID
-                await App.Database.SaveUserAsync(newUser);
-                _ = App.FirebaseCloud.RegisterUserAsync(newUser);
+                // Zapisujemy wprost do bazy sieciowej!
+                var registeredCloudUser = await App.FirebaseCloud.RegisterUserAsync(newUser);
 
                 // Jeżeli użytkownik zaznaczył chęć logowania palcem
-                if (newUser.UseBiometrics)
+                if (registeredCloudUser != null && registeredCloudUser.UseBiometrics)
                 {
                     // Weryfikacja biometryczna podczas samej rejestracji!
                     var request = new AuthenticationRequestConfiguration("Rejestracja", "Przyłóż palec, aby powiązać odcisk z nowym kontem.");
@@ -274,8 +255,8 @@ namespace Projekt_c4.Views
                     else
                     {
                         // Jeśli odrzucono lub się nie udało, wracamy do checkboxa na False (odłączono)
-                        newUser.UseBiometrics = false;
-                        await App.Database.SaveUserAsync(newUser);
+                        registeredCloudUser.UseBiometrics = false;
+                        _ = App.FirebaseCloud.UpdateUserAsync(registeredCloudUser);
                         await DisplayAlert("Uwaga", "Nie udało się przypisać odcisku palca. Konto założono klasycznie.", "OK");
                     }
                 }

@@ -10,8 +10,8 @@ namespace Projekt_c4.Services
 {
     public class FirebaseService
     {
-        // Publiczny, testowy projekt bazy danych Firebase - podmienisz go na swój własny w przyszłości!
-        private readonly string FirebaseUrl = "https://runnner-test-default-rtdb.europe-west1.firebasedatabase.app/";
+        // Publiczny, testowy projekt bazy danych Firebase
+        private readonly string FirebaseUrl = "https://aplikacja-1ced8-default-rtdb.europe-west1.firebasedatabase.app/";
         private FirebaseClient firebaseClient;
 
         public FirebaseService()
@@ -29,9 +29,25 @@ namespace Projekt_c4.Services
                 await firebaseClient
                     .Child("Workouts")
                     .Child(workout.UserId.ToString()) // Sortowanie folderów chmury po ID użytkownika!
-                    .PostAsync(workout);
+                    .Child(workout.Id) // Unikalne ID treningu
+                    .PutAsync(workout);
             }
             catch { /* Ignorujemy błędy, by nie crasHować aplikacji gdy jesteś offline (bieg w lesie) */ }
+        }
+
+        public async Task DeleteWorkoutAsync(Workout workout)
+        {
+            if (workout == null || workout.UserId == 0) return;
+
+            try
+            {
+                await firebaseClient
+                    .Child("Workouts")
+                    .Child(workout.UserId.ToString())
+                    .Child(workout.Id)
+                    .DeleteAsync();
+            }
+            catch { }
         }
 
         // METODA: PULL - zaciąganie historii biegów danego gracza z chmury po zalogowaniu na nowym telefonie!
@@ -62,6 +78,19 @@ namespace Projekt_c4.Services
                     .Child(user.Id.ToString())
                     .PutAsync(user);
 
+                return user;
+            }
+            catch { return null; }
+        }
+
+        public async Task<User?> GetUserByIdAsync(int id)
+        {
+            try
+            {
+                var user = await firebaseClient
+                    .Child("Users")
+                    .Child(id.ToString())
+                    .OnceSingleAsync<User>();
                 return user;
             }
             catch { return null; }
@@ -140,6 +169,66 @@ namespace Projekt_c4.Services
                     .DeleteAsync();
             }
             catch { }
+        }
+
+        // --- FUNKCJE ZNAJOMYCH (ZAPROSZENIA) ---
+        public async Task SendFriendRequestAsync(FriendRequest request)
+        {
+            try
+            {
+                await firebaseClient
+                    .Child("FriendRequests")
+                    .Child(request.Id)
+                    .PutAsync(request);
+            }
+            catch { }
+        }
+
+        public async Task<List<FriendRequest>> GetPendingRequestsAsync(int receiverId)
+        {
+            try
+            {
+                var reqs = await firebaseClient
+                    .Child("FriendRequests")
+                    .OnceAsync<FriendRequest>();
+
+                return reqs.Select(x => x.Object)
+                           .Where(r => r.ReceiverId == receiverId && r.Status == "Pending")
+                           .ToList();
+            }
+            catch { return new List<FriendRequest>(); }
+        }
+
+        public async Task UpdateFriendRequestAsync(FriendRequest request)
+        {
+            try
+            {
+                await firebaseClient
+                    .Child("FriendRequests")
+                    .Child(request.Id)
+                    .PutAsync(request);
+            }
+            catch { }
+        }
+
+        public async Task<List<User>> GetFriendsAsync(int myUserId)
+        {
+            try
+            {
+                var reqs = await firebaseClient
+                    .Child("FriendRequests")
+                    .OnceAsync<FriendRequest>();
+
+                var accepted = reqs.Select(x => x.Object)
+                                   .Where(r => r.Status == "Accepted" && (r.SenderId == myUserId || r.ReceiverId == myUserId))
+                                   .ToList();
+
+                var friendIds = accepted.Select(r => r.SenderId == myUserId ? r.ReceiverId : r.SenderId).Distinct().ToList();
+
+                var allUsers = await GetAllUsersAsync();
+                return allUsers.Where(u => friendIds.Contains(u.Id)).ToList();
+            }
+            catch { return new List<User>(); }
         }
     }
 }

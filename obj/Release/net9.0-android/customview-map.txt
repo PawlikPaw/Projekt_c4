@@ -2,8 +2,8 @@
 {urn:oasis:names:tc:xliff:document:1.2}g;/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Release/net9.0-android/lp/181/jl/res/values/values.xml
 @string/appbar_scrolling_view_behavior;/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Release/net9.0-android/lp/176/jl/res/layout/fragment_backstack.xml
 @string/appbar_scrolling_view_behavior;/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Release/net9.0-android/lp/176/jl/res/layout/navigationlayout.xml
-adaptive-icon;obj/Release/net9.0-android/resizetizer/r/mipmap-anydpi-v26/appicon_round.xml
-adaptive-icon;obj/Release/net9.0-android/resizetizer/r/mipmap-anydpi-v26/appicon.xml
+adaptive-icon;obj/Release/net9.0-android/resizetizer/r/mipmap-anydpi-v26/runnnericon_round.xml
+adaptive-icon;obj/Release/net9.0-android/resizetizer/r/mipmap-anydpi-v26/runnnericon.xml
 alpha;/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Release/net9.0-android/lp/174/jl/res/anim/enterfromleft.xml
 alpha;/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Release/net9.0-android/lp/174/jl/res/anim/exittoleft.xml
 alpha;/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Release/net9.0-android/lp/176/jl/res/anim/nav_default_enter_anim.xml
@@ -19,8 +19,8 @@ attr;/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Release/net9.0-android/l
 attr;/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Release/net9.0-android/lp/176/jl/res/values/attr.xml
 attr;/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Release/net9.0-android/lp/180/jl/res/values/values.xml
 attr;/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Release/net9.0-android/lp/182/jl/res/values/values.xml
-background;obj/Release/net9.0-android/resizetizer/r/mipmap-anydpi-v26/appicon_round.xml
-background;obj/Release/net9.0-android/resizetizer/r/mipmap-anydpi-v26/appicon.xml
+background;obj/Release/net9.0-android/resizetizer/r/mipmap-anydpi-v26/runnnericon_round.xml
+background;obj/Release/net9.0-android/resizetizer/r/mipmap-anydpi-v26/runnnericon.xml
 bitmap;/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Release/net9.0-android/lp/180/jl/res/drawable/common_google_signin_btn_icon_dark_normal.xml
 bitmap;/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Release/net9.0-android/lp/180/jl/res/drawable/common_google_signin_btn_icon_disabled.xml
 bitmap;/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Release/net9.0-android/lp/180/jl/res/drawable/common_google_signin_btn_icon_light_normal.xml
@@ -212,8 +212,8 @@ enum;/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Release/net9.0-android/l
 enum;/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Release/net9.0-android/lp/182/jl/res/values/values.xml
 external-cache-path;/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Release/net9.0-android/lp/177/jl/res/xml/microsoft_maui_essentials_fileprovider_file_paths.xml
 external-path;/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Release/net9.0-android/lp/177/jl/res/xml/microsoft_maui_essentials_fileprovider_file_paths.xml
-foreground;obj/Release/net9.0-android/resizetizer/r/mipmap-anydpi-v26/appicon_round.xml
-foreground;obj/Release/net9.0-android/resizetizer/r/mipmap-anydpi-v26/appicon.xml
+foreground;obj/Release/net9.0-android/resizetizer/r/mipmap-anydpi-v26/runnnericon_round.xml
+foreground;obj/Release/net9.0-android/resizetizer/r/mipmap-anydpi-v26/runnnericon.xml
 integer;/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Release/net9.0-android/lp/181/jl/res/values/values.xml
 item;/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Release/net9.0-android/lp/173/jl/res/values/styles.xml
 item;/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Release/net9.0-android/lp/176/jl/res/drawable/maui_splash.xml
@@ -249,8 +249,8 @@ layer-list;/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Release/net9.0-and
 layer-list;obj/Release/net9.0-android/resizetizer/sp/drawable-v31/maui_splash_image.xml
 layer-list;obj/Release/net9.0-android/resizetizer/sp/drawable/maui_splash_image.xml
 microsoft.maui.controls.platform.compatibility.ShellFlyoutLayout;/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Release/net9.0-android/lp/174/jl/res/layout/flyoutcontent.xml
-monochrome;obj/Release/net9.0-android/resizetizer/r/mipmap-anydpi-v26/appicon_round.xml
-monochrome;obj/Release/net9.0-android/resizetizer/r/mipmap-anydpi-v26/appicon.xml
+monochrome;obj/Release/net9.0-android/resizetizer/r/mipmap-anydpi-v26/runnnericon_round.xml
+monochrome;obj/Release/net9.0-android/resizetizer/r/mipmap-anydpi-v26/runnnericon.xml
 padding;/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Release/net9.0-android/lp/180/jl/res/drawable/common_google_signin_btn_icon_disabled.xml
 padding;/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Release/net9.0-android/lp/180/jl/res/drawable/common_google_signin_btn_text_disabled.xml
 paths;/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Release/net9.0-android/lp/177/jl/res/xml/microsoft_maui_essentials_fileprovider_file_paths.xml

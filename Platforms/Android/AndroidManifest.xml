@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application android:allowBackup="true" android:icon="@mipmap/appicon" android:roundIcon="@mipmap/appicon_round" android:supportsRtl="true">
+    <application android:allowBackup="true" android:icon="@mipmap/runnnericon" android:roundIcon="@mipmap/runnnericon_round" android:supportsRtl="true">
         <!-- TUTAJ MUSISZ WKLEIĆ SWÓJ KLUCZ GOOGLE MAPS API ABY WIDZIEĆ ULICE -->
         <meta-data android:name="com.google.android.geo.API_KEY" android:value="AIzaSyAaUOsTLWEoZ0oYF4WP4VOX4ifFZ7RiMm4" />
     </application>

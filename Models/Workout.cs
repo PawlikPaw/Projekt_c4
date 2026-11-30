@@ -1,16 +1,15 @@
 using System;
 using System.Collections.Generic;
 using Microsoft.Maui.Devices.Sensors;
-using SQLite;
 using System.Text.Json;
 using System.Linq;
+using Newtonsoft.Json;
 
 namespace Projekt_c4.Models
 {
     public class Workout
     {
-        [PrimaryKey, AutoIncrement]
-        public int Id { get; set; }
+        public string Id { get; set; } = Guid.NewGuid().ToString(); // Zamiana na String dla Firebase
 
         public int UserId { get; set; }
 
@@ -24,19 +23,19 @@ namespace Projekt_c4.Models
         public string RouteJson { get; set; } = string.Empty;
 
         // "Tymczasowa" właściwość, z której aplikacja pobiera gotowe punkty na mapę
-        [Ignore]
+        [JsonIgnore]
         public List<Location> Route
         {
             get
             {
                 if (string.IsNullOrEmpty(RouteJson)) return new List<Location>();
-                var points = JsonSerializer.Deserialize<List<RoutePoint>>(RouteJson);
+                var points = System.Text.Json.JsonSerializer.Deserialize<List<RoutePoint>>(RouteJson);
                 return points?.Select(p => new Location(p.Latitude, p.Longitude)).ToList() ?? new List<Location>();
             }
             set
             {
                 var points = value.Select(loc => new RoutePoint { Latitude = loc.Latitude, Longitude = loc.Longitude }).ToList();
-                RouteJson = JsonSerializer.Serialize(points);
+                RouteJson = System.Text.Json.JsonSerializer.Serialize(points);
             }
         }
     }

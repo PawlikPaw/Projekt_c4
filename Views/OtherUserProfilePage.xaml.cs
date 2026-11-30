@@ -20,17 +20,15 @@ namespace Projekt_c4.Views
 
             if (user.HasProfileImage)
             {
-                ProfileImage.Source = user.ProfileImagePath;
+                ProfileImage.Source = user.ProfileImageSource;
                 ProfileImage.IsVisible = true;
                 ProfileEmoji.IsVisible = false;
             }
 
-            // Pobierz historię z bazy lokalnej ORAZ z chmury (aby działało również na testowych profilach offline)
+            // Pobierz historię z chmury (Firebase)
             var cloudWorkouts = await App.FirebaseCloud.PullWorkoutsAsync(user.Id);
-            var localWorkouts = await App.Database.GetWorkoutsAsync(user.Id);
 
-            // Połącz trasy unikając duplikatów z Firebase
-            var allWorkouts = cloudWorkouts.Concat(localWorkouts)
+            var allWorkouts = cloudWorkouts
                 .GroupBy(w => new { w.Date, w.DistanceKm })
                 .Select(g => g.First())
                 .ToList();
