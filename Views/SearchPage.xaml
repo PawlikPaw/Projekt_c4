@@ -35,10 +35,7 @@
                             <Grid ColumnDefinitions="Auto, *, Auto, Auto">
                                 <!-- Zdjęcie profilowe lub emotka -->
                                 <Frame Grid.Column="0" WidthRequest="50" HeightRequest="50" CornerRadius="25" BackgroundColor="{AppThemeBinding Light=#E0E0E0, Dark=#222731}" Padding="0" HasShadow="False" BorderColor="Transparent" VerticalOptions="Center">
-                                    <Grid>
-                                        <Label Text="👤" IsVisible="{Binding HasNoProfileImage}" HorizontalOptions="Center" VerticalOptions="Center" FontSize="24"/>
-                                        <Image Source="{Binding ProfileImageSource}" IsVisible="{Binding HasProfileImage}" Aspect="AspectFill" />
-                                    </Grid>
+                                    <Image Source="{Binding ProfileImageSource}" Aspect="AspectFill" />
                                 </Frame>
 
                                 <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Margin="15,0,0,0">

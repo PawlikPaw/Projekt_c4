@@ -26,12 +26,11 @@
                         <TapGestureRecognizer Tapped="OnChangeProfilePictureTapped" />
                     </Border.GestureRecognizers>
                     <Grid>
-                        <Label x:Name="ProfileEmoji" Text="👤" HorizontalOptions="Center" VerticalOptions="Center" FontSize="50"/>
-                        <Image x:Name="ProfileImage" Aspect="AspectFill" IsVisible="False" />
+                        <Image x:Name="ProfileImage" Source="profileinactive.png" Aspect="AspectFill" />
 
-                        <!-- Półprzezroczysty hover tylko gdy jest wybrane zdjęcie! -->
-                        <BoxView x:Name="ProfileDarkOverlay" Color="#80000000" IsVisible="False" />
-                        <Label Text="Zmień" TextColor="White" FontAttributes="Bold" FontSize="12" HorizontalOptions="Center" VerticalOptions="Center" HorizontalTextAlignment="Center" />
+                        <!-- Lekko przyciemniona nakładka (25% czerni) -->
+                        <BoxView x:Name="ProfileDarkOverlay" Color="#40000000" IsVisible="True" />
+                        <Label Text="Zmień" TextColor="White" FontAttributes="Bold" FontSize="13" HorizontalOptions="Center" VerticalOptions="Center" HorizontalTextAlignment="Center" />
                     </Grid>
                 </Border>
 

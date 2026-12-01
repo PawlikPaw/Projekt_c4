@@ -30,24 +30,29 @@ namespace Projekt_c4.Models
         public bool HasNoProfileImage => string.IsNullOrEmpty(ProfileImagePath);
 
         [JsonIgnore]
-        public ImageSource? ProfileImageSource
+        public ImageSource ProfileImageSource
         {
             get
             {
                 if (string.IsNullOrEmpty(ProfileImagePath))
-                    return null;
+                    return ImageSource.FromFile("profileinactive.png");
 
-                if (ProfileImagePath.Length > 200)
+                // Obrazki Base64 mają > 500 znaków i nie zaczynają się od ścieżki plików "/"
+                if (ProfileImagePath.Length > 500 && !ProfileImagePath.StartsWith("/"))
                 {
                     try
                     {
                         byte[] imageBytes = Convert.FromBase64String(ProfileImagePath);
                         return ImageSource.FromStream(() => new MemoryStream(imageBytes));
                     }
-                    catch { return null; }
+                    catch
+                    {
+                        return ImageSource.FromFile("profileinactive.png");
+                    }
                 }
 
-                return ImageSource.FromFile(ProfileImagePath);
+                // Stare lokalne ścieżki z telefonów ignorujemy na rzecz domyślnego awatara
+                return ImageSource.FromFile("profileinactive.png");
             }
         }
     }

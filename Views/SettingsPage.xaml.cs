@@ -43,28 +43,16 @@ namespace Projekt_c4.Views
                     _oldEmail = _currentUser.Email;
                     _oldPassword = _currentUser.PasswordHash;
 
-                    if (!string.IsNullOrEmpty(_currentUser.ProfileImagePath))
-                    {
-                        if (_currentUser.ProfileImagePath.Length > 200)
-                        {
-                            // Ładowanie obrazka z Base64 (Firebase)
-                            byte[] imageBytes = Convert.FromBase64String(_currentUser.ProfileImagePath);
-                            ProfileImage.Source = ImageSource.FromStream(() => new MemoryStream(imageBytes));
-                        }
-                        else
-                        {
-                            ProfileImage.Source = _currentUser.ProfileImagePath;
-                        }
-
-                        ProfileImage.IsVisible = true;
-                        ProfileEmoji.IsVisible = false;
-                        ProfileDarkOverlay.IsVisible = true;
-                    }
+                    ProfileImage.Source = _currentUser.ProfileImageSource;
+                    ProfileDarkOverlay.IsVisible = true;
                 }
             }
 
             // Inicjalizacja motywu
-            ThemeSwitch.IsToggled = Application.Current?.UserAppTheme == AppTheme.Light;
+            ThemeSwitch.Toggled -= OnThemeSwitchToggled;
+            var activeTheme = Application.Current?.RequestedTheme ?? AppTheme.Dark;
+            ThemeSwitch.IsToggled = (activeTheme == AppTheme.Light);
+            ThemeSwitch.Toggled += OnThemeSwitchToggled;
 
             int stepGoal = Microsoft.Maui.Storage.Preferences.Default.Get("DailyStepGoal", 10000);
             StepGoalDisplay.Text = stepGoal.ToString("N0");
@@ -127,8 +115,6 @@ namespace Projekt_c4.Views
 
                     // Aktualizacja obecnego okna Settings
                     ProfileImage.Source = ImageSource.FromStream(() => new MemoryStream(imageBytes));
-                    ProfileImage.IsVisible = true;
-                    ProfileEmoji.IsVisible = false;
                     ProfileDarkOverlay.IsVisible = true;
                 }
             }

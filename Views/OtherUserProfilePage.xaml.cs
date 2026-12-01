@@ -17,13 +17,7 @@ namespace Projekt_c4.Views
         {
             UserNameLabel.Text = user.FullName;
             UserEmailLabel.Text = user.Email;
-
-            if (user.HasProfileImage)
-            {
-                ProfileImage.Source = user.ProfileImageSource;
-                ProfileImage.IsVisible = true;
-                ProfileEmoji.IsVisible = false;
-            }
+            ProfileImage.Source = user.ProfileImageSource;
 
             // Pobierz historię z chmury (Firebase)
             var cloudWorkouts = await App.FirebaseCloud.PullWorkoutsAsync(user.Id);
