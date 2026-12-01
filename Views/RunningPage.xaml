@@ -83,7 +83,7 @@
                             <!-- Dystans -->
                             <VerticalStackLayout Grid.Column="0">
                                 <Label x:Name="DistanceLabel" Text="00.00" FontSize="65" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}" />
-                                <Label Text="km" FontSize="24" FontAttributes="Bold" TextColor="#00E676" Margin="0,-15,0,0" />
+                                <Label Text="km" FontSize="24" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#555555, Dark=#00E676}" Margin="0,-15,0,0" />
                             </VerticalStackLayout>
 
                             <!-- Czas i Tempo -->
@@ -110,7 +110,7 @@
 
                                 <VerticalStackLayout Grid.Column="2" VerticalOptions="Center" HorizontalOptions="End">
                                     <Label Text="Cel:" FontSize="12" TextColor="{AppThemeBinding Light=#666, Dark=#555}" HorizontalOptions="End"/>
-                                    <Label x:Name="StepGoalLabel" Text="10 000" FontSize="14" FontAttributes="Bold" TextColor="#00E676" HorizontalOptions="End"/>
+                                    <Label x:Name="StepGoalLabel" Text="10 000" FontSize="14" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#555555, Dark=#00E676}" HorizontalOptions="End"/>
                                 </VerticalStackLayout>
                             </Grid>
                         </Frame>

@@ -35,7 +35,7 @@
                     <Label Grid.Column="0" Text="🏆" FontSize="40" VerticalOptions="Center" Margin="0,0,15,0"/>
                     <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
                         <Label Text="Dorobek kroków użytkownika:" TextColor="{AppThemeBinding Light=#666, Dark=#888}" FontSize="12"/>
-                        <Label x:Name="TotalStepsLabel" Text="0" TextColor="#00E676" FontSize="28" FontAttributes="Bold"/>
+                        <Label x:Name="TotalStepsLabel" Text="0" TextColor="{AppThemeBinding Light=#555555, Dark=#00E676}" FontSize="28" FontAttributes="Bold"/>
                         <Label x:Name="MotivationalLabel" Text="Rozpocznij swoją pierwszą trasę!" TextColor="{AppThemeBinding Light=Black, Dark=White}" FontSize="14" FontAttributes="Italic" Margin="0,2,0,0"/>
                     </VerticalStackLayout>
                 </Grid>
@@ -60,7 +60,7 @@
                                 </VerticalStackLayout>
 
                                 <VerticalStackLayout Grid.Column="1" HorizontalOptions="End" VerticalOptions="Center">
-                                    <Label Text="{Binding DistanceKm, StringFormat='{0:F2} km'}" FontSize="18" FontAttributes="Bold" TextColor="#00E676" HorizontalOptions="End"/>
+                                    <Label Text="{Binding DistanceKm, StringFormat='{0:F2} km'}" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#555555, Dark=#00E676}" HorizontalOptions="End"/>
                                 </VerticalStackLayout>
                             </Grid>
                         </Frame>
