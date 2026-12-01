@@ -29,7 +29,7 @@ namespace Projekt_c4.Views
 
         private async void OnFriendTapped(object sender, EventArgs e)
         {
-            if (sender is Label label && label.GestureRecognizers.FirstOrDefault() is TapGestureRecognizer tap && tap.CommandParameter is User targetUser)
+            if (sender is Image image && image.GestureRecognizers.FirstOrDefault() is TapGestureRecognizer tap && tap.CommandParameter is User targetUser)
             {
                 var userProfilePage = new OtherUserProfilePage(targetUser);
                 await Navigation.PushModalAsync(userProfilePage);

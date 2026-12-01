@@ -92,17 +92,17 @@
                     <Label Text="Gotowy na bicie rekordów?" FontSize="14" TextColor="#00E676"/>
                 </VerticalStackLayout>
 
-                <Label Grid.Column="2" Text="👥" FontSize="24" VerticalOptions="Center" Margin="0,0,15,0">
-                    <Label.GestureRecognizers>
+                <Image Grid.Column="2" Source="{AppThemeBinding Light=friendswhite.png, Dark=friendsdark.png}" WidthRequest="28" HeightRequest="28" VerticalOptions="Center" Margin="0,0,15,0">
+                    <Image.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnFriendsTapped" />
-                    </Label.GestureRecognizers>
-                </Label>
+                    </Image.GestureRecognizers>
+                </Image>
 
-                <Label Grid.Column="3" Text="⚙️" FontSize="24" VerticalOptions="Center" Margin="0,0,15,0">
-                    <Label.GestureRecognizers>
+                <Image Grid.Column="3" Source="{AppThemeBinding Light=settingswhite.png, Dark=settingsdark.png}" WidthRequest="26" HeightRequest="26" VerticalOptions="Center" Margin="0,0,15,0">
+                    <Image.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnSettingsTapped" />
-                    </Label.GestureRecognizers>
-                </Label>
+                    </Image.GestureRecognizers>
+                </Image>
 
                 <Button Grid.Column="4" Text="Wyloguj" TextColor="#FF5252" BackgroundColor="Transparent" FontAttributes="Bold" Clicked="OnLogoutClicked" VerticalOptions="Center" Padding="0"/>
             </Grid>

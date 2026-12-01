@@ -47,18 +47,18 @@
                                 </VerticalStackLayout>
 
                                 <!-- Przycisk Dodania do Znajomych -->
-                                <Label Grid.Column="2" Text="➕" TextColor="#00E676" FontSize="20" FontAttributes="Bold" VerticalOptions="Center" Margin="0,0,15,0">
-                                    <Label.GestureRecognizers>
+                                <Image Grid.Column="2" Source="{AppThemeBinding Light=pluswhite.png, Dark=plusdark.png}" WidthRequest="22" HeightRequest="22" VerticalOptions="Center" Margin="0,0,15,0">
+                                    <Image.GestureRecognizers>
                                         <TapGestureRecognizer Tapped="OnAddFriendTapped" CommandParameter="{Binding .}" />
-                                    </Label.GestureRecognizers>
-                                </Label>
+                                    </Image.GestureRecognizers>
+                                </Image>
 
                                 <!-- Przycisk Podglądu Profilu -->
-                                <Label Grid.Column="3" Text="➔" TextColor="#00E676" FontSize="24" FontAttributes="Bold" VerticalOptions="Center">
-                                    <Label.GestureRecognizers>
+                                <Image Grid.Column="3" Source="{AppThemeBinding Light=rightwhite.png, Dark=rightdark.png}" WidthRequest="24" HeightRequest="24" VerticalOptions="Center">
+                                    <Image.GestureRecognizers>
                                         <TapGestureRecognizer Tapped="OnUserTapped" CommandParameter="{Binding .}" />
-                                    </Label.GestureRecognizers>
-                                </Label>
+                                    </Image.GestureRecognizers>
+                                </Image>
                             </Grid>
                         </Frame>
                     </DataTemplate>

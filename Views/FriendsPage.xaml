@@ -21,7 +21,7 @@
             <!-- PUSTY STAN -->
             <CollectionView.EmptyView>
                 <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="15" Margin="0,50,0,0">
-                    <Label Text="👥" FontSize="60" HorizontalOptions="Center" />
+                    <Image Source="friends.png" WidthRequest="80" HeightRequest="80" HorizontalOptions="Center" />
                     <Label Text="Brak znajomych" FontSize="22" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}" HorizontalOptions="Center" />
                     <Label Text="Dodaj kogoś używając lupy w zakładce Szukaj!" FontSize="14" TextColor="{AppThemeBinding Light=#666, Dark=#888}" HorizontalOptions="Center" HorizontalTextAlignment="Center" Margin="20,0"/>
                 </VerticalStackLayout>
@@ -43,11 +43,11 @@
                                 <Label Text="{Binding Email}" TextColor="{AppThemeBinding Light=#666, Dark=#888}" FontSize="12" Margin="0,3,0,0"/>
                             </VerticalStackLayout>
 
-                            <Label Grid.Column="2" Text="➔" TextColor="#00E676" FontSize="24" FontAttributes="Bold" VerticalOptions="Center">
-                                <Label.GestureRecognizers>
+                            <Image Grid.Column="2" Source="{AppThemeBinding Light=rightwhite.png, Dark=rightdark.png}" WidthRequest="24" HeightRequest="24" VerticalOptions="Center">
+                                <Image.GestureRecognizers>
                                     <TapGestureRecognizer Tapped="OnFriendTapped" CommandParameter="{Binding .}" />
-                                </Label.GestureRecognizers>
-                            </Label>
+                                </Image.GestureRecognizers>
+                            </Image>
                         </Grid>
                     </Frame>
                 </DataTemplate>

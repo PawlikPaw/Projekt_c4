@@ -41,7 +41,7 @@ namespace Projekt_c4.Views
 
         private async void OnRejectTapped(object sender, EventArgs e)
         {
-            if (sender is Label label && label.GestureRecognizers.FirstOrDefault() is TapGestureRecognizer tap && tap.CommandParameter is FriendRequest req)
+            if (sender is Image label && label.GestureRecognizers.FirstOrDefault() is TapGestureRecognizer tap && tap.CommandParameter is FriendRequest req)
             {
                 req.Status = "Rejected";
                 await App.FirebaseCloud.UpdateFriendRequestAsync(req);

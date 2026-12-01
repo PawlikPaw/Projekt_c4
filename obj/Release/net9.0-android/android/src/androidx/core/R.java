@@ -59,25 +59,25 @@ public final class R {
 		public static final int notification_top_pad_large_text = 0x7f070316;
 	}
 	public static final class drawable {
-		public static final int ic_call_answer = 0x7f0800a1;
-		public static final int ic_call_answer_low = 0x7f0800a2;
-		public static final int ic_call_answer_video = 0x7f0800a3;
-		public static final int ic_call_answer_video_low = 0x7f0800a4;
-		public static final int ic_call_decline = 0x7f0800a5;
-		public static final int ic_call_decline_low = 0x7f0800a6;
-		public static final int notification_action_background = 0x7f0800ef;
-		public static final int notification_bg = 0x7f0800f0;
-		public static final int notification_bg_low = 0x7f0800f1;
-		public static final int notification_bg_low_normal = 0x7f0800f2;
-		public static final int notification_bg_low_pressed = 0x7f0800f3;
-		public static final int notification_bg_normal = 0x7f0800f4;
-		public static final int notification_bg_normal_pressed = 0x7f0800f5;
-		public static final int notification_icon_background = 0x7f0800f6;
-		public static final int notification_oversize_large_icon_bg = 0x7f0800f7;
-		public static final int notification_template_icon_bg = 0x7f0800f8;
-		public static final int notification_template_icon_low_bg = 0x7f0800f9;
-		public static final int notification_tile_bg = 0x7f0800fa;
-		public static final int notify_panel_notification_icon_bg = 0x7f0800fb;
+		public static final int ic_call_answer = 0x7f0800a9;
+		public static final int ic_call_answer_low = 0x7f0800aa;
+		public static final int ic_call_answer_video = 0x7f0800ab;
+		public static final int ic_call_answer_video_low = 0x7f0800ac;
+		public static final int ic_call_decline = 0x7f0800ad;
+		public static final int ic_call_decline_low = 0x7f0800ae;
+		public static final int notification_action_background = 0x7f0800f9;
+		public static final int notification_bg = 0x7f0800fa;
+		public static final int notification_bg_low = 0x7f0800fb;
+		public static final int notification_bg_low_normal = 0x7f0800fc;
+		public static final int notification_bg_low_pressed = 0x7f0800fd;
+		public static final int notification_bg_normal = 0x7f0800fe;
+		public static final int notification_bg_normal_pressed = 0x7f0800ff;
+		public static final int notification_icon_background = 0x7f080100;
+		public static final int notification_oversize_large_icon_bg = 0x7f080101;
+		public static final int notification_template_icon_bg = 0x7f080102;
+		public static final int notification_template_icon_low_bg = 0x7f080103;
+		public static final int notification_tile_bg = 0x7f080104;
+		public static final int notify_panel_notification_icon_bg = 0x7f080105;
 	}
 	public static final class id {
 		public static final int accessibility_action_clickable_span = 0x7f09000f;
