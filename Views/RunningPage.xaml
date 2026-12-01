@@ -17,7 +17,7 @@
                     <Frame.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnProfileIconTapped" />
                     </Frame.GestureRecognizers>
-                    <Label Text="👤" HorizontalOptions="Center" VerticalOptions="Center" FontSize="20"/>
+                    <Image x:Name="ProfileHeaderIcon" Aspect="AspectFill" />
                 </Frame>
             </Grid>
 

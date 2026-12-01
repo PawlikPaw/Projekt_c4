@@ -56,7 +56,7 @@ namespace Projekt_c4.ViewModels
             get
             {
                 if (string.IsNullOrEmpty(ProfileImagePath))
-                    return ImageSource.FromFile("profileinactive.png");
+                    return ImageSource.FromFile("default_avatar.png");
 
                 // Obrazki Base64 mają > 500 znaków i nie zaczynają się od ścieżki plików "/"
                 if (ProfileImagePath.Length > 500 && !ProfileImagePath.StartsWith("/"))
@@ -68,11 +68,11 @@ namespace Projekt_c4.ViewModels
                     }
                     catch
                     {
-                        return ImageSource.FromFile("profileinactive.png");
+                        return ImageSource.FromFile("default_avatar.png");
                     }
                 }
 
-                return ImageSource.FromFile("profileinactive.png");
+                return ImageSource.FromFile("default_avatar.png");
             }
         }
 

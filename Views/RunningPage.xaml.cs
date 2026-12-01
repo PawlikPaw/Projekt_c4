@@ -115,6 +115,7 @@ namespace Projekt_c4.Views
             // W MAUI OnAppearing czasem nie włącza się na zakładkach, używamy OnNavigatedTo!
             stepGoal = Microsoft.Maui.Storage.Preferences.Default.Get("DailyStepGoal", 10000);
             StepGoalLabel.Text = stepGoal.ToString("N0");
+            ProfileHeaderIcon.Source = ViewModels.MainViewModel.Instance.ProfileImageSource;
         }
 
         protected override async void OnAppearing()
@@ -124,6 +125,7 @@ namespace Projekt_c4.Views
             // Ładowanie zaktualizowanego celu kroków za każdym wejściem
             stepGoal = Microsoft.Maui.Storage.Preferences.Default.Get("DailyStepGoal", 10000);
             StepGoalLabel.Text = stepGoal.ToString("N0");
+            ProfileHeaderIcon.Source = ViewModels.MainViewModel.Instance.ProfileImageSource;
 
             await RequestLocationPermission();
 

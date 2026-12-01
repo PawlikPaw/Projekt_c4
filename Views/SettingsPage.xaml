@@ -21,12 +21,12 @@
         <ScrollView Grid.Row="1">
             <VerticalStackLayout Padding="20,10,20,80" Spacing="15">
 
-                <Border StrokeShape="RoundRectangle 50" BackgroundColor="{AppThemeBinding Light=#E0E0E0, Dark=#222731}" WidthRequest="100" HeightRequest="100" HorizontalOptions="Center" Margin="0,0,0,20" StrokeThickness="0">
+                <Border StrokeShape="RoundRectangle 50" BackgroundColor="Transparent" WidthRequest="100" HeightRequest="100" HorizontalOptions="Center" Margin="0,0,0,20" StrokeThickness="0">
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnChangeProfilePictureTapped" />
                     </Border.GestureRecognizers>
                     <Grid>
-                        <Image x:Name="ProfileImage" Source="profileinactive.png" Aspect="AspectFill" />
+                        <Image x:Name="ProfileImage" Source="default_avatar.png" Aspect="AspectFill" />
 
                         <!-- Lekko przyciemniona nakładka (25% czerni) -->
                         <BoxView x:Name="ProfileDarkOverlay" Color="#40000000" IsVisible="True" />
