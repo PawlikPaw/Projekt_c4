@@ -137,47 +137,77 @@ namespace Projekt_c4.Views
             }
         }
 
-        private async void OnSaveClicked(object sender, EventArgs e)
+                private async void OnSaveClicked(object sender, EventArgs e)
         {
             if (_currentUser == null) return;
 
-            // Zapis danych osobowych
-            _currentUser.FirstName = FirstNameEntry.Text?.Trim() ?? "";
-            _currentUser.LastName = LastNameEntry.Text?.Trim() ?? "";
-            _currentUser.Email = EmailEntry.Text?.Trim() ?? "";
-            _currentUser.IsPrivate = IsPrivateCheckbox.IsChecked;
+            string newFirstName = FirstNameEntry.Text?.Trim() ?? "";
+            string newLastName = LastNameEntry.Text?.Trim() ?? "";
+            string newEmail = EmailEntry.Text?.Trim() ?? "";
 
-            bool credentialsChanged = (_currentUser.Email != _oldEmail);
+            bool emailChanged = (!string.IsNullOrEmpty(newEmail) && newEmail != _oldEmail);
+            bool passwordChanged = false;
 
-            // Zapis hasła
+            string newPasswordHash = _currentUser.PasswordHash;
             if (!string.IsNullOrWhiteSpace(PasswordEntry.Text))
             {
-                _currentUser.PasswordHash = PasswordEntry.Text;
-                credentialsChanged = true;
+                newPasswordHash = PasswordEntry.Text;
+                passwordChanged = true;
             }
 
-            // Obsługa biometrii
-            if (UseBiometricsCheckbox.IsChecked)
+            bool credentialsChanged = emailChanged || passwordChanged;
+
+            _currentUser.FirstName = newFirstName;
+            _currentUser.LastName = newLastName;
+            _currentUser.Email = newEmail;
+            _currentUser.PasswordHash = newPasswordHash;
+            _currentUser.IsPrivate = IsPrivateCheckbox.IsChecked;
+
+            // Obsługa wymuszonej aktualizacji biometrii
+            bool wantsBiometrics = UseBiometricsCheckbox.IsChecked || _currentUser.UseBiometrics;
+
+            if (wantsBiometrics)
             {
-                // Jeśli biometria jest włączana PO RAZ PIERWSZY lub ZMIENIONO DANE LOGOWANIA
-                if (!_currentUser.UseBiometrics || credentialsChanged)
+                if (credentialsChanged || !_currentUser.UseBiometrics)
                 {
-                    var request = new AuthenticationRequestConfiguration("Uwierzytelnianie", "Przyłóż palec, aby powiązać odcisk z nowymi danymi.");
+                    string promptMsg = credentialsChanged
+                        ? "Zmieniono dane logowania. Wymagana autoryzacja odciskiem palca, aby zaktualizować dane biometryczne."
+                        : "Przyłóż palec, aby włączyć logowanie odciskiem.";
+
+                    var request = new AuthenticationRequestConfiguration("Aktualizacja Biometrii", promptMsg);
                     var result = await CrossFingerprint.Current.AuthenticateAsync(request);
 
                     if (result.Authenticated)
                     {
                         _currentUser.UseBiometrics = true;
+                        UseBiometricsCheckbox.IsChecked = true;
+
+                        // Wymuszona natychmiastowa aktualizacja zapisanych danych biometrycznych
                         Microsoft.Maui.Storage.Preferences.Default.Set("BiometricUserEmail", _currentUser.Email);
                         Microsoft.Maui.Storage.Preferences.Default.Set("BiometricUserPassword", _currentUser.PasswordHash);
                     }
                     else
                     {
-                        UseBiometricsCheckbox.IsChecked = false;
                         _currentUser.UseBiometrics = false;
-                        await DisplayAlert("Uwaga", "Nie udało się przypisać odcisku palca. Ustawienie cofnięto.", "OK");
-                        return; // Blokujemy zapis, jeśli autoryzacja się nie powiodła
+                        UseBiometricsCheckbox.IsChecked = false;
+                        Microsoft.Maui.Storage.Preferences.Default.Remove("BiometricUserEmail");
+                        Microsoft.Maui.Storage.Preferences.Default.Remove("BiometricUserPassword");
+
+                        if (credentialsChanged)
+                        {
+                            await DisplayAlert("Uwaga", "Dane logowania zostały zmienione, ale nie potwierdzono ich odciskiem. Logowanie biometryczne zostało wyłączone.", "OK");
+                        }
+                        else
+                        {
+                            await DisplayAlert("Uwaga", "Nie udało się przypisać odcisku palca. Ustawienie biometrii wyłączono.", "OK");
+                        }
                     }
+                }
+                else
+                {
+                    // Biometria włączona i dane się nie zmieniły -> gwarancja aktualności zapisanych w Preferences danych
+                    Microsoft.Maui.Storage.Preferences.Default.Set("BiometricUserEmail", _currentUser.Email);
+                    Microsoft.Maui.Storage.Preferences.Default.Set("BiometricUserPassword", _currentUser.PasswordHash);
                 }
             }
             else
@@ -190,6 +220,10 @@ namespace Projekt_c4.Views
             // Wysyłamy zmianę danych do Chmury (Firebase)
             await App.FirebaseCloud.UpdateUserAsync(_currentUser);
 
+            // Aktualizacja zmiennych lokalnych
+            _oldEmail = _currentUser.Email;
+            _oldPassword = _currentUser.PasswordHash;
+
             MainViewModel.Instance.CurrentUserName = _currentUser.FirstName;
             Microsoft.Maui.Storage.Preferences.Default.Set("CurrentUserName", _currentUser.FirstName);
 
@@ -198,9 +232,11 @@ namespace Projekt_c4.Views
             if (int.TryParse(rawGoal, out int newGoal) && newGoal > 0)
             {
                 Microsoft.Maui.Storage.Preferences.Default.Set("DailyStepGoal", newGoal);
-                // "Ręczne" wywołanie zmiany wewnątrz działającego ViewModelu aby apka zauważyła natychmiast
-                MainViewModel.Instance.TotalSteps = MainViewModel.Instance.TotalSteps;
             }
+
+            PasswordEntry.Text = string.Empty;
+
+            MainViewModel.Instance.TotalSteps = MainViewModel.Instance.TotalSteps;
 
             await DisplayAlert("Sukces", "Twoje ustawienia zostały zaktualizowane.", "OK");
             await Navigation.PopModalAsync();
