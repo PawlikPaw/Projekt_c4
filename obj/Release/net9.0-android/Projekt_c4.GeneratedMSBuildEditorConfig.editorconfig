@@ -69,6 +69,12 @@ build_metadata.AdditionalFiles.ManifestResourceName = Projekt_c4.Views.OtherUser
 build_metadata.AdditionalFiles.TargetPath = Views/OtherUserProfilePage.xaml
 build_metadata.AdditionalFiles.RelativePath = Views/OtherUserProfilePage.xaml
 
+[/Users/michaltokarz/StudioProjects/Projekt_c43/Views/RankingPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = Projekt_c4.Views.RankingPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views/RankingPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views/RankingPage.xaml
+
 [/Users/michaltokarz/StudioProjects/Projekt_c43/Views/RouteDetailsPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = Projekt_c4.Views.RouteDetailsPage.xaml

@@ -14,6 +14,7 @@ obj/Release/net9.0-android/resizetizer/r/mipmap-xxhdpi/runnnericon_background.pn
 obj/Release/net9.0-android/resizetizer/r/mipmap-xxhdpi/runnnericon.png
 obj/Release/net9.0-android/resizetizer/r/mipmap-xxhdpi/runnnericon_round.png
 obj/Release/net9.0-android/resizetizer/r/mipmap-xxhdpi/runnnericon_foreground.png
+obj/Release/net9.0-android/resizetizer/r/drawable-xhdpi/default_avatar.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xhdpi/editdark.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xhdpi/rightdark.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xhdpi/plusdark.png
@@ -31,6 +32,7 @@ obj/Release/net9.0-android/resizetizer/r/drawable-xhdpi/friends.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xhdpi/friendsdark.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xhdpi/routesactive.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xhdpi/skrzynkaactive.png
+obj/Release/net9.0-android/resizetizer/r/drawable-xhdpi/checkmarkdark.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xhdpi/settingswhite.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xhdpi/profileactive.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xhdpi/searchinactive.png
@@ -38,12 +40,14 @@ obj/Release/net9.0-android/resizetizer/r/drawable-xhdpi/iksdark.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xhdpi/editwhite.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xhdpi/searchactive.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xhdpi/runinactive.png
+obj/Release/net9.0-android/resizetizer/r/drawable-xhdpi/checkmarkwhite.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xhdpi/ikswhite.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xhdpi/rightwhite.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xhdpi/routesinactive.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xhdpi/biometricactive.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xhdpi/runactive.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xhdpi/settingsdark.png
+obj/Release/net9.0-android/resizetizer/r/drawable-xxhdpi/default_avatar.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxhdpi/editdark.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxhdpi/rightdark.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxhdpi/plusdark.png
@@ -61,6 +65,7 @@ obj/Release/net9.0-android/resizetizer/r/drawable-xxhdpi/friends.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxhdpi/friendsdark.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxhdpi/routesactive.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxhdpi/skrzynkaactive.png
+obj/Release/net9.0-android/resizetizer/r/drawable-xxhdpi/checkmarkdark.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxhdpi/settingswhite.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxhdpi/profileactive.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxhdpi/searchinactive.png
@@ -68,12 +73,14 @@ obj/Release/net9.0-android/resizetizer/r/drawable-xxhdpi/iksdark.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxhdpi/editwhite.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxhdpi/searchactive.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxhdpi/runinactive.png
+obj/Release/net9.0-android/resizetizer/r/drawable-xxhdpi/checkmarkwhite.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxhdpi/ikswhite.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxhdpi/rightwhite.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxhdpi/routesinactive.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxhdpi/biometricactive.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxhdpi/runactive.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxhdpi/settingsdark.png
+obj/Release/net9.0-android/resizetizer/r/drawable-hdpi/default_avatar.png
 obj/Release/net9.0-android/resizetizer/r/drawable-hdpi/editdark.png
 obj/Release/net9.0-android/resizetizer/r/drawable-hdpi/rightdark.png
 obj/Release/net9.0-android/resizetizer/r/drawable-hdpi/plusdark.png
@@ -91,6 +98,7 @@ obj/Release/net9.0-android/resizetizer/r/drawable-hdpi/friends.png
 obj/Release/net9.0-android/resizetizer/r/drawable-hdpi/friendsdark.png
 obj/Release/net9.0-android/resizetizer/r/drawable-hdpi/routesactive.png
 obj/Release/net9.0-android/resizetizer/r/drawable-hdpi/skrzynkaactive.png
+obj/Release/net9.0-android/resizetizer/r/drawable-hdpi/checkmarkdark.png
 obj/Release/net9.0-android/resizetizer/r/drawable-hdpi/settingswhite.png
 obj/Release/net9.0-android/resizetizer/r/drawable-hdpi/profileactive.png
 obj/Release/net9.0-android/resizetizer/r/drawable-hdpi/searchinactive.png
@@ -98,12 +106,14 @@ obj/Release/net9.0-android/resizetizer/r/drawable-hdpi/iksdark.png
 obj/Release/net9.0-android/resizetizer/r/drawable-hdpi/editwhite.png
 obj/Release/net9.0-android/resizetizer/r/drawable-hdpi/searchactive.png
 obj/Release/net9.0-android/resizetizer/r/drawable-hdpi/runinactive.png
+obj/Release/net9.0-android/resizetizer/r/drawable-hdpi/checkmarkwhite.png
 obj/Release/net9.0-android/resizetizer/r/drawable-hdpi/ikswhite.png
 obj/Release/net9.0-android/resizetizer/r/drawable-hdpi/rightwhite.png
 obj/Release/net9.0-android/resizetizer/r/drawable-hdpi/routesinactive.png
 obj/Release/net9.0-android/resizetizer/r/drawable-hdpi/biometricactive.png
 obj/Release/net9.0-android/resizetizer/r/drawable-hdpi/runactive.png
 obj/Release/net9.0-android/resizetizer/r/drawable-hdpi/settingsdark.png
+obj/Release/net9.0-android/resizetizer/r/drawable-mdpi/default_avatar.png
 obj/Release/net9.0-android/resizetizer/r/drawable-mdpi/editdark.png
 obj/Release/net9.0-android/resizetizer/r/drawable-mdpi/rightdark.png
 obj/Release/net9.0-android/resizetizer/r/drawable-mdpi/plusdark.png
@@ -121,6 +131,7 @@ obj/Release/net9.0-android/resizetizer/r/drawable-mdpi/friends.png
 obj/Release/net9.0-android/resizetizer/r/drawable-mdpi/friendsdark.png
 obj/Release/net9.0-android/resizetizer/r/drawable-mdpi/routesactive.png
 obj/Release/net9.0-android/resizetizer/r/drawable-mdpi/skrzynkaactive.png
+obj/Release/net9.0-android/resizetizer/r/drawable-mdpi/checkmarkdark.png
 obj/Release/net9.0-android/resizetizer/r/drawable-mdpi/settingswhite.png
 obj/Release/net9.0-android/resizetizer/r/drawable-mdpi/profileactive.png
 obj/Release/net9.0-android/resizetizer/r/drawable-mdpi/searchinactive.png
@@ -128,6 +139,7 @@ obj/Release/net9.0-android/resizetizer/r/drawable-mdpi/iksdark.png
 obj/Release/net9.0-android/resizetizer/r/drawable-mdpi/editwhite.png
 obj/Release/net9.0-android/resizetizer/r/drawable-mdpi/searchactive.png
 obj/Release/net9.0-android/resizetizer/r/drawable-mdpi/runinactive.png
+obj/Release/net9.0-android/resizetizer/r/drawable-mdpi/checkmarkwhite.png
 obj/Release/net9.0-android/resizetizer/r/drawable-mdpi/ikswhite.png
 obj/Release/net9.0-android/resizetizer/r/drawable-mdpi/rightwhite.png
 obj/Release/net9.0-android/resizetizer/r/drawable-mdpi/routesinactive.png
@@ -138,6 +150,7 @@ obj/Release/net9.0-android/resizetizer/r/mipmap-xhdpi/runnnericon_background.png
 obj/Release/net9.0-android/resizetizer/r/mipmap-xhdpi/runnnericon.png
 obj/Release/net9.0-android/resizetizer/r/mipmap-xhdpi/runnnericon_round.png
 obj/Release/net9.0-android/resizetizer/r/mipmap-xhdpi/runnnericon_foreground.png
+obj/Release/net9.0-android/resizetizer/r/drawable-xxxhdpi/default_avatar.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxxhdpi/editdark.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxxhdpi/rightdark.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxxhdpi/plusdark.png
@@ -155,6 +168,7 @@ obj/Release/net9.0-android/resizetizer/r/drawable-xxxhdpi/friends.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxxhdpi/friendsdark.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxxhdpi/routesactive.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxxhdpi/skrzynkaactive.png
+obj/Release/net9.0-android/resizetizer/r/drawable-xxxhdpi/checkmarkdark.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxxhdpi/settingswhite.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxxhdpi/profileactive.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxxhdpi/searchinactive.png
@@ -162,6 +176,7 @@ obj/Release/net9.0-android/resizetizer/r/drawable-xxxhdpi/iksdark.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxxhdpi/editwhite.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxxhdpi/searchactive.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxxhdpi/runinactive.png
+obj/Release/net9.0-android/resizetizer/r/drawable-xxxhdpi/checkmarkwhite.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxxhdpi/ikswhite.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxxhdpi/rightwhite.png
 obj/Release/net9.0-android/resizetizer/r/drawable-xxxhdpi/routesinactive.png

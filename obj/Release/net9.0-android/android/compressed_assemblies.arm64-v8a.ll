@@ -21,7 +21,7 @@ target triple = "aarch64-unknown-linux-android21"
 
 @compressed_assembly_descriptors = internal dso_local global [331 x %struct.CompressedAssemblyDescriptor] [
 	%struct.CompressedAssemblyDescriptor {
-		i32 274944, ; uint32_t uncompressed_file_size
+		i32 293376, ; uint32_t uncompressed_file_size
 		i1 false, ; bool loaded
 		ptr @__compressedAssemblyData_0; uint8_t* data
 	}, ; 0: Projekt_c4
@@ -821,7 +821,7 @@ target triple = "aarch64-unknown-linux-android21"
 		ptr @__compressedAssemblyData_159; uint8_t* data
 	}, ; 159: Microsoft.Maui.Controls.resources
 	%struct.CompressedAssemblyDescriptor {
-		i32 727552, ; uint32_t uncompressed_file_size
+		i32 728064, ; uint32_t uncompressed_file_size
 		i1 false, ; bool loaded
 		ptr @__compressedAssemblyData_160; uint8_t* data
 	}, ; 160: _Microsoft.Android.Resource.Designer
@@ -1677,7 +1677,7 @@ target triple = "aarch64-unknown-linux-android21"
 	} ; 330: System.Private.CoreLib
 ], align 8
 
-@__compressedAssemblyData_0 = internal dso_local global [274944 x i8] zeroinitializer, align 1
+@__compressedAssemblyData_0 = internal dso_local global [293376 x i8] zeroinitializer, align 1
 @__compressedAssemblyData_1 = internal dso_local global [91648 x i8] zeroinitializer, align 1
 @__compressedAssemblyData_2 = internal dso_local global [164384 x i8] zeroinitializer, align 1
 @__compressedAssemblyData_3 = internal dso_local global [488960 x i8] zeroinitializer, align 1
@@ -1837,7 +1837,7 @@ target triple = "aarch64-unknown-linux-android21"
 @__compressedAssemblyData_157 = internal dso_local global [15408 x i8] zeroinitializer, align 1
 @__compressedAssemblyData_158 = internal dso_local global [15416 x i8] zeroinitializer, align 1
 @__compressedAssemblyData_159 = internal dso_local global [15432 x i8] zeroinitializer, align 1
-@__compressedAssemblyData_160 = internal dso_local global [727552 x i8] zeroinitializer, align 1
+@__compressedAssemblyData_160 = internal dso_local global [728064 x i8] zeroinitializer, align 1
 @__compressedAssemblyData_161 = internal dso_local global [307496 x i8] zeroinitializer, align 1
 @__compressedAssemblyData_162 = internal dso_local global [429864 x i8] zeroinitializer, align 1
 @__compressedAssemblyData_163 = internal dso_local global [17192 x i8] zeroinitializer, align 1

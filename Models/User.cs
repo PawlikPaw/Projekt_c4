@@ -37,8 +37,7 @@ namespace Projekt_c4.Models
                 if (string.IsNullOrEmpty(ProfileImagePath))
                     return ImageSource.FromFile("default_avatar.png");
 
-                // Obrazki Base64 mają > 500 znaków i nie zaczynają się od ścieżki plików "/"
-                if (ProfileImagePath.Length > 500 && !ProfileImagePath.StartsWith("/"))
+                if (ProfileImagePath.Length > 200)
                 {
                     try
                     {
@@ -51,7 +50,11 @@ namespace Projekt_c4.Models
                     }
                 }
 
-                // Stare lokalne ścieżki z telefonów ignorujemy na rzecz domyślnego awatara
+                if (File.Exists(ProfileImagePath))
+                {
+                    return ImageSource.FromFile(ProfileImagePath);
+                }
+
                 return ImageSource.FromFile("default_avatar.png");
             }
         }

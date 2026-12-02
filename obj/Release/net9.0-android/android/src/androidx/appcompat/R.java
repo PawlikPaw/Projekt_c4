@@ -584,9 +584,9 @@ public final class R {
 		public static final int btn_radio_off_to_on_mtrl_animation = 0x7f080081;
 		public static final int btn_radio_on_mtrl = 0x7f080082;
 		public static final int btn_radio_on_to_off_mtrl_animation = 0x7f080083;
-		public static final int test_level_drawable = 0x7f080118;
-		public static final int tooltip_frame_dark = 0x7f080119;
-		public static final int tooltip_frame_light = 0x7f08011a;
+		public static final int test_level_drawable = 0x7f08011b;
+		public static final int tooltip_frame_dark = 0x7f08011c;
+		public static final int tooltip_frame_light = 0x7f08011d;
 	}
 	public static final class id {
 		public static final int action_bar = 0x7f090033;
