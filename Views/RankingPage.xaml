@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Projekt_c4.Views.RankingPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#16181F}">
+
+    <Grid RowDefinitions="Auto, *">
+        <!-- GÓRNY PASEK Z PRZYCISKIEM POWROTU -->
+        <Grid Grid.Row="0" Margin="15,40,15,15" ColumnDefinitions="Auto, *">
+            <Frame Grid.Column="0" WidthRequest="40" HeightRequest="40" CornerRadius="20" BackgroundColor="{AppThemeBinding Light=#E0E0E0, Dark=#1A1D24}" Padding="0" HasShadow="False" BorderColor="Transparent">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBackTapped" />
+                </Frame.GestureRecognizers>
+                <Label Text="←" HorizontalOptions="Center" VerticalOptions="Center" TextColor="{AppThemeBinding Light=Black, Dark=White}" FontSize="20" FontAttributes="Bold"/>
+            </Frame>
+            <Label Grid.Column="1" Text="Ranking Kroków 🏆" HorizontalOptions="Center" VerticalOptions="Center" TextColor="{AppThemeBinding Light=Black, Dark=White}" FontAttributes="Bold" FontSize="20" Margin="-40,0,0,0" />
+        </Grid>
+
+        <!-- LISTA RANKINGOWA -->
+        <CollectionView Grid.Row="1" x:Name="RankingCollectionView" Margin="20,10,20,0">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="15" Margin="0,50,0,0">
+                    <Label Text="🏆" FontSize="60" HorizontalOptions="Center" />
+                    <Label Text="Brak danych do rankingu" FontSize="20" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,5,0,10" Padding="15" CornerRadius="15" BackgroundColor="{AppThemeBinding Light=#E0E0E0, Dark=#1A1D24}" BorderColor="Transparent">
+                        <Grid ColumnDefinitions="Auto, Auto, *">
+                            <!-- Pozycja w rankingu (Medal / Liczba) -->
+                            <Label Grid.Column="0" Text="{Binding RankDisplay}" FontSize="22" FontAttributes="Bold" VerticalOptions="Center" Margin="0,0,10,0" WidthRequest="35" HorizontalTextAlignment="Center"/>
+
+                            <!-- Awatar -->
+                            <Frame Grid.Column="1" WidthRequest="46" HeightRequest="46" CornerRadius="23" BackgroundColor="{AppThemeBinding Light=#E0E0E0, Dark=#222731}" Padding="0" HasShadow="False" BorderColor="Transparent" VerticalOptions="Center">
+                                <Image Source="{Binding User.ProfileImageSource}" Aspect="AspectFill" />
+                            </Frame>
+
+                            <!-- Dane Użytkownika -->
+                            <VerticalStackLayout Grid.Column="2" VerticalOptions="Center" Margin="12,0,0,0">
+                                <HorizontalStackLayout Spacing="5">
+                                    <Label Text="{Binding User.FullName}" FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                                    <Label Text="(Ty)" IsVisible="{Binding IsCurrentUser}" FontSize="12" FontAttributes="Italic,Bold" TextColor="#00E676" VerticalOptions="Center"/>
+                                </HorizontalStackLayout>
+                                <Label Text="{Binding TotalStepsDisplay}" TextColor="{AppThemeBinding Light=#555555, Dark=#00E676}" FontSize="13" FontAttributes="Bold" Margin="0,2,0,0"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

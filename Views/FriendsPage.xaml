@@ -6,15 +6,21 @@
              BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#16181F}">
 
     <Grid RowDefinitions="Auto, *">
-        <!-- GÓRNY PASEK Z PRZYCISKIEM POWROTU -->
-        <Grid Grid.Row="0" Margin="15,40,15,15" ColumnDefinitions="Auto, *">
+        <!-- GÓRNY PASEK Z PRZYCISKIEM POWROTU ORAZ RANKINGIEM -->
+        <Grid Grid.Row="0" Margin="15,40,15,15" ColumnDefinitions="Auto, *, Auto">
             <Frame Grid.Column="0" WidthRequest="40" HeightRequest="40" CornerRadius="20" BackgroundColor="{AppThemeBinding Light=#E0E0E0, Dark=#1A1D24}" Padding="0" HasShadow="False" BorderColor="Transparent">
                 <Frame.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnBackTapped" />
                 </Frame.GestureRecognizers>
                 <Label Text="←" HorizontalOptions="Center" VerticalOptions="Center" TextColor="{AppThemeBinding Light=Black, Dark=White}" FontSize="20" FontAttributes="Bold"/>
             </Frame>
-            <Label Grid.Column="1" Text="Twoi Znajomi" HorizontalOptions="Center" VerticalOptions="Center" TextColor="{AppThemeBinding Light=Black, Dark=White}" FontAttributes="Bold" FontSize="20" Margin="-40,0,0,0" />
+            <Label Grid.Column="1" Text="Twoi Znajomi" HorizontalOptions="Center" VerticalOptions="Center" TextColor="{AppThemeBinding Light=Black, Dark=White}" FontAttributes="Bold" FontSize="20" />
+
+            <Button Grid.Column="2" Text="🏆 Ranking"
+                    BackgroundColor="#00E676" TextColor="Black"
+                    FontAttributes="Bold" FontSize="12"
+                    CornerRadius="18" HeightRequest="36" Padding="10,0"
+                    Clicked="OnRankingClicked" />
         </Grid>
 
         <CollectionView Grid.Row="1" x:Name="FriendsCollectionView" Margin="20,10,20,0">
