@@ -30,7 +30,7 @@ namespace Projekt_c4.Views
 
         private async void OnAcceptTapped(object sender, EventArgs e)
         {
-            if (sender is Label label && label.GestureRecognizers.FirstOrDefault() is TapGestureRecognizer tap && tap.CommandParameter is FriendRequest req)
+            if (sender is Image image && image.GestureRecognizers.FirstOrDefault() is TapGestureRecognizer tap && tap.CommandParameter is FriendRequest req)
             {
                 req.Status = "Accepted";
                 await App.FirebaseCloud.UpdateFriendRequestAsync(req);

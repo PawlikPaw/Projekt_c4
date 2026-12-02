@@ -211,6 +211,21 @@ namespace Projekt_c4.Services
             catch { }
         }
 
+        public async Task<List<FriendRequest>> GetAllFriendRequestsForUserAsync(int userId)
+        {
+            try
+            {
+                var reqs = await firebaseClient
+                    .Child("FriendRequests")
+                    .OnceAsync<FriendRequest>();
+
+                return reqs.Select(x => x.Object)
+                           .Where(r => r.SenderId == userId || r.ReceiverId == userId)
+                           .ToList();
+            }
+            catch { return new List<FriendRequest>(); }
+        }
+
         public async Task<List<User>> GetFriendsAsync(int myUserId)
         {
             try

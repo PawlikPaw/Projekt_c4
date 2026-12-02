@@ -32,28 +32,53 @@
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <Frame Margin="0,5,0,10" Padding="15" CornerRadius="15" BackgroundColor="{AppThemeBinding Light=#E0E0E0, Dark=#1A1D24}" BorderColor="Transparent">
-                            <Grid ColumnDefinitions="Auto, *, Auto, Auto">
+                            <Grid ColumnDefinitions="Auto, *, Auto, Auto, Auto">
                                 <!-- Zdjęcie profilowe lub emotka -->
                                 <Frame Grid.Column="0" WidthRequest="50" HeightRequest="50" CornerRadius="25" BackgroundColor="{AppThemeBinding Light=#E0E0E0, Dark=#222731}" Padding="0" HasShadow="False" BorderColor="Transparent" VerticalOptions="Center">
-                                    <Image Source="{Binding ProfileImageSource}" Aspect="AspectFill" />
+                                    <Image Source="{Binding User.ProfileImageSource}" Aspect="AspectFill" />
                                 </Frame>
 
                                 <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Margin="15,0,0,0">
-                                    <Label Text="{Binding FullName}" FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
-                                    <Label Text="{Binding Email}" TextColor="{AppThemeBinding Light=#666, Dark=#888}" FontSize="12" Margin="0,3,0,0"/>
+                                    <Label Text="{Binding User.FullName}" FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                                    <Label Text="{Binding User.Email}" TextColor="{AppThemeBinding Light=#666, Dark=#888}" FontSize="12" Margin="0,3,0,0"/>
                                 </VerticalStackLayout>
 
+                                <!-- Napis statusu (np. "Wysłano zaproszenie" / "Już w znajomych") -->
+                                <Label Grid.Column="2"
+                                       Text="{Binding StatusText}"
+                                       IsVisible="{Binding IsInvitedOrFriend}"
+                                       FontSize="11"
+                                       TextColor="{AppThemeBinding Light=#666666, Dark=#00E676}"
+                                       VerticalOptions="Center"
+                                       Margin="0,0,8,0" />
+
                                 <!-- Przycisk Dodania do Znajomych -->
-                                <Image Grid.Column="2" Source="{AppThemeBinding Light=pluswhite.png, Dark=plusdark.png}" WidthRequest="22" HeightRequest="22" VerticalOptions="Center" Margin="0,0,15,0">
+                                <Image Grid.Column="3"
+                                       Source="{AppThemeBinding Light=pluswhite.png, Dark=plusdark.png}"
+                                       IsVisible="{Binding IsNotFriend}"
+                                       WidthRequest="22" HeightRequest="22"
+                                       VerticalOptions="Center"
+                                       Margin="0,0,10,0">
                                     <Image.GestureRecognizers>
                                         <TapGestureRecognizer Tapped="OnAddFriendTapped" CommandParameter="{Binding .}" />
                                     </Image.GestureRecognizers>
                                 </Image>
 
+                                <!-- Ikona Checkmark -->
+                                <Image Grid.Column="3"
+                                       Source="{AppThemeBinding Light=checkmarkwhite.svg, Dark=checkmarkdark.svg}"
+                                       IsVisible="{Binding IsInvitedOrFriend}"
+                                       WidthRequest="22" HeightRequest="22"
+                                       VerticalOptions="Center"
+                                       Margin="0,0,10,0" />
+
                                 <!-- Przycisk Podglądu Profilu -->
-                                <Image Grid.Column="3" Source="{AppThemeBinding Light=rightwhite.png, Dark=rightdark.png}" WidthRequest="24" HeightRequest="24" VerticalOptions="Center">
+                                <Image Grid.Column="4"
+                                       Source="{AppThemeBinding Light=rightwhite.png, Dark=rightdark.png}"
+                                       WidthRequest="24" HeightRequest="24"
+                                       VerticalOptions="Center">
                                     <Image.GestureRecognizers>
-                                        <TapGestureRecognizer Tapped="OnUserTapped" CommandParameter="{Binding .}" />
+                                        <TapGestureRecognizer Tapped="OnUserTapped" CommandParameter="{Binding User}" />
                                     </Image.GestureRecognizers>
                                 </Image>
                             </Grid>

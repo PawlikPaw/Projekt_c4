@@ -33,11 +33,11 @@
                                     <Label Text="chce zostać Twoim znajomym!" TextColor="{AppThemeBinding Light=#666, Dark=#888}" FontSize="12" Margin="0,3,0,0"/>
                                 </VerticalStackLayout>
 
-                                <Label Grid.Column="1" Text="✔️" FontSize="26" VerticalOptions="Center" Margin="0,0,15,0">
-                                    <Label.GestureRecognizers>
+                                <Image Grid.Column="1" Source="{AppThemeBinding Light=checkmarkwhite.svg, Dark=checkmarkdark.svg}" WidthRequest="22" HeightRequest="22" VerticalOptions="Center" Margin="0,0,15,0">
+                                    <Image.GestureRecognizers>
                                         <TapGestureRecognizer Tapped="OnAcceptTapped" CommandParameter="{Binding .}" />
-                                    </Label.GestureRecognizers>
-                                </Label>
+                                    </Image.GestureRecognizers>
+                                </Image>
 
                                 <Image Grid.Column="2" Source="{AppThemeBinding Light=ikswhite.png, Dark=iksdark.png}" WidthRequest="22" HeightRequest="22" VerticalOptions="Center">
                                     <Image.GestureRecognizers>
