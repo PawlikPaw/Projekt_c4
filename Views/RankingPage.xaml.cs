@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using Microsoft.Maui.Controls;
 using Projekt_c4.Models;
 using Projekt_c4.ViewModels;
@@ -9,9 +10,12 @@ namespace Projekt_c4.Views
 {
     public partial class RankingPage : ContentPage
     {
-        public RankingPage()
+        private bool _isGlobal;
+
+        public RankingPage(bool isGlobal = false)
         {
             InitializeComponent();
+            _isGlobal = isGlobal;
         }
 
         protected override async void OnAppearing()
@@ -23,23 +27,57 @@ namespace Projekt_c4.Views
         private async Task LoadRankingAsync()
         {
             int myId = MainViewModel.Instance.CurrentUserId;
-            if (myId == 0) return;
-
-            // Pobieramy użytkownika głównego oraz listę zaakceptowanych znajomych
-            var currentUser = await App.FirebaseCloud.GetUserByIdAsync(myId);
-            var friends = await App.FirebaseCloud.GetFriendsAsync(myId);
-
             var participants = new List<User>();
-            if (currentUser != null)
-            {
-                participants.Add(currentUser);
-            }
 
-            foreach (var f in friends)
+            if (_isGlobal)
             {
-                if (!participants.Any(p => p.Id == f.Id))
+                RankingTitleLabel.Text = "Globalny Ranking 🏆";
+
+                var cloudUsers = await App.FirebaseCloud.GetAllUsersAsync();
+
+                // Dodajemy siebie (zawsze widoczny w rankingu) oraz wszystkich publicznych (!IsPrivate)
+                var currentUser = cloudUsers.FirstOrDefault(u => u.Id == myId);
+                if (currentUser == null && myId > 0)
                 {
-                    participants.Add(f);
+                    currentUser = await App.FirebaseCloud.GetUserByIdAsync(myId);
+                }
+
+                if (currentUser != null)
+                {
+                    participants.Add(currentUser);
+                }
+
+                foreach (var u in cloudUsers)
+                {
+                    if (u.Id != myId && !u.IsPrivate)
+                    {
+                        if (!participants.Any(p => p.Id == u.Id))
+                        {
+                            participants.Add(u);
+                        }
+                    }
+                }
+            }
+            else
+            {
+                RankingTitleLabel.Text = "Ranking Kroków 🏆";
+
+                if (myId == 0) return;
+
+                var currentUser = await App.FirebaseCloud.GetUserByIdAsync(myId);
+                var friends = await App.FirebaseCloud.GetFriendsAsync(myId);
+
+                if (currentUser != null)
+                {
+                    participants.Add(currentUser);
+                }
+
+                foreach (var f in friends)
+                {
+                    if (!participants.Any(p => p.Id == f.Id))
+                    {
+                        participants.Add(f);
+                    }
                 }
             }
 

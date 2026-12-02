@@ -11,7 +11,14 @@
     </ContentPage.BindingContext>
 
     <Grid RowDefinitions="Auto, *">
-        <Label Grid.Row="0" Text="Szukaj użytkowników" FontSize="26" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}" Margin="20,40,20,10"/>
+        <Grid Grid.Row="0" Margin="20,40,20,10" ColumnDefinitions="*, Auto">
+            <Label Grid.Column="0" Text="Szukaj użytkowników" FontSize="26" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+            <Button Grid.Column="1" Text="🏆 Ranking"
+                    BackgroundColor="#00E676" TextColor="Black"
+                    FontAttributes="Bold" FontSize="12"
+                    CornerRadius="18" HeightRequest="36" Padding="10,0"
+                    Clicked="OnGlobalRankingClicked" />
+        </Grid>
 
         <!-- WIDOK WYSZUKIWANIA DLA ZALOGOWANYCH -->
         <Grid Grid.Row="1" RowDefinitions="Auto, *" IsVisible="{Binding IsLoggedIn}">

@@ -77,6 +77,11 @@ namespace Projekt_c4.Views
             }
         }
 
+        private async void OnGlobalRankingClicked(object sender, EventArgs e)
+        {
+            await Navigation.PushModalAsync(new RankingPage(isGlobal: true));
+        }
+
         private async void OnUserTapped(object sender, TappedEventArgs e)
         {
             if (e.Parameter is User selectedUser)
