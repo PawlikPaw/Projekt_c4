@@ -1317,3 +1317,13 @@
 /Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-xhdpi/checkmarkwhite.png
 /Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-hdpi/checkmarkwhite.png
 /Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-mdpi/checkmarkwhite.png
+/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-xxxhdpi/icon_back_white.png
+/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-xxhdpi/icon_back_white.png
+/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-xhdpi/icon_back_white.png
+/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-hdpi/icon_back_white.png
+/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-mdpi/icon_back_white.png
+/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-xxxhdpi/icon_back_dark.png
+/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-xxhdpi/icon_back_dark.png
+/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-xhdpi/icon_back_dark.png
+/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-hdpi/icon_back_dark.png
+/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-mdpi/icon_back_dark.png

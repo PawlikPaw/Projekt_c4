@@ -29,12 +29,18 @@ namespace Projekt_c4.Views
 
         private int stepGoal = 10000;
 
+        private string GetStepGoalKey()
+        {
+            int userId = ViewModels.MainViewModel.Instance.CurrentUserId;
+            return userId > 0 ? $"DailyStepGoal_{userId}" : "DailyStepGoal";
+        }
+
         public RunningPage()
         {
             InitializeComponent();
 
             // Ładowanie zapisanego celu kroków
-            stepGoal = Microsoft.Maui.Storage.Preferences.Default.Get("DailyStepGoal", 10000);
+            stepGoal = Microsoft.Maui.Storage.Preferences.Default.Get(GetStepGoalKey(), 10000);
             StepGoalLabel.Text = stepGoal.ToString("N0");
 
             runRoute = new Polyline
@@ -98,7 +104,7 @@ namespace Projekt_c4.Views
 
                             stepGoal = nextGoal;
                             StepGoalLabel.Text = stepGoal.ToString("N0");
-                            Microsoft.Maui.Storage.Preferences.Default.Set("DailyStepGoal", stepGoal);
+                            Microsoft.Maui.Storage.Preferences.Default.Set(GetStepGoalKey(), stepGoal);
 
                             // Resetujemy by łapać ewentualny przekroczony nowy limit na tym samym biegu
                             goalReachedNotified = false;
@@ -113,7 +119,7 @@ namespace Projekt_c4.Views
             base.OnNavigatedTo(args);
 
             // W MAUI OnAppearing czasem nie włącza się na zakładkach, używamy OnNavigatedTo!
-            stepGoal = Microsoft.Maui.Storage.Preferences.Default.Get("DailyStepGoal", 10000);
+            stepGoal = Microsoft.Maui.Storage.Preferences.Default.Get(GetStepGoalKey(), 10000);
             StepGoalLabel.Text = stepGoal.ToString("N0");
             ProfileHeaderIcon.Source = ViewModels.MainViewModel.Instance.ProfileImageSource;
         }
@@ -123,7 +129,7 @@ namespace Projekt_c4.Views
             base.OnAppearing();
 
             // Ładowanie zaktualizowanego celu kroków za każdym wejściem
-            stepGoal = Microsoft.Maui.Storage.Preferences.Default.Get("DailyStepGoal", 10000);
+            stepGoal = Microsoft.Maui.Storage.Preferences.Default.Get(GetStepGoalKey(), 10000);
             StepGoalLabel.Text = stepGoal.ToString("N0");
             ProfileHeaderIcon.Source = ViewModels.MainViewModel.Instance.ProfileImageSource;
 

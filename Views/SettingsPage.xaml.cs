@@ -54,7 +54,8 @@ namespace Projekt_c4.Views
             ThemeSwitch.IsToggled = (activeTheme == AppTheme.Light);
             ThemeSwitch.Toggled += OnThemeSwitchToggled;
 
-            int stepGoal = Microsoft.Maui.Storage.Preferences.Default.Get("DailyStepGoal", 10000);
+            int defaultGoal = _currentUser?.DailyStepGoal > 0 ? _currentUser.DailyStepGoal : 10000;
+            int stepGoal = Microsoft.Maui.Storage.Preferences.Default.Get($"DailyStepGoal_{userId}", defaultGoal);
             StepGoalDisplay.Text = stepGoal.ToString("N0");
             StepGoalEntry.Text = stepGoal.ToString();
         }
@@ -231,7 +232,8 @@ namespace Projekt_c4.Views
             string rawGoal = StepGoalEntry.Text?.Replace(" ", "").Replace(",", "") ?? "";
             if (int.TryParse(rawGoal, out int newGoal) && newGoal > 0)
             {
-                Microsoft.Maui.Storage.Preferences.Default.Set("DailyStepGoal", newGoal);
+                _currentUser.DailyStepGoal = newGoal;
+                Microsoft.Maui.Storage.Preferences.Default.Set($"DailyStepGoal_{_currentUser.Id}", newGoal);
             }
 
             PasswordEntry.Text = string.Empty;

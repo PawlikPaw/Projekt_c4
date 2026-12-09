@@ -12,7 +12,7 @@
                 <Frame.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnBackTapped" />
                 </Frame.GestureRecognizers>
-                <Label Text="←" HorizontalOptions="Center" VerticalOptions="Center" TextColor="{AppThemeBinding Light=Black, Dark=White}" FontSize="20" FontAttributes="Bold"/>
+                <Image Source="{AppThemeBinding Light=icon_back_white.svg, Dark=icon_back_dark.svg}" WidthRequest="18" HeightRequest="18" HorizontalOptions="Center" VerticalOptions="Center"/>
             </Frame>
             <Label Grid.Column="1" Text="Profil Biegacza" HorizontalOptions="Center" VerticalOptions="Center" TextColor="{AppThemeBinding Light=Black, Dark=White}" FontAttributes="Bold" FontSize="20" Margin="-40,0,0,0" />
         </Grid>

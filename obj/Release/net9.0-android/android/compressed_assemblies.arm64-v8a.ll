@@ -21,7 +21,7 @@ target triple = "aarch64-unknown-linux-android21"
 
 @compressed_assembly_descriptors = internal dso_local global [331 x %struct.CompressedAssemblyDescriptor] [
 	%struct.CompressedAssemblyDescriptor {
-		i32 293376, ; uint32_t uncompressed_file_size
+		i32 293888, ; uint32_t uncompressed_file_size
 		i1 false, ; bool loaded
 		ptr @__compressedAssemblyData_0; uint8_t* data
 	}, ; 0: Projekt_c4
@@ -1677,7 +1677,7 @@ target triple = "aarch64-unknown-linux-android21"
 	} ; 330: System.Private.CoreLib
 ], align 8
 
-@__compressedAssemblyData_0 = internal dso_local global [293376 x i8] zeroinitializer, align 1
+@__compressedAssemblyData_0 = internal dso_local global [293888 x i8] zeroinitializer, align 1
 @__compressedAssemblyData_1 = internal dso_local global [91648 x i8] zeroinitializer, align 1
 @__compressedAssemblyData_2 = internal dso_local global [164384 x i8] zeroinitializer, align 1
 @__compressedAssemblyData_3 = internal dso_local global [488960 x i8] zeroinitializer, align 1

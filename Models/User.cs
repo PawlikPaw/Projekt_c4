@@ -20,6 +20,8 @@ namespace Projekt_c4.Models
 
         public bool IsPrivate { get; set; } = false;
 
+        public int DailyStepGoal { get; set; } = 10000;
+
         public string ProfileImagePath { get; set; } = string.Empty;
 
         [JsonIgnore]
