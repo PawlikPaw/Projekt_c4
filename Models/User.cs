@@ -44,7 +44,10 @@ namespace Projekt_c4.Models
                     try
                     {
                         byte[] imageBytes = Convert.FromBase64String(ProfileImagePath);
-                        return ImageSource.FromStream(() => new MemoryStream(imageBytes));
+                        if (imageBytes.Length > 100)
+                        {
+                            return ImageSource.FromStream(() => new MemoryStream(imageBytes));
+                        }
                     }
                     catch
                     {
@@ -52,10 +55,18 @@ namespace Projekt_c4.Models
                     }
                 }
 
-                if (File.Exists(ProfileImagePath))
+                try
                 {
-                    return ImageSource.FromFile(ProfileImagePath);
+                    if (File.Exists(ProfileImagePath))
+                    {
+                        var fileInfo = new FileInfo(ProfileImagePath);
+                        if (fileInfo.Length > 100)
+                        {
+                            return ImageSource.FromFile(ProfileImagePath);
+                        }
+                    }
                 }
+                catch { }
 
                 return ImageSource.FromFile("default_avatar.png");
             }

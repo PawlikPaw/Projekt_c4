@@ -63,7 +63,10 @@ namespace Projekt_c4.ViewModels
                     try
                     {
                         byte[] imageBytes = Convert.FromBase64String(ProfileImagePath);
-                        return ImageSource.FromStream(() => new System.IO.MemoryStream(imageBytes));
+                        if (imageBytes.Length > 100)
+                        {
+                            return ImageSource.FromStream(() => new System.IO.MemoryStream(imageBytes));
+                        }
                     }
                     catch
                     {
@@ -71,10 +74,18 @@ namespace Projekt_c4.ViewModels
                     }
                 }
 
-                if (System.IO.File.Exists(ProfileImagePath))
+                try
                 {
-                    return ImageSource.FromFile(ProfileImagePath);
+                    if (System.IO.File.Exists(ProfileImagePath))
+                    {
+                        var fileInfo = new System.IO.FileInfo(ProfileImagePath);
+                        if (fileInfo.Length > 100)
+                        {
+                            return ImageSource.FromFile(ProfileImagePath);
+                        }
+                    }
                 }
+                catch { }
 
                 return ImageSource.FromFile("default_avatar.png");
             }

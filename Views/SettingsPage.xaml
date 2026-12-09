@@ -30,7 +30,7 @@
 
                         <!-- Lekko przyciemniona nakładka (25% czerni) -->
                         <BoxView x:Name="ProfileDarkOverlay" Color="#40000000" IsVisible="True" />
-                        <Label Text="Zmień" TextColor="White" FontAttributes="Bold" FontSize="13" HorizontalOptions="Center" VerticalOptions="Center" HorizontalTextAlignment="Center" />
+                        <Label Text="Zmień&#10;zdjęcie&#10;profilowe" TextColor="White" FontAttributes="Bold" FontSize="11" HorizontalOptions="Center" VerticalOptions="Center" HorizontalTextAlignment="Center" />
                     </Grid>
                 </Border>
 
