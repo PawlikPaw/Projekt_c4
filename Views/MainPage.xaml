@@ -122,6 +122,14 @@
                 <Label Grid.Row="1" Text="Ostatnie Biegi" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}" Margin="0,0,0,10"/>
 
                 <CollectionView Grid.Row="2" ItemsSource="{Binding Workouts}">
+                    <!-- PUSTY STAN DLA BRAKU BIEGÓW -->
+                    <CollectionView.EmptyView>
+                        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="10" Margin="0,30,0,0">
+                            <Label Text="🏃" FontSize="50" HorizontalOptions="Center" />
+                            <Label Text="Brak zarejestrowanych biegów" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}" HorizontalOptions="Center" />
+                            <Label Text="Przejdź do zakładki Run, aby ukończyć Twój pierwszy trening!" FontSize="13" TextColor="{AppThemeBinding Light=#666666, Dark=#888888}" HorizontalOptions="Center" HorizontalTextAlignment="Center" Margin="20,0"/>
+                        </VerticalStackLayout>
+                    </CollectionView.EmptyView>
                     <CollectionView.ItemTemplate>
                         <DataTemplate>
                             <Frame Margin="0,0,0,15" Padding="0" CornerRadius="20" BackgroundColor="{AppThemeBinding Light=#E0E0E0, Dark=#1A1D24}" HasShadow="False" BorderColor="Transparent">
