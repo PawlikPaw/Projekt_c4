@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:Projekt_c4.ViewModels"
+             x:Class="Projekt_c4.Views.MessagesPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#16181F}">
+
+    <ContentPage.BindingContext>
+        <viewmodels:MainViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto, *">
+        <!-- NAGŁÓWEK WIADOMOŚCI Z IKONKĄ SKRZYNKI ODBIORCZEJ W PRAWYM GÓRNYM ROGU -->
+        <Grid Grid.Row="0" Margin="20,40,20,10" ColumnDefinitions="*, Auto">
+            <Label Grid.Column="0" Text="Wiadomości" FontSize="26" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}" VerticalOptions="Center"/>
+
+            <!-- STARA IKONKA SKRZYNKI ODBIORCZEJ (DLA ZAPROSZEŃ) -->
+            <Image Grid.Column="1"
+                   Source="{AppThemeBinding Light=skrzynkainactive.svg, Dark=skrzynkaactive.svg}"
+                   WidthRequest="28" HeightRequest="28"
+                   VerticalOptions="Center"
+                   IsVisible="{Binding IsLoggedIn}">
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnOpenInboxTapped" />
+                </Image.GestureRecognizers>
+            </Image>
+        </Grid>
+
+        <!-- WIDOK CZATÓW DLA ZALOGOWANYCH -->
+        <Grid Grid.Row="1" IsVisible="{Binding IsLoggedIn}">
+            <CollectionView x:Name="FriendsCollectionView" Margin="20,10,20,0">
+                <!-- PUSTY STAN CZATÓW -->
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="15" Margin="0,50,0,0">
+                        <Image Source="{AppThemeBinding Light=icon_chat_inactive.svg, Dark=icon_chat_active.svg}" WidthRequest="70" HeightRequest="70" HorizontalOptions="Center" />
+                        <Label Text="Brak wiadomości" FontSize="20" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}" HorizontalOptions="Center" />
+                        <Label Text="Dodaj znajomych w zakładce Szukaj, aby rozpocząć rozmowę!" FontSize="14" TextColor="{AppThemeBinding Light=#666, Dark=#888}" HorizontalOptions="Center" HorizontalTextAlignment="Center" Margin="20,0"/>
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="0,5,0,10" Padding="15" CornerRadius="15" BackgroundColor="{AppThemeBinding Light=#E0E0E0, Dark=#1A1D24}" BorderColor="Transparent">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnFriendChatTapped" CommandParameter="{Binding .}" />
+                            </Frame.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="Auto, *, Auto">
+                                <!-- Awatar Znajomego -->
+                                <Frame Grid.Column="0" WidthRequest="50" HeightRequest="50" CornerRadius="25" BackgroundColor="{AppThemeBinding Light=#E0E0E0, Dark=#222731}" Padding="0" HasShadow="False" BorderColor="Transparent" VerticalOptions="Center">
+                                    <Image Source="{Binding ProfileImageSource}" Aspect="AspectFill" />
+                                </Frame>
+
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Margin="15,0,0,0">
+                                    <Label Text="{Binding FullName}" FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                                    <Label Text="Kliknij, aby otworzyć czat" TextColor="#00E676" FontSize="12" Margin="0,2,0,0"/>
+                                </VerticalStackLayout>
+
+                                <Image Grid.Column="2" Source="{AppThemeBinding Light=rightwhite.svg, Dark=rightdark.svg}" WidthRequest="22" HeightRequest="22" VerticalOptions="Center" />
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+
+        <!-- WIDOK DLA NIEZALOGOWANYCH -->
+        <VerticalStackLayout Grid.Row="1" HorizontalOptions="Center" VerticalOptions="Center" Spacing="15" Margin="0,0,0,100" IsVisible="{Binding IsNotLoggedIn}">
+            <Label Text="🔒" FontSize="60" HorizontalOptions="Center" />
+            <Label Text="Musisz się zalogować" FontSize="22" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}" HorizontalOptions="Center" />
+            <Label Text="Zaloguj się, aby pisać ze swoimi znajomymi." FontSize="14" TextColor="{AppThemeBinding Light=#666, Dark=#888}" HorizontalOptions="Center" HorizontalTextAlignment="Center" Margin="20,0"/>
+            <Button Text="PRZEJDŹ DO LOGOWANIA" CornerRadius="25" HeightRequest="50" BackgroundColor="#00E676" TextColor="Black" FontAttributes="Bold" FontSize="14" Clicked="OnGoToLoginClicked" Margin="0,15,0,0" WidthRequest="250"/>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

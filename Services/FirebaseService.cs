@@ -245,5 +245,42 @@ namespace Projekt_c4.Services
             }
             catch { return new List<User>(); }
         }
+
+        // --- FUNKCJE CZATU / WIADOMOŚCI ---
+        private string GetChatRoomId(int user1Id, int user2Id)
+        {
+            return user1Id < user2Id ? $"{user1Id}_{user2Id}" : $"{user2Id}_{user1Id}";
+        }
+
+        public async Task SendChatMessageAsync(ChatMessage message)
+        {
+            try
+            {
+                string roomId = GetChatRoomId(message.SenderId, message.ReceiverId);
+                await firebaseClient
+                    .Child("Chats")
+                    .Child(roomId)
+                    .Child(message.Id)
+                    .PutAsync(message);
+            }
+            catch { }
+        }
+
+        public async Task<List<ChatMessage>> GetChatMessagesAsync(int user1Id, int user2Id)
+        {
+            try
+            {
+                string roomId = GetChatRoomId(user1Id, user2Id);
+                var messages = await firebaseClient
+                    .Child("Chats")
+                    .Child(roomId)
+                    .OnceAsync<ChatMessage>();
+
+                return messages.Select(m => m.Object)
+                               .OrderBy(m => m.Timestamp)
+                               .ToList();
+            }
+            catch { return new List<ChatMessage>(); }
+        }
     }
 }

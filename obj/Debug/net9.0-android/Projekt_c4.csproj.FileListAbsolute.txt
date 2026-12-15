@@ -1337,3 +1337,13 @@
 /Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-xhdpi/icon_download_white.png
 /Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-hdpi/icon_download_white.png
 /Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-mdpi/icon_download_white.png
+/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-xxxhdpi/icon_chat_active.png
+/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-xxhdpi/icon_chat_active.png
+/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-xhdpi/icon_chat_active.png
+/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-hdpi/icon_chat_active.png
+/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-mdpi/icon_chat_active.png
+/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-xxxhdpi/icon_chat_inactive.png
+/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-xxhdpi/icon_chat_inactive.png
+/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-xhdpi/icon_chat_inactive.png
+/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-hdpi/icon_chat_inactive.png
+/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-mdpi/icon_chat_inactive.png

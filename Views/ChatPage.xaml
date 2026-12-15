@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Projekt_c4.Views.ChatPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#16181F}">
+
+    <Grid RowDefinitions="Auto, *, Auto">
+        <!-- NAGŁÓWEK CZATU -->
+        <Grid Grid.Row="0" Margin="15,40,15,10" ColumnDefinitions="Auto, Auto, *">
+            <Frame Grid.Column="0" WidthRequest="40" HeightRequest="40" CornerRadius="20" BackgroundColor="{AppThemeBinding Light=#E0E0E0, Dark=#1A1D24}" Padding="0" HasShadow="False" BorderColor="Transparent" VerticalOptions="Center">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBackTapped" />
+                </Frame.GestureRecognizers>
+                <Image Source="{AppThemeBinding Light=icon_back_white.svg, Dark=icon_back_dark.svg}" WidthRequest="18" HeightRequest="18" HorizontalOptions="Center" VerticalOptions="Center"/>
+            </Frame>
+
+            <Frame Grid.Column="1" WidthRequest="40" HeightRequest="40" CornerRadius="20" BackgroundColor="{AppThemeBinding Light=#E0E0E0, Dark=#222731}" Padding="0" HasShadow="False" BorderColor="Transparent" Margin="12,0,0,0" VerticalOptions="Center">
+                <Image x:Name="FriendAvatar" Aspect="AspectFill" />
+            </Frame>
+
+            <VerticalStackLayout Grid.Column="2" VerticalOptions="Center" Margin="12,0,0,0">
+                <Label x:Name="FriendNameLabel" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                <Label Text="Rozmowa" FontSize="11" TextColor="#00E676"/>
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- LISTA WIADOMOŚCI -->
+        <CollectionView Grid.Row="1" x:Name="MessagesCollectionView" Margin="15,5">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="0,4">
+                        <!-- WIADOMOŚĆ WYSŁANA PRZEZ MNIE (PRAWA STRONA) -->
+                        <Frame IsVisible="{Binding IsSentByMe}"
+                               HorizontalOptions="End"
+                               BackgroundColor="#00E676"
+                               CornerRadius="16"
+                               Padding="12,8"
+                               HasShadow="False"
+                               BorderColor="Transparent"
+                               MaximumWidthRequest="280">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="{Binding Text}" TextColor="Black" FontSize="15" />
+                                <Label Text="{Binding FormattedTime}" TextColor="#333333" FontSize="10" HorizontalOptions="End" />
+                            </VerticalStackLayout>
+                        </Frame>
+
+                        <!-- WIADOMOŚĆ OTRZYMANA (LEWA STRONA) -->
+                        <Frame IsVisible="{Binding IsReceivedByMe}"
+                               HorizontalOptions="Start"
+                               BackgroundColor="{AppThemeBinding Light=#E0E0E0, Dark=#222731}"
+                               CornerRadius="16"
+                               Padding="12,8"
+                               HasShadow="False"
+                               BorderColor="Transparent"
+                               MaximumWidthRequest="280">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="{Binding Text}" TextColor="{AppThemeBinding Light=Black, Dark=White}" FontSize="15" />
+                                <Label Text="{Binding FormattedTime}" TextColor="{AppThemeBinding Light=#666, Dark=#888}" FontSize="10" HorizontalOptions="Start" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- DOLNY PASEK WPISYWANIA WIADOMOŚCI -->
+        <Grid Grid.Row="2" ColumnDefinitions="*, Auto" Padding="15,10,15,15" BackgroundColor="{AppThemeBinding Light=#F5F5F5, Dark=#1A1D24}">
+            <Border Grid.Column="0" StrokeShape="RoundRectangle 20" BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#222731}" Padding="12,0" StrokeThickness="0" Margin="0,0,10,0">
+                <Entry x:Name="MessageEntry" Placeholder="Napisz wiadomość..." TextColor="{AppThemeBinding Light=Black, Dark=White}" PlaceholderColor="{AppThemeBinding Light=#666, Dark=#888}" BackgroundColor="Transparent" Completed="OnSendMessageClicked"/>
+            </Border>
+
+            <Button Grid.Column="1" Text="Wyślij" BackgroundColor="#00E676" TextColor="Black" FontAttributes="Bold" CornerRadius="20" HeightRequest="42" Padding="15,0" Clicked="OnSendMessageClicked"/>
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -26,9 +26,9 @@
             <ShellContent ContentTemplate="{DataTemplate views:SearchPage}" />
         </Tab>
 
-        <!-- ZAKŁADKA 4: SKRZYNKA ODBIORCZA -->
-        <Tab x:Name="InboxTab" Route="InboxTab" Title="Skrzynka" Icon="skrzynkainactive.png">
-            <ShellContent ContentTemplate="{DataTemplate views:InboxPage}" />
+        <!-- ZAKŁADKA 4: WIADOMOŚCI -->
+        <Tab x:Name="MessagesTab" Route="MessagesTab" Title="Wiadomości" Icon="icon_chat_inactive.svg">
+            <ShellContent ContentTemplate="{DataTemplate views:MessagesPage}" />
         </Tab>
 
         <!-- ZAKŁADKA 5: PROFIL / HISTORIA (DAWNY MAINPAGE) -->

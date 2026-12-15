@@ -6,6 +6,7 @@ using Microsoft.Maui.Dispatching;
 using Microsoft.Maui.Storage;
 using Projekt_c4.ViewModels;
 using Projekt_c4.Services;
+using Projekt_c4.Views;
 
 namespace Projekt_c4;
 
@@ -32,14 +33,14 @@ public partial class AppShell : Shell
         int myId = MainViewModel.Instance.CurrentUserId;
         if (myId == 0)
         {
-            InboxTab.Title = "Skrzynka";
+            MessagesTab.Title = "Wiadomości";
             return;
         }
 
         var pendingRequests = await App.FirebaseCloud.GetPendingRequestsAsync(myId);
 
         // Aktualizacja tytułu zakładki ze wskaźnikiem liczby nowych zaproszeń
-        InboxTab.Title = pendingRequests.Count > 0 ? $"Skrzynka ({pendingRequests.Count})" : "Skrzynka";
+        MessagesTab.Title = pendingRequests.Count > 0 ? $"Wiadomości ({pendingRequests.Count})" : "Wiadomości";
 
         foreach (var req in pendingRequests)
         {
@@ -66,7 +67,7 @@ public partial class AppShell : Shell
 
                         if (goToInbox)
                         {
-                            await Shell.Current.GoToAsync("//InboxTab");
+                            await Navigation.PushModalAsync(new InboxPage());
                         }
                     }
                 });
@@ -82,7 +83,7 @@ public partial class AppShell : Shell
         RunningTab.Icon = "runinactive.png";
         RoutesTab.Icon = "routesinactive.png";
         SearchTab.Icon = "searchinactive.png";
-        InboxTab.Icon = "skrzynkainactive.png";
+        MessagesTab.Icon = "icon_chat_inactive.svg";
         ProfileTab.Icon = "profileinactive.png";
 
         // Ustalanie aktywnej zakładki na podstawie aktualnej ścieżki
@@ -100,9 +101,9 @@ public partial class AppShell : Shell
         {
             SearchTab.Icon = "searchactive.png";
         }
-        else if (currentRoute.Contains("InboxTab"))
+        else if (currentRoute.Contains("MessagesTab"))
         {
-            InboxTab.Icon = "skrzynkaactive.png";
+            MessagesTab.Icon = "icon_chat_active.svg";
         }
         else if (currentRoute.Contains("ProfileTab") || currentRoute.Contains("MainPage"))
         {
