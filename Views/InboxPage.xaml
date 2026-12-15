@@ -11,7 +11,16 @@
     </ContentPage.BindingContext>
 
     <Grid RowDefinitions="Auto, *">
-        <Label Grid.Row="0" Text="Skrzynka odbiorcza" FontSize="26" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}" Margin="20,40,20,10"/>
+        <!-- GÓRNY PASEK Z PRZYCISKIEM POWROTU -->
+        <Grid Grid.Row="0" Margin="15,40,15,15" ColumnDefinitions="Auto, *">
+            <Frame Grid.Column="0" WidthRequest="40" HeightRequest="40" CornerRadius="20" BackgroundColor="{AppThemeBinding Light=#E0E0E0, Dark=#1A1D24}" Padding="0" HasShadow="False" BorderColor="Transparent">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBackTapped" />
+                </Frame.GestureRecognizers>
+                <Image Source="{AppThemeBinding Light=icon_back_white.svg, Dark=icon_back_dark.svg}" WidthRequest="18" HeightRequest="18" HorizontalOptions="Center" VerticalOptions="Center"/>
+            </Frame>
+            <Label Grid.Column="1" Text="Skrzynka odbiorcza" HorizontalOptions="Center" VerticalOptions="Center" TextColor="{AppThemeBinding Light=Black, Dark=White}" FontAttributes="Bold" FontSize="20" Margin="-40,0,0,0" />
+        </Grid>
 
         <!-- WIDOK ZALOGOWANY -->
         <Grid Grid.Row="1" IsVisible="{Binding IsLoggedIn}">

@@ -49,6 +49,11 @@ namespace Projekt_c4.Views
             }
         }
 
+        private async void OnBackTapped(object sender, EventArgs e)
+        {
+            await Navigation.PopModalAsync();
+        }
+
         private void OnGoToLoginClicked(object sender, EventArgs e)
         {
             Shell.Current.GoToAsync("//ProfileTab");
