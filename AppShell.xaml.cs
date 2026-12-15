@@ -1,11 +1,78 @@
-﻿namespace Projekt_c4;
+﻿using System;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.Maui.Controls;
+using Microsoft.Maui.Dispatching;
+using Microsoft.Maui.Storage;
+using Projekt_c4.ViewModels;
+using Projekt_c4.Services;
+
+namespace Projekt_c4;
 
 public partial class AppShell : Shell
 {
-	public AppShell()
-	{
-		InitializeComponent();
-	}
+    private IDispatcherTimer? _friendCheckTimer;
+
+    public AppShell()
+    {
+        InitializeComponent();
+        StartFriendRequestChecker();
+    }
+
+    private void StartFriendRequestChecker()
+    {
+        _friendCheckTimer = Dispatcher.CreateTimer();
+        _friendCheckTimer.Interval = TimeSpan.FromSeconds(8);
+        _friendCheckTimer.Tick += async (s, e) => await CheckForNewFriendRequestsAsync();
+        _friendCheckTimer.Start();
+    }
+
+    private async Task CheckForNewFriendRequestsAsync()
+    {
+        int myId = MainViewModel.Instance.CurrentUserId;
+        if (myId == 0)
+        {
+            InboxTab.Title = "Skrzynka";
+            return;
+        }
+
+        var pendingRequests = await App.FirebaseCloud.GetPendingRequestsAsync(myId);
+
+        // Aktualizacja tytułu zakładki ze wskaźnikiem liczby nowych zaproszeń
+        InboxTab.Title = pendingRequests.Count > 0 ? $"Skrzynka ({pendingRequests.Count})" : "Skrzynka";
+
+        foreach (var req in pendingRequests)
+        {
+            string notifiedKey = $"NotifiedReq_{req.Id}";
+            if (!Preferences.Default.Get(notifiedKey, false))
+            {
+                Preferences.Default.Set(notifiedKey, true);
+
+                // Poproś o uprawnienia (Android 13+) i wyślij powiadomienie w systemie Android
+                await NotificationService.RequestNotificationPermissionAsync();
+                NotificationService.ShowFriendRequestNotification(req.SenderName);
+
+                // Wyświetlenie okna in-app w otwartej aplikacji
+                MainThread.BeginInvokeOnMainThread(async () =>
+                {
+                    if (Shell.Current?.CurrentPage != null)
+                    {
+                        bool goToInbox = await Shell.Current.CurrentPage.DisplayAlert(
+                            "Nowe zaproszenie 👥",
+                            $"{req.SenderName} przesłał Ci zaproszenie do znajomych!",
+                            "Otwórz Skrzynkę",
+                            "Później"
+                        );
+
+                        if (goToInbox)
+                        {
+                            await Shell.Current.GoToAsync("//InboxTab");
+                        }
+                    }
+                });
+            }
+        }
+    }
 
     protected override void OnNavigated(ShellNavigatedEventArgs args)
     {
