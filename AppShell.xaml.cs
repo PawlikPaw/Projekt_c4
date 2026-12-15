@@ -37,10 +37,8 @@ public partial class AppShell : Shell
             return;
         }
 
+        // 1. ZAPROSZENIA DO ZNAJOMYCH
         var pendingRequests = await App.FirebaseCloud.GetPendingRequestsAsync(myId);
-
-        // Aktualizacja tytułu zakładki ze wskaźnikiem liczby nowych zaproszeń
-        MessagesTab.Title = pendingRequests.Count > 0 ? $"Wiadomości ({pendingRequests.Count})" : "Wiadomości";
 
         foreach (var req in pendingRequests)
         {
@@ -49,11 +47,9 @@ public partial class AppShell : Shell
             {
                 Preferences.Default.Set(notifiedKey, true);
 
-                // Poproś o uprawnienia (Android 13+) i wyślij powiadomienie w systemie Android
                 await NotificationService.RequestNotificationPermissionAsync();
                 NotificationService.ShowFriendRequestNotification(req.SenderName);
 
-                // Wyświetlenie okna in-app w otwartej aplikacji
                 MainThread.BeginInvokeOnMainThread(async () =>
                 {
                     if (Shell.Current?.CurrentPage != null)
@@ -73,6 +69,47 @@ public partial class AppShell : Shell
                 });
             }
         }
+
+        // 2. NOWE WIADOMOŚCI CZATOWE OD ZNAJOMYCH
+        var friends = await App.FirebaseCloud.GetFriendsAsync(myId);
+
+        foreach (var friend in friends)
+        {
+            var msgs = await App.FirebaseCloud.GetChatMessagesAsync(myId, friend.Id);
+            var lastMsg = msgs.LastOrDefault(m => m.ReceiverId == myId);
+
+            if (lastMsg != null)
+            {
+                string msgKey = $"NotifiedMsg_{lastMsg.Id}";
+                if (!Preferences.Default.Get(msgKey, false))
+                {
+                    Preferences.Default.Set(msgKey, true);
+
+                    await NotificationService.RequestNotificationPermissionAsync();
+                    NotificationService.ShowChatMessageNotification(friend.FullName, lastMsg.Text);
+
+                    MainThread.BeginInvokeOnMainThread(async () =>
+                    {
+                        if (Shell.Current?.CurrentPage != null)
+                        {
+                            bool openChat = await Shell.Current.CurrentPage.DisplayAlert(
+                                "Nowa wiadomość 💬",
+                                $"{friend.FullName}: \"{lastMsg.Text}\"",
+                                "Odpowiedz",
+                                "Zamknij"
+                            );
+
+                            if (openChat)
+                            {
+                                await Navigation.PushModalAsync(new ChatPage(friend));
+                            }
+                        }
+                    });
+                }
+            }
+        }
+
+        MessagesTab.Title = pendingRequests.Count > 0 ? $"Wiadomości ({pendingRequests.Count})" : "Wiadomości";
     }
 
     protected override void OnNavigated(ShellNavigatedEventArgs args)

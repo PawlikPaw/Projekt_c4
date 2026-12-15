@@ -70,5 +70,47 @@ namespace Projekt_c4.Services
             catch { }
 #endif
         }
+
+        public static void ShowChatMessageNotification(string senderName, string messageText)
+        {
+            string title = $"Nowa wiadomość od: {senderName} 💬";
+            string message = $"\"{messageText}\"";
+
+#if ANDROID
+            try
+            {
+                var context = Android.App.Application.Context;
+                var channelId = "runnner_chat_messages";
+
+                var notificationManager = context.GetSystemService(Context.NotificationService) as NotificationManager;
+
+                if (Build.VERSION.SdkInt >= BuildVersionCodes.O)
+                {
+                    var channel = new NotificationChannel(channelId, "Wiadomości czatu", NotificationImportance.High)
+                    {
+                        Description = "Powiadomienia o nowych wiadomościach od znajomych"
+                    };
+                    notificationManager?.CreateNotificationChannel(channel);
+                }
+
+                var intent = new Intent(context, typeof(Projekt_c4.MainActivity));
+                intent.AddFlags(ActivityFlags.ClearTop | ActivityFlags.SingleTop);
+                var pendingIntent = PendingIntent.GetActivity(context, 0, intent, PendingIntentFlags.UpdateCurrent | PendingIntentFlags.Immutable);
+
+                var builder = new NotificationCompat.Builder(context, channelId)
+                    .SetSmallIcon(Microsoft.Maui.Resource.Drawable.dotnet_bot)
+                    .SetContentTitle(title)
+                    .SetContentText(message)
+                    .SetAutoCancel(true)
+                    .SetPriority(NotificationCompat.PriorityHigh)
+                    .SetDefaults((int)NotificationDefaults.All)
+                    .SetContentIntent(pendingIntent);
+
+                int notificationId = (int)(DateTime.Now.Ticks % int.MaxValue);
+                notificationManager?.Notify(notificationId, builder.Build());
+            }
+            catch { }
+#endif
+        }
     }
 }
