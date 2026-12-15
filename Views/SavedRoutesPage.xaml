@@ -24,7 +24,13 @@
                 <DataTemplate>
                     <Frame Margin="0,5,0,10" Padding="20" CornerRadius="15" BackgroundColor="{AppThemeBinding Light=#E0E0E0, Dark=#1A1D24}" BorderColor="Transparent">
                         <Grid ColumnDefinitions="*, Auto, Auto, Auto">
-                            <Label Grid.Column="0" Text="{Binding Title}" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}" VerticalOptions="Center"/>
+                            <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                                <Label Text="{Binding Title}" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                                <HorizontalStackLayout Spacing="5" IsVisible="{Binding IsDownloaded}" Margin="0,2,0,0">
+                                    <Label Text="📥 Pobrana" FontSize="11" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#555555, Dark=#00E676}"/>
+                                    <Label Text="{Binding OriginalAuthor, StringFormat='(od: {0})'}" FontSize="11" TextColor="{AppThemeBinding Light=#666666, Dark=#888888}"/>
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
                             <Image Grid.Column="1" Source="{AppThemeBinding Light=editwhite.png, Dark=editdark.png}" WidthRequest="22" HeightRequest="22" VerticalOptions="Center" Margin="0,0,15,0">
                                 <Image.GestureRecognizers>
                                     <TapGestureRecognizer Tapped="OnEditTapped" CommandParameter="{Binding .}" />

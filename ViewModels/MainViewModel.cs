@@ -178,7 +178,10 @@ namespace Projekt_c4.ViewModels
             foreach (var workout in cloudWorkouts.OrderByDescending(w => w.Date))
             {
                 Workouts.Add(workout);
-                stepsSum += (int)(workout.DistanceKm * 1300);
+                if (!workout.IsDownloaded)
+                {
+                    stepsSum += (int)(workout.DistanceKm * 1300);
+                }
             }
             TotalSteps = stepsSum;
         }
@@ -193,7 +196,11 @@ namespace Projekt_c4.ViewModels
             // Usuń z widoku
             Workouts.Remove(workout);
 
-            TotalSteps -= (int)(workout.DistanceKm * 1300);
+            if (!workout.IsDownloaded)
+            {
+                TotalSteps -= (int)(workout.DistanceKm * 1300);
+                if (TotalSteps < 0) TotalSteps = 0;
+            }
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;

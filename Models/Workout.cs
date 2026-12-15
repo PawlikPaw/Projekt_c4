@@ -19,6 +19,9 @@ namespace Projekt_c4.Models
         public TimeSpan Duration { get; set; }
         public string PaceString { get; set; } = string.Empty;
 
+        public bool IsDownloaded { get; set; } = false;
+        public string OriginalAuthor { get; set; } = string.Empty;
+
         // Kompresja koordynatów GPS do bazy danych (jako zwykły tekst JSON)
         public string RouteJson { get; set; } = string.Empty;
 

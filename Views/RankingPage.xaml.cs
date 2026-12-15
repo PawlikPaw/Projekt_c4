@@ -86,7 +86,7 @@ namespace Projekt_c4.Views
             foreach (var user in participants)
             {
                 var workouts = await App.FirebaseCloud.PullWorkoutsAsync(user.Id);
-                int stepsSum = workouts.Sum(w => (int)(w.DistanceKm * 1300));
+                int stepsSum = workouts.Where(w => !w.IsDownloaded).Sum(w => (int)(w.DistanceKm * 1300));
 
                 rankingList.Add(new RankingItem
                 {

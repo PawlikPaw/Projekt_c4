@@ -275,34 +275,34 @@ target triple = "aarch64-unknown-linux-android21"
 		ptr null; uint8_t* java_map
 	}, ; 21
 	%struct.TypeMapModule {
-		[16 x i8] [ i8 u0x4e, i8 u0x5b, i8 u0xcf, i8 u0x87, i8 u0x74, i8 u0x9b, i8 u0x10, i8 u0x46, i8 u0xa8, i8 u0xdb, i8 u0xcc, i8 u0xec, i8 u0x05, i8 u0x9d, i8 u0x73, i8 u0xf0 ], ; module_uuid: 87cf5b4e-9b74-4610-a8db-ccec059d73f0
-		i32 2, ; uint32_t entry_count
-		i32 0, ; uint32_t duplicate_count
+		[16 x i8] [ i8 u0x52, i8 u0xd0, i8 u0xb9, i8 u0x04, i8 u0x60, i8 u0x81, i8 u0xf2, i8 u0x46, i8 u0xa1, i8 u0x65, i8 u0x4e, i8 u0xb9, i8 u0x05, i8 u0x0a, i8 u0x08, i8 u0xff ], ; module_uuid: 04b9d052-8160-46f2-a165-4eb9050a08ff
+		i32 24, ; uint32_t entry_count
+		i32 3, ; uint32_t duplicate_count
 		ptr @module22_managed_to_java, ; TypeMapModuleEntry* map
-		ptr null, ; TypeMapModuleEntry* duplicate_map
-		ptr @.TypeMapModule.22_assembly_name, ; assembly_name: Projekt_c4
+		ptr @module22_managed_to_java_duplicates, ; TypeMapModuleEntry* duplicate_map
+		ptr @.TypeMapModule.22_assembly_name, ; assembly_name: Xamarin.AndroidX.Navigation.Runtime
 		ptr null, ; MonoImage* image
 		i32 0, ; uint32_t java_name_width
 		ptr null; uint8_t* java_map
 	}, ; 22
 	%struct.TypeMapModule {
-		[16 x i8] [ i8 u0x52, i8 u0xd0, i8 u0xb9, i8 u0x04, i8 u0x60, i8 u0x81, i8 u0xf2, i8 u0x46, i8 u0xa1, i8 u0x65, i8 u0x4e, i8 u0xb9, i8 u0x05, i8 u0x0a, i8 u0x08, i8 u0xff ], ; module_uuid: 04b9d052-8160-46f2-a165-4eb9050a08ff
-		i32 24, ; uint32_t entry_count
-		i32 3, ; uint32_t duplicate_count
+		[16 x i8] [ i8 u0x59, i8 u0x9d, i8 u0x7d, i8 u0x7a, i8 u0x3e, i8 u0xfa, i8 u0xc4, i8 u0x4d, i8 u0xa2, i8 u0x63, i8 u0xfc, i8 u0xb8, i8 u0x38, i8 u0x2a, i8 u0x7f, i8 u0x91 ], ; module_uuid: 7a7d9d59-fa3e-4dc4-a263-fcb8382a7f91
+		i32 16, ; uint32_t entry_count
+		i32 10, ; uint32_t duplicate_count
 		ptr @module23_managed_to_java, ; TypeMapModuleEntry* map
 		ptr @module23_managed_to_java_duplicates, ; TypeMapModuleEntry* duplicate_map
-		ptr @.TypeMapModule.23_assembly_name, ; assembly_name: Xamarin.AndroidX.Navigation.Runtime
+		ptr @.TypeMapModule.23_assembly_name, ; assembly_name: Xamarin.AndroidX.ViewPager2
 		ptr null, ; MonoImage* image
 		i32 0, ; uint32_t java_name_width
 		ptr null; uint8_t* java_map
 	}, ; 23
 	%struct.TypeMapModule {
-		[16 x i8] [ i8 u0x59, i8 u0x9d, i8 u0x7d, i8 u0x7a, i8 u0x3e, i8 u0xfa, i8 u0xc4, i8 u0x4d, i8 u0xa2, i8 u0x63, i8 u0xfc, i8 u0xb8, i8 u0x38, i8 u0x2a, i8 u0x7f, i8 u0x91 ], ; module_uuid: 7a7d9d59-fa3e-4dc4-a263-fcb8382a7f91
-		i32 16, ; uint32_t entry_count
-		i32 10, ; uint32_t duplicate_count
+		[16 x i8] [ i8 u0x5c, i8 u0x36, i8 u0xb9, i8 u0xe7, i8 u0xbc, i8 u0x06, i8 u0x40, i8 u0x4d, i8 u0x87, i8 u0x61, i8 u0x36, i8 u0x65, i8 u0x50, i8 u0x46, i8 u0xb3, i8 u0x91 ], ; module_uuid: e7b9365c-06bc-4d40-8761-36655046b391
+		i32 2, ; uint32_t entry_count
+		i32 0, ; uint32_t duplicate_count
 		ptr @module24_managed_to_java, ; TypeMapModuleEntry* map
-		ptr @module24_managed_to_java_duplicates, ; TypeMapModuleEntry* duplicate_map
-		ptr @.TypeMapModule.24_assembly_name, ; assembly_name: Xamarin.AndroidX.ViewPager2
+		ptr null, ; TypeMapModuleEntry* duplicate_map
+		ptr @.TypeMapModule.24_assembly_name, ; assembly_name: Projekt_c4
 		ptr null, ; MonoImage* image
 		i32 0, ; uint32_t java_name_width
 		ptr null; uint8_t* java_map
@@ -22824,18 +22824,7 @@ target triple = "aarch64-unknown-linux-android21"
 	} ; 36
 ], align 4
 
-@module22_managed_to_java = internal dso_local constant [2 x %struct.TypeMapModuleEntry] [
-	%struct.TypeMapModuleEntry {
-		i32 u0x0200000a, ; uint32_t type_token_id
-		i32 906; uint32_t java_map_index
-	}, ; 0
-	%struct.TypeMapModuleEntry {
-		i32 u0x0200000b, ; uint32_t type_token_id
-		i32 773; uint32_t java_map_index
-	} ; 1
-], align 4
-
-@module23_managed_to_java = internal dso_local constant [24 x %struct.TypeMapModuleEntry] [
+@module22_managed_to_java = internal dso_local constant [24 x %struct.TypeMapModuleEntry] [
 	%struct.TypeMapModuleEntry {
 		i32 u0x02000013, ; uint32_t type_token_id
 		i32 9530; uint32_t java_map_index
@@ -22934,7 +22923,7 @@ target triple = "aarch64-unknown-linux-android21"
 	} ; 23
 ], align 4
 
-@module23_managed_to_java_duplicates = internal dso_local constant [3 x %struct.TypeMapModuleEntry] [
+@module22_managed_to_java_duplicates = internal dso_local constant [3 x %struct.TypeMapModuleEntry] [
 	%struct.TypeMapModuleEntry {
 		i32 u0x0200001a, ; uint32_t type_token_id
 		i32 8710; uint32_t java_map_index
@@ -22949,7 +22938,7 @@ target triple = "aarch64-unknown-linux-android21"
 	} ; 2
 ], align 4
 
-@module24_managed_to_java = internal dso_local constant [16 x %struct.TypeMapModuleEntry] [
+@module23_managed_to_java = internal dso_local constant [16 x %struct.TypeMapModuleEntry] [
 	%struct.TypeMapModuleEntry {
 		i32 u0x02000010, ; uint32_t type_token_id
 		i32 6235; uint32_t java_map_index
@@ -23016,7 +23005,7 @@ target triple = "aarch64-unknown-linux-android21"
 	} ; 15
 ], align 4
 
-@module24_managed_to_java_duplicates = internal dso_local constant [10 x %struct.TypeMapModuleEntry] [
+@module23_managed_to_java_duplicates = internal dso_local constant [10 x %struct.TypeMapModuleEntry] [
 	%struct.TypeMapModuleEntry {
 		i32 u0x02000015, ; uint32_t type_token_id
 		i32 5767; uint32_t java_map_index
@@ -23057,6 +23046,17 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 u0x02000029, ; uint32_t type_token_id
 		i32 9945; uint32_t java_map_index
 	} ; 9
+], align 4
+
+@module24_managed_to_java = internal dso_local constant [2 x %struct.TypeMapModuleEntry] [
+	%struct.TypeMapModuleEntry {
+		i32 u0x0200000a, ; uint32_t type_token_id
+		i32 906; uint32_t java_map_index
+	}, ; 0
+	%struct.TypeMapModuleEntry {
+		i32 u0x0200000b, ; uint32_t type_token_id
+		i32 773; uint32_t java_map_index
+	} ; 1
 ], align 4
 
 @module25_managed_to_java = internal dso_local constant [5 x %struct.TypeMapModuleEntry] [
@@ -78180,9 +78180,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 7894; uint32_t java_name_index
 	}, ; 149
 	%struct.TypeMapJava {
-		i32 23, ; uint32_t module_index
+		i32 22, ; uint32_t module_index
 		i32 u0x0200001f, ; uint32_t type_token_id
-		i32 8606; uint32_t java_name_index
+		i32 8604; uint32_t java_name_index
 	}, ; 150
 	%struct.TypeMapJava {
 		i32 68, ; uint32_t module_index
@@ -78630,9 +78630,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 1469; uint32_t java_name_index
 	}, ; 239
 	%struct.TypeMapJava {
-		i32 24, ; uint32_t module_index
+		i32 23, ; uint32_t module_index
 		i32 u0x00000000, ; uint32_t type_token_id
-		i32 8618; uint32_t java_name_index
+		i32 8616; uint32_t java_name_index
 	}, ; 240
 	%struct.TypeMapJava {
 		i32 64, ; uint32_t module_index
@@ -78665,9 +78665,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 3157; uint32_t java_name_index
 	}, ; 246
 	%struct.TypeMapJava {
-		i32 23, ; uint32_t module_index
+		i32 22, ; uint32_t module_index
 		i32 u0x02000023, ; uint32_t type_token_id
-		i32 8609; uint32_t java_name_index
+		i32 8607; uint32_t java_name_index
 	}, ; 247
 	%struct.TypeMapJava {
 		i32 86, ; uint32_t module_index
@@ -81215,9 +81215,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 7481; uint32_t java_name_index
 	}, ; 756
 	%struct.TypeMapJava {
-		i32 23, ; uint32_t module_index
+		i32 22, ; uint32_t module_index
 		i32 u0x0200002a, ; uint32_t type_token_id
-		i32 8602; uint32_t java_name_index
+		i32 8600; uint32_t java_name_index
 	}, ; 757
 	%struct.TypeMapJava {
 		i32 21, ; uint32_t module_index
@@ -81295,9 +81295,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 11093; uint32_t java_name_index
 	}, ; 772
 	%struct.TypeMapJava {
-		i32 22, ; uint32_t module_index
+		i32 24, ; uint32_t module_index
 		i32 u0x0200000b, ; uint32_t type_token_id
-		i32 8588; uint32_t java_name_index
+		i32 8628; uint32_t java_name_index
 	}, ; 773
 	%struct.TypeMapJava {
 		i32 79, ; uint32_t module_index
@@ -81960,9 +81960,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 11917; uint32_t java_name_index
 	}, ; 905
 	%struct.TypeMapJava {
-		i32 22, ; uint32_t module_index
+		i32 24, ; uint32_t module_index
 		i32 u0x0200000a, ; uint32_t type_token_id
-		i32 8587; uint32_t java_name_index
+		i32 8627; uint32_t java_name_index
 	}, ; 906
 	%struct.TypeMapJava {
 		i32 21, ; uint32_t module_index
@@ -82425,9 +82425,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 6753; uint32_t java_name_index
 	}, ; 998
 	%struct.TypeMapJava {
-		i32 23, ; uint32_t module_index
+		i32 22, ; uint32_t module_index
 		i32 u0x02000032, ; uint32_t type_token_id
-		i32 8611; uint32_t java_name_index
+		i32 8609; uint32_t java_name_index
 	}, ; 999
 	%struct.TypeMapJava {
 		i32 79, ; uint32_t module_index
@@ -83510,9 +83510,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 6436; uint32_t java_name_index
 	}, ; 1215
 	%struct.TypeMapJava {
-		i32 24, ; uint32_t module_index
+		i32 23, ; uint32_t module_index
 		i32 u0x00000000, ; uint32_t type_token_id
-		i32 8616; uint32_t java_name_index
+		i32 8614; uint32_t java_name_index
 	}, ; 1216
 	%struct.TypeMapJava {
 		i32 79, ; uint32_t module_index
@@ -84045,9 +84045,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 4575; uint32_t java_name_index
 	}, ; 1322
 	%struct.TypeMapJava {
-		i32 23, ; uint32_t module_index
+		i32 22, ; uint32_t module_index
 		i32 u0x00000000, ; uint32_t type_token_id
-		i32 8603; uint32_t java_name_index
+		i32 8601; uint32_t java_name_index
 	}, ; 1323
 	%struct.TypeMapJava {
 		i32 32, ; uint32_t module_index
@@ -84145,9 +84145,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 4047; uint32_t java_name_index
 	}, ; 1342
 	%struct.TypeMapJava {
-		i32 24, ; uint32_t module_index
+		i32 23, ; uint32_t module_index
 		i32 u0x02000013, ; uint32_t type_token_id
-		i32 8621; uint32_t java_name_index
+		i32 8619; uint32_t java_name_index
 	}, ; 1343
 	%struct.TypeMapJava {
 		i32 21, ; uint32_t module_index
@@ -87180,9 +87180,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 11792; uint32_t java_name_index
 	}, ; 1949
 	%struct.TypeMapJava {
-		i32 23, ; uint32_t module_index
+		i32 22, ; uint32_t module_index
 		i32 u0x00000000, ; uint32_t type_token_id
-		i32 8600; uint32_t java_name_index
+		i32 8598; uint32_t java_name_index
 	}, ; 1950
 	%struct.TypeMapJava {
 		i32 45, ; uint32_t module_index
@@ -92575,9 +92575,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 912; uint32_t java_name_index
 	}, ; 3028
 	%struct.TypeMapJava {
-		i32 23, ; uint32_t module_index
+		i32 22, ; uint32_t module_index
 		i32 u0x02000029, ; uint32_t type_token_id
-		i32 8594; uint32_t java_name_index
+		i32 8592; uint32_t java_name_index
 	}, ; 3029
 	%struct.TypeMapJava {
 		i32 79, ; uint32_t module_index
@@ -92815,9 +92815,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 10025; uint32_t java_name_index
 	}, ; 3076
 	%struct.TypeMapJava {
-		i32 23, ; uint32_t module_index
+		i32 22, ; uint32_t module_index
 		i32 u0x02000014, ; uint32_t type_token_id
-		i32 8590; uint32_t java_name_index
+		i32 8588; uint32_t java_name_index
 	}, ; 3077
 	%struct.TypeMapJava {
 		i32 79, ; uint32_t module_index
@@ -93560,9 +93560,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 11303; uint32_t java_name_index
 	}, ; 3225
 	%struct.TypeMapJava {
-		i32 24, ; uint32_t module_index
+		i32 23, ; uint32_t module_index
 		i32 u0x00000000, ; uint32_t type_token_id
-		i32 8619; uint32_t java_name_index
+		i32 8617; uint32_t java_name_index
 	}, ; 3226
 	%struct.TypeMapJava {
 		i32 82, ; uint32_t module_index
@@ -95430,9 +95430,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 6876; uint32_t java_name_index
 	}, ; 3599
 	%struct.TypeMapJava {
-		i32 23, ; uint32_t module_index
+		i32 22, ; uint32_t module_index
 		i32 u0x02000018, ; uint32_t type_token_id
-		i32 8598; uint32_t java_name_index
+		i32 8596; uint32_t java_name_index
 	}, ; 3600
 	%struct.TypeMapJava {
 		i32 61, ; uint32_t module_index
@@ -95445,9 +95445,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 10908; uint32_t java_name_index
 	}, ; 3602
 	%struct.TypeMapJava {
-		i32 23, ; uint32_t module_index
+		i32 22, ; uint32_t module_index
 		i32 u0x0200002e, ; uint32_t type_token_id
-		i32 8604; uint32_t java_name_index
+		i32 8602; uint32_t java_name_index
 	}, ; 3603
 	%struct.TypeMapJava {
 		i32 64, ; uint32_t module_index
@@ -99240,9 +99240,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 8986; uint32_t java_name_index
 	}, ; 4361
 	%struct.TypeMapJava {
-		i32 24, ; uint32_t module_index
+		i32 23, ; uint32_t module_index
 		i32 u0x02000011, ; uint32_t type_token_id
-		i32 8614; uint32_t java_name_index
+		i32 8612; uint32_t java_name_index
 	}, ; 4362
 	%struct.TypeMapJava {
 		i32 16, ; uint32_t module_index
@@ -101100,9 +101100,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 3776; uint32_t java_name_index
 	}, ; 4733
 	%struct.TypeMapJava {
-		i32 23, ; uint32_t module_index
+		i32 22, ; uint32_t module_index
 		i32 u0x02000016, ; uint32_t type_token_id
-		i32 8596; uint32_t java_name_index
+		i32 8594; uint32_t java_name_index
 	}, ; 4734
 	%struct.TypeMapJava {
 		i32 79, ; uint32_t module_index
@@ -102685,9 +102685,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 11726; uint32_t java_name_index
 	}, ; 5050
 	%struct.TypeMapJava {
-		i32 24, ; uint32_t module_index
+		i32 23, ; uint32_t module_index
 		i32 u0x00000000, ; uint32_t type_token_id
-		i32 8620; uint32_t java_name_index
+		i32 8618; uint32_t java_name_index
 	}, ; 5051
 	%struct.TypeMapJava {
 		i32 83, ; uint32_t module_index
@@ -103015,9 +103015,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 2024; uint32_t java_name_index
 	}, ; 5116
 	%struct.TypeMapJava {
-		i32 24, ; uint32_t module_index
+		i32 23, ; uint32_t module_index
 		i32 u0x0200001c, ; uint32_t type_token_id
-		i32 8617; uint32_t java_name_index
+		i32 8615; uint32_t java_name_index
 	}, ; 5117
 	%struct.TypeMapJava {
 		i32 79, ; uint32_t module_index
@@ -103215,9 +103215,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 8734; uint32_t java_name_index
 	}, ; 5156
 	%struct.TypeMapJava {
-		i32 23, ; uint32_t module_index
+		i32 22, ; uint32_t module_index
 		i32 u0x02000024, ; uint32_t type_token_id
-		i32 8610; uint32_t java_name_index
+		i32 8608; uint32_t java_name_index
 	}, ; 5157
 	%struct.TypeMapJava {
 		i32 64, ; uint32_t module_index
@@ -103505,9 +103505,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 3826; uint32_t java_name_index
 	}, ; 5214
 	%struct.TypeMapJava {
-		i32 24, ; uint32_t module_index
+		i32 23, ; uint32_t module_index
 		i32 u0x02000012, ; uint32_t type_token_id
-		i32 8615; uint32_t java_name_index
+		i32 8613; uint32_t java_name_index
 	}, ; 5215
 	%struct.TypeMapJava {
 		i32 79, ; uint32_t module_index
@@ -106265,9 +106265,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 6828; uint32_t java_name_index
 	}, ; 5766
 	%struct.TypeMapJava {
-		i32 24, ; uint32_t module_index
+		i32 23, ; uint32_t module_index
 		i32 u0x02000014, ; uint32_t type_token_id
-		i32 8622; uint32_t java_name_index
+		i32 8620; uint32_t java_name_index
 	}, ; 5767
 	%struct.TypeMapJava {
 		i32 79, ; uint32_t module_index
@@ -107430,9 +107430,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 10139; uint32_t java_name_index
 	}, ; 5999
 	%struct.TypeMapJava {
-		i32 23, ; uint32_t module_index
+		i32 22, ; uint32_t module_index
 		i32 u0x02000028, ; uint32_t type_token_id
-		i32 8593; uint32_t java_name_index
+		i32 8591; uint32_t java_name_index
 	}, ; 6000
 	%struct.TypeMapJava {
 		i32 79, ; uint32_t module_index
@@ -108345,9 +108345,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 7737; uint32_t java_name_index
 	}, ; 6182
 	%struct.TypeMapJava {
-		i32 23, ; uint32_t module_index
+		i32 22, ; uint32_t module_index
 		i32 u0x0200001e, ; uint32_t type_token_id
-		i32 8605; uint32_t java_name_index
+		i32 8603; uint32_t java_name_index
 	}, ; 6183
 	%struct.TypeMapJava {
 		i32 79, ; uint32_t module_index
@@ -108490,9 +108490,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 516; uint32_t java_name_index
 	}, ; 6211
 	%struct.TypeMapJava {
-		i32 23, ; uint32_t module_index
+		i32 22, ; uint32_t module_index
 		i32 u0x02000022, ; uint32_t type_token_id
-		i32 8608; uint32_t java_name_index
+		i32 8606; uint32_t java_name_index
 	}, ; 6212
 	%struct.TypeMapJava {
 		i32 79, ; uint32_t module_index
@@ -108605,9 +108605,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 9546; uint32_t java_name_index
 	}, ; 6234
 	%struct.TypeMapJava {
-		i32 24, ; uint32_t module_index
+		i32 23, ; uint32_t module_index
 		i32 u0x02000010, ; uint32_t type_token_id
-		i32 8613; uint32_t java_name_index
+		i32 8611; uint32_t java_name_index
 	}, ; 6235
 	%struct.TypeMapJava {
 		i32 79, ; uint32_t module_index
@@ -110890,9 +110890,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 7644; uint32_t java_name_index
 	}, ; 6691
 	%struct.TypeMapJava {
-		i32 24, ; uint32_t module_index
+		i32 23, ; uint32_t module_index
 		i32 u0x00000000, ; uint32_t type_token_id
-		i32 8623; uint32_t java_name_index
+		i32 8621; uint32_t java_name_index
 	}, ; 6692
 	%struct.TypeMapJava {
 		i32 79, ; uint32_t module_index
@@ -114685,9 +114685,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 11465; uint32_t java_name_index
 	}, ; 7450
 	%struct.TypeMapJava {
-		i32 23, ; uint32_t module_index
+		i32 22, ; uint32_t module_index
 		i32 u0x02000033, ; uint32_t type_token_id
-		i32 8595; uint32_t java_name_index
+		i32 8593; uint32_t java_name_index
 	}, ; 7451
 	%struct.TypeMapJava {
 		i32 79, ; uint32_t module_index
@@ -115210,9 +115210,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 3074; uint32_t java_name_index
 	}, ; 7555
 	%struct.TypeMapJava {
-		i32 24, ; uint32_t module_index
+		i32 23, ; uint32_t module_index
 		i32 u0x00000000, ; uint32_t type_token_id
-		i32 8628; uint32_t java_name_index
+		i32 8626; uint32_t java_name_index
 	}, ; 7556
 	%struct.TypeMapJava {
 		i32 79, ; uint32_t module_index
@@ -120290,9 +120290,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 7991; uint32_t java_name_index
 	}, ; 8571
 	%struct.TypeMapJava {
-		i32 23, ; uint32_t module_index
+		i32 22, ; uint32_t module_index
 		i32 u0x0200001d, ; uint32_t type_token_id
-		i32 8601; uint32_t java_name_index
+		i32 8599; uint32_t java_name_index
 	}, ; 8572
 	%struct.TypeMapJava {
 		i32 79, ; uint32_t module_index
@@ -120980,9 +120980,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 1465; uint32_t java_name_index
 	}, ; 8709
 	%struct.TypeMapJava {
-		i32 23, ; uint32_t module_index
+		i32 22, ; uint32_t module_index
 		i32 u0x00000000, ; uint32_t type_token_id
-		i32 8599; uint32_t java_name_index
+		i32 8597; uint32_t java_name_index
 	}, ; 8710
 	%struct.TypeMapJava {
 		i32 79, ; uint32_t module_index
@@ -121295,9 +121295,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 5891; uint32_t java_name_index
 	}, ; 8772
 	%struct.TypeMapJava {
-		i32 24, ; uint32_t module_index
+		i32 23, ; uint32_t module_index
 		i32 u0x02000016, ; uint32_t type_token_id
-		i32 8627; uint32_t java_name_index
+		i32 8625; uint32_t java_name_index
 	}, ; 8773
 	%struct.TypeMapJava {
 		i32 79, ; uint32_t module_index
@@ -122955,9 +122955,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 3931; uint32_t java_name_index
 	}, ; 9104
 	%struct.TypeMapJava {
-		i32 23, ; uint32_t module_index
+		i32 22, ; uint32_t module_index
 		i32 u0x02000021, ; uint32_t type_token_id
-		i32 8607; uint32_t java_name_index
+		i32 8605; uint32_t java_name_index
 	}, ; 9105
 	%struct.TypeMapJava {
 		i32 79, ; uint32_t module_index
@@ -123335,9 +123335,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 4853; uint32_t java_name_index
 	}, ; 9180
 	%struct.TypeMapJava {
-		i32 23, ; uint32_t module_index
+		i32 22, ; uint32_t module_index
 		i32 u0x02000015, ; uint32_t type_token_id
-		i32 8591; uint32_t java_name_index
+		i32 8589; uint32_t java_name_index
 	}, ; 9181
 	%struct.TypeMapJava {
 		i32 28, ; uint32_t module_index
@@ -124645,9 +124645,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 4339; uint32_t java_name_index
 	}, ; 9442
 	%struct.TypeMapJava {
-		i32 23, ; uint32_t module_index
+		i32 22, ; uint32_t module_index
 		i32 u0x02000017, ; uint32_t type_token_id
-		i32 8597; uint32_t java_name_index
+		i32 8595; uint32_t java_name_index
 	}, ; 9443
 	%struct.TypeMapJava {
 		i32 6, ; uint32_t module_index
@@ -125080,9 +125080,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 9233; uint32_t java_name_index
 	}, ; 9529
 	%struct.TypeMapJava {
-		i32 23, ; uint32_t module_index
+		i32 22, ; uint32_t module_index
 		i32 u0x02000013, ; uint32_t type_token_id
-		i32 8589; uint32_t java_name_index
+		i32 8587; uint32_t java_name_index
 	}, ; 9530
 	%struct.TypeMapJava {
 		i32 6, ; uint32_t module_index
@@ -127155,9 +127155,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 9107; uint32_t java_name_index
 	}, ; 9944
 	%struct.TypeMapJava {
-		i32 24, ; uint32_t module_index
+		i32 23, ; uint32_t module_index
 		i32 u0x00000000, ; uint32_t type_token_id
-		i32 8625; uint32_t java_name_index
+		i32 8623; uint32_t java_name_index
 	}, ; 9945
 	%struct.TypeMapJava {
 		i32 79, ; uint32_t module_index
@@ -127885,9 +127885,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 7852; uint32_t java_name_index
 	}, ; 10090
 	%struct.TypeMapJava {
-		i32 24, ; uint32_t module_index
+		i32 23, ; uint32_t module_index
 		i32 u0x0200002a, ; uint32_t type_token_id
-		i32 8626; uint32_t java_name_index
+		i32 8624; uint32_t java_name_index
 	}, ; 10091
 	%struct.TypeMapJava {
 		i32 67, ; uint32_t module_index
@@ -128425,9 +128425,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 209; uint32_t java_name_index
 	}, ; 10198
 	%struct.TypeMapJava {
-		i32 23, ; uint32_t module_index
+		i32 22, ; uint32_t module_index
 		i32 u0x02000027, ; uint32_t type_token_id
-		i32 8592; uint32_t java_name_index
+		i32 8590; uint32_t java_name_index
 	}, ; 10199
 	%struct.TypeMapJava {
 		i32 3, ; uint32_t module_index
@@ -132080,9 +132080,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 2134; uint32_t java_name_index
 	}, ; 10929
 	%struct.TypeMapJava {
-		i32 23, ; uint32_t module_index
+		i32 22, ; uint32_t module_index
 		i32 u0x02000025, ; uint32_t type_token_id
-		i32 8612; uint32_t java_name_index
+		i32 8610; uint32_t java_name_index
 	}, ; 10930
 	%struct.TypeMapJava {
 		i32 41, ; uint32_t module_index
@@ -136845,9 +136845,9 @@ target triple = "aarch64-unknown-linux-android21"
 		i32 7195; uint32_t java_name_index
 	}, ; 11882
 	%struct.TypeMapJava {
-		i32 24, ; uint32_t module_index
+		i32 23, ; uint32_t module_index
 		i32 u0x02000026, ; uint32_t type_token_id
-		i32 8624; uint32_t java_name_index
+		i32 8622; uint32_t java_name_index
 	}, ; 11883
 	%struct.TypeMapJava {
 		i32 32, ; uint32_t module_index
@@ -160093,48 +160093,48 @@ target triple = "aarch64-unknown-linux-android21"
 @.str.8584 = private unnamed_addr constant [56 x i8] c"androidx/recyclerview/widget/StaggeredGridLayoutManager\00", align 1
 @.str.8585 = private unnamed_addr constant [69 x i8] c"androidx/recyclerview/widget/StaggeredGridLayoutManager$LayoutParams\00", align 1
 @.str.8586 = private unnamed_addr constant [67 x i8] c"androidx/recyclerview/widget/StaggeredGridLayoutManager$SavedState\00", align 1
-@.str.8587 = private unnamed_addr constant [35 x i8] c"crc64843dd1bb685f84d5/MainActivity\00", align 1
-@.str.8588 = private unnamed_addr constant [38 x i8] c"crc64843dd1bb685f84d5/MainApplication\00", align 1
-@.str.8589 = private unnamed_addr constant [31 x i8] c"androidx/navigation/ActivityKt\00", align 1
-@.str.8590 = private unnamed_addr constant [42 x i8] c"androidx/navigation/ActivityNavArgsLazyKt\00", align 1
-@.str.8591 = private unnamed_addr constant [38 x i8] c"androidx/navigation/ActivityNavigator\00", align 1
-@.str.8592 = private unnamed_addr constant [48 x i8] c"androidx/navigation/ActivityNavigator$Companion\00", align 1
-@.str.8593 = private unnamed_addr constant [50 x i8] c"androidx/navigation/ActivityNavigator$Destination\00", align 1
-@.str.8594 = private unnamed_addr constant [45 x i8] c"androidx/navigation/ActivityNavigator$Extras\00", align 1
-@.str.8595 = private unnamed_addr constant [53 x i8] c"androidx/navigation/ActivityNavigator$Extras$Builder\00", align 1
-@.str.8596 = private unnamed_addr constant [56 x i8] c"androidx/navigation/ActivityNavigatorDestinationBuilder\00", align 1
-@.str.8597 = private unnamed_addr constant [58 x i8] c"androidx/navigation/ActivityNavigatorDestinationBuilderKt\00", align 1
-@.str.8598 = private unnamed_addr constant [46 x i8] c"androidx/navigation/ActivityNavigatorExtrasKt\00", align 1
-@.str.8599 = private unnamed_addr constant [48 x i8] c"androidx/navigation/NavDeepLinkSaveStateControl\00", align 1
-@.str.8600 = private unnamed_addr constant [28 x i8] c"androidx/navigation/NavHost\00", align 1
-@.str.8601 = private unnamed_addr constant [34 x i8] c"androidx/navigation/NavController\00", align 1
-@.str.8602 = private unnamed_addr constant [44 x i8] c"androidx/navigation/NavController$Companion\00", align 1
-@.str.8603 = private unnamed_addr constant [63 x i8] c"androidx/navigation/NavController$OnDestinationChangedListener\00", align 1
-@.str.8604 = private unnamed_addr constant [79 x i8] c"mono/androidx/navigation/NavController_OnDestinationChangedListenerImplementor\00", align 1
-@.str.8605 = private unnamed_addr constant [36 x i8] c"androidx/navigation/NavControllerKt\00", align 1
-@.str.8606 = private unnamed_addr constant [39 x i8] c"androidx/navigation/NavDeepLinkBuilder\00", align 1
-@.str.8607 = private unnamed_addr constant [38 x i8] c"androidx/navigation/NavHostController\00", align 1
-@.str.8608 = private unnamed_addr constant [30 x i8] c"androidx/navigation/NavHostKt\00", align 1
-@.str.8609 = private unnamed_addr constant [31 x i8] c"androidx/navigation/Navigation\00", align 1
-@.str.8610 = private unnamed_addr constant [32 x i8] c"androidx/navigation/NavInflater\00", align 1
-@.str.8611 = private unnamed_addr constant [42 x i8] c"androidx/navigation/NavInflater$Companion\00", align 1
-@.str.8612 = private unnamed_addr constant [27 x i8] c"androidx/navigation/ViewKt\00", align 1
-@.str.8613 = private unnamed_addr constant [52 x i8] c"androidx/viewpager2/widget/CompositePageTransformer\00", align 1
-@.str.8614 = private unnamed_addr constant [49 x i8] c"androidx/viewpager2/widget/MarginPageTransformer\00", align 1
-@.str.8615 = private unnamed_addr constant [38 x i8] c"androidx/viewpager2/widget/ViewPager2\00", align 1
-@.str.8616 = private unnamed_addr constant [57 x i8] c"androidx/viewpager2/widget/ViewPager2$OffscreenPageLimit\00", align 1
-@.str.8617 = private unnamed_addr constant [59 x i8] c"androidx/viewpager2/widget/ViewPager2$OnPageChangeCallback\00", align 1
-@.str.8618 = private unnamed_addr constant [50 x i8] c"androidx/viewpager2/widget/ViewPager2$Orientation\00", align 1
-@.str.8619 = private unnamed_addr constant [54 x i8] c"androidx/viewpager2/widget/ViewPager2$PageTransformer\00", align 1
-@.str.8620 = private unnamed_addr constant [50 x i8] c"androidx/viewpager2/widget/ViewPager2$ScrollState\00", align 1
-@.str.8621 = private unnamed_addr constant [47 x i8] c"androidx/viewpager2/widget/WindowInsetsApplier\00", align 1
-@.str.8622 = private unnamed_addr constant [49 x i8] c"androidx/viewpager2/adapter/FragmentStateAdapter\00", align 1
-@.str.8623 = private unnamed_addr constant [85 x i8] c"androidx/viewpager2/adapter/FragmentStateAdapter$ExperimentalFragmentStateAdapterApi\00", align 1
-@.str.8624 = private unnamed_addr constant [77 x i8] c"androidx/viewpager2/adapter/FragmentStateAdapter$FragmentTransactionCallback\00", align 1
-@.str.8625 = private unnamed_addr constant [97 x i8] c"androidx/viewpager2/adapter/FragmentStateAdapter$FragmentTransactionCallback$OnPostEventListener\00", align 1
-@.str.8626 = private unnamed_addr constant [113 x i8] c"mono/androidx/viewpager2/adapter/FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListenerImplementor\00", align 1
-@.str.8627 = private unnamed_addr constant [47 x i8] c"androidx/viewpager2/adapter/FragmentViewHolder\00", align 1
-@.str.8628 = private unnamed_addr constant [44 x i8] c"androidx/viewpager2/adapter/StatefulAdapter\00", align 1
+@.str.8587 = private unnamed_addr constant [31 x i8] c"androidx/navigation/ActivityKt\00", align 1
+@.str.8588 = private unnamed_addr constant [42 x i8] c"androidx/navigation/ActivityNavArgsLazyKt\00", align 1
+@.str.8589 = private unnamed_addr constant [38 x i8] c"androidx/navigation/ActivityNavigator\00", align 1
+@.str.8590 = private unnamed_addr constant [48 x i8] c"androidx/navigation/ActivityNavigator$Companion\00", align 1
+@.str.8591 = private unnamed_addr constant [50 x i8] c"androidx/navigation/ActivityNavigator$Destination\00", align 1
+@.str.8592 = private unnamed_addr constant [45 x i8] c"androidx/navigation/ActivityNavigator$Extras\00", align 1
+@.str.8593 = private unnamed_addr constant [53 x i8] c"androidx/navigation/ActivityNavigator$Extras$Builder\00", align 1
+@.str.8594 = private unnamed_addr constant [56 x i8] c"androidx/navigation/ActivityNavigatorDestinationBuilder\00", align 1
+@.str.8595 = private unnamed_addr constant [58 x i8] c"androidx/navigation/ActivityNavigatorDestinationBuilderKt\00", align 1
+@.str.8596 = private unnamed_addr constant [46 x i8] c"androidx/navigation/ActivityNavigatorExtrasKt\00", align 1
+@.str.8597 = private unnamed_addr constant [48 x i8] c"androidx/navigation/NavDeepLinkSaveStateControl\00", align 1
+@.str.8598 = private unnamed_addr constant [28 x i8] c"androidx/navigation/NavHost\00", align 1
+@.str.8599 = private unnamed_addr constant [34 x i8] c"androidx/navigation/NavController\00", align 1
+@.str.8600 = private unnamed_addr constant [44 x i8] c"androidx/navigation/NavController$Companion\00", align 1
+@.str.8601 = private unnamed_addr constant [63 x i8] c"androidx/navigation/NavController$OnDestinationChangedListener\00", align 1
+@.str.8602 = private unnamed_addr constant [79 x i8] c"mono/androidx/navigation/NavController_OnDestinationChangedListenerImplementor\00", align 1
+@.str.8603 = private unnamed_addr constant [36 x i8] c"androidx/navigation/NavControllerKt\00", align 1
+@.str.8604 = private unnamed_addr constant [39 x i8] c"androidx/navigation/NavDeepLinkBuilder\00", align 1
+@.str.8605 = private unnamed_addr constant [38 x i8] c"androidx/navigation/NavHostController\00", align 1
+@.str.8606 = private unnamed_addr constant [30 x i8] c"androidx/navigation/NavHostKt\00", align 1
+@.str.8607 = private unnamed_addr constant [31 x i8] c"androidx/navigation/Navigation\00", align 1
+@.str.8608 = private unnamed_addr constant [32 x i8] c"androidx/navigation/NavInflater\00", align 1
+@.str.8609 = private unnamed_addr constant [42 x i8] c"androidx/navigation/NavInflater$Companion\00", align 1
+@.str.8610 = private unnamed_addr constant [27 x i8] c"androidx/navigation/ViewKt\00", align 1
+@.str.8611 = private unnamed_addr constant [52 x i8] c"androidx/viewpager2/widget/CompositePageTransformer\00", align 1
+@.str.8612 = private unnamed_addr constant [49 x i8] c"androidx/viewpager2/widget/MarginPageTransformer\00", align 1
+@.str.8613 = private unnamed_addr constant [38 x i8] c"androidx/viewpager2/widget/ViewPager2\00", align 1
+@.str.8614 = private unnamed_addr constant [57 x i8] c"androidx/viewpager2/widget/ViewPager2$OffscreenPageLimit\00", align 1
+@.str.8615 = private unnamed_addr constant [59 x i8] c"androidx/viewpager2/widget/ViewPager2$OnPageChangeCallback\00", align 1
+@.str.8616 = private unnamed_addr constant [50 x i8] c"androidx/viewpager2/widget/ViewPager2$Orientation\00", align 1
+@.str.8617 = private unnamed_addr constant [54 x i8] c"androidx/viewpager2/widget/ViewPager2$PageTransformer\00", align 1
+@.str.8618 = private unnamed_addr constant [50 x i8] c"androidx/viewpager2/widget/ViewPager2$ScrollState\00", align 1
+@.str.8619 = private unnamed_addr constant [47 x i8] c"androidx/viewpager2/widget/WindowInsetsApplier\00", align 1
+@.str.8620 = private unnamed_addr constant [49 x i8] c"androidx/viewpager2/adapter/FragmentStateAdapter\00", align 1
+@.str.8621 = private unnamed_addr constant [85 x i8] c"androidx/viewpager2/adapter/FragmentStateAdapter$ExperimentalFragmentStateAdapterApi\00", align 1
+@.str.8622 = private unnamed_addr constant [77 x i8] c"androidx/viewpager2/adapter/FragmentStateAdapter$FragmentTransactionCallback\00", align 1
+@.str.8623 = private unnamed_addr constant [97 x i8] c"androidx/viewpager2/adapter/FragmentStateAdapter$FragmentTransactionCallback$OnPostEventListener\00", align 1
+@.str.8624 = private unnamed_addr constant [113 x i8] c"mono/androidx/viewpager2/adapter/FragmentStateAdapter_FragmentTransactionCallback_OnPostEventListenerImplementor\00", align 1
+@.str.8625 = private unnamed_addr constant [47 x i8] c"androidx/viewpager2/adapter/FragmentViewHolder\00", align 1
+@.str.8626 = private unnamed_addr constant [44 x i8] c"androidx/viewpager2/adapter/StatefulAdapter\00", align 1
+@.str.8627 = private unnamed_addr constant [35 x i8] c"crc64843dd1bb685f84d5/MainActivity\00", align 1
+@.str.8628 = private unnamed_addr constant [38 x i8] c"crc64843dd1bb685f84d5/MainApplication\00", align 1
 @.str.8629 = private unnamed_addr constant [48 x i8] c"androidx/customview/widget/ExploreByTouchHelper\00", align 1
 @.str.8630 = private unnamed_addr constant [36 x i8] c"androidx/customview/widget/Openable\00", align 1
 @.str.8631 = private unnamed_addr constant [42 x i8] c"androidx/customview/widget/ViewDragHelper\00", align 1
@@ -163875,9 +163875,9 @@ target triple = "aarch64-unknown-linux-android21"
 @.TypeMapModule.19_assembly_name = private unnamed_addr constant [41 x i8] c"Xamarin.AndroidX.Security.SecurityCrypto\00", align 1
 @.TypeMapModule.20_assembly_name = private unnamed_addr constant [38 x i8] c"Xamarin.Google.ErrorProne.Annotations\00", align 1
 @.TypeMapModule.21_assembly_name = private unnamed_addr constant [30 x i8] c"Xamarin.AndroidX.RecyclerView\00", align 1
-@.TypeMapModule.22_assembly_name = private unnamed_addr constant [11 x i8] c"Projekt_c4\00", align 1
-@.TypeMapModule.23_assembly_name = private unnamed_addr constant [36 x i8] c"Xamarin.AndroidX.Navigation.Runtime\00", align 1
-@.TypeMapModule.24_assembly_name = private unnamed_addr constant [28 x i8] c"Xamarin.AndroidX.ViewPager2\00", align 1
+@.TypeMapModule.22_assembly_name = private unnamed_addr constant [36 x i8] c"Xamarin.AndroidX.Navigation.Runtime\00", align 1
+@.TypeMapModule.23_assembly_name = private unnamed_addr constant [28 x i8] c"Xamarin.AndroidX.ViewPager2\00", align 1
+@.TypeMapModule.24_assembly_name = private unnamed_addr constant [11 x i8] c"Projekt_c4\00", align 1
 @.TypeMapModule.25_assembly_name = private unnamed_addr constant [28 x i8] c"Xamarin.AndroidX.CustomView\00", align 1
 @.TypeMapModule.26_assembly_name = private unnamed_addr constant [38 x i8] c"Microsoft.Maui.Controls.Compatibility\00", align 1
 @.TypeMapModule.27_assembly_name = private unnamed_addr constant [37 x i8] c"Xamarin.AndroidX.VersionedParcelable\00", align 1
