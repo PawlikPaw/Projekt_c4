@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Microsoft.Maui.Controls;
 using Projekt_c4.Models;
@@ -22,8 +23,9 @@ namespace Projekt_c4.Views
             UserEmailLabel.Text = user.Email;
             ProfileImage.Source = user.ProfileImageSource;
 
-            // Pobierz historię z chmury (Firebase)
+            int myId = ViewModels.MainViewModel.Instance.CurrentUserId;
             var cloudWorkouts = await App.FirebaseCloud.PullWorkoutsAsync(user.Id);
+            var myWorkouts = myId > 0 ? await App.FirebaseCloud.PullWorkoutsAsync(myId) : new List<Workout>();
 
             var allWorkouts = cloudWorkouts
                 .GroupBy(w => new { w.Date, w.DistanceKm })
@@ -33,9 +35,21 @@ namespace Projekt_c4.Views
             if (allWorkouts != null && allWorkouts.Any())
             {
                 var sortedWorkouts = allWorkouts.OrderByDescending(w => w.Date).ToList();
-                WorkoutsCollectionView.ItemsSource = sortedWorkouts;
 
-                // Pobrane trasy nie liczą się do całkowitej liczby kroków użytkownika!
+                var workoutItems = sortedWorkouts.Select(w =>
+                {
+                    bool isDownloaded = myWorkouts.Any(mw => mw.IsDownloaded &&
+                        (mw.RouteJson == w.RouteJson || (Math.Abs(mw.DistanceKm - w.DistanceKm) < 0.01 && mw.Duration == w.Duration)));
+
+                    return new OtherUserWorkoutItem
+                    {
+                        Workout = w,
+                        IsDownloadedByMe = isDownloaded
+                    };
+                }).ToList();
+
+                WorkoutsCollectionView.ItemsSource = workoutItems;
+
                 int totalSteps = sortedWorkouts.Where(w => !w.IsDownloaded).Sum(w => (int)(w.DistanceKm * 1300));
                 TotalStepsLabel.Text = totalSteps.ToString("N0");
                 MotivationalLabel.Text = GetMotivationalMessage(totalSteps);
@@ -50,8 +64,9 @@ namespace Projekt_c4.Views
 
         private async void OnDownloadRouteTapped(object sender, TappedEventArgs e)
         {
-            if (e.Parameter is Workout workoutToDownload)
+            if (e.Parameter is OtherUserWorkoutItem item)
             {
+                var workoutToDownload = item.Workout;
                 int myId = ViewModels.MainViewModel.Instance.CurrentUserId;
                 if (myId == 0)
                 {
@@ -59,7 +74,6 @@ namespace Projekt_c4.Views
                     return;
                 }
 
-                // Tworzymy kopię trasy przypisaną do aktualnego użytkownika i oznaczamy jako POBRANĄ
                 var downloadedWorkout = new Workout
                 {
                     UserId = myId,
@@ -73,11 +87,10 @@ namespace Projekt_c4.Views
                     OriginalAuthor = _targetUser?.FullName ?? "Inny Użytkownik"
                 };
 
-                // Zapisujemy trasę do Firebase pod kontem aktualnego użytkownika
                 await App.FirebaseCloud.PushWorkoutAsync(downloadedWorkout);
-
-                // Odświeżamy listę tras w ViewModelu (zostanie dodana do kolekcji bez wliczania do kroków)
                 await ViewModels.MainViewModel.Instance.LoadWorkoutsAsync();
+
+                item.IsDownloadedByMe = true;
 
                 await DisplayAlert("Pobrano!", $"Pobrano trasę '{downloadedWorkout.Title}'. Znajdziesz ją w swoich trasach jako pobraną.", "OK");
             }

@@ -53,26 +53,44 @@
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <Frame Margin="0,0,0,15" Padding="0" CornerRadius="20" BackgroundColor="{AppThemeBinding Light=#E0E0E0, Dark=#1A1D24}" HasShadow="False" BorderColor="Transparent">
-                            <Grid ColumnDefinitions="*, Auto, Auto" Padding="20">
+                            <Grid ColumnDefinitions="*, Auto, Auto, Auto" Padding="20">
                                 <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
-                                    <Label Text="{Binding Title}" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
-                                    <Label Text="{Binding Date, StringFormat='{0:dd.MM.yyyy}'}" TextColor="{AppThemeBinding Light=#666, Dark=#888}" Margin="0,5,0,0"/>
+                                    <Label Text="{Binding Workout.Title}" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                                    <Label Text="{Binding Workout.Date, StringFormat='{0:dd.MM.yyyy}'}" TextColor="{AppThemeBinding Light=#666, Dark=#888}" Margin="0,5,0,0"/>
                                 </VerticalStackLayout>
 
                                 <VerticalStackLayout Grid.Column="1" HorizontalOptions="End" VerticalOptions="Center">
-                                    <Label Text="{Binding DistanceKm, StringFormat='{0:F2} km'}" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#555555, Dark=#00E676}" HorizontalOptions="End"/>
+                                    <Label Text="{Binding Workout.DistanceKm, StringFormat='{0:F2} km'}" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#555555, Dark=#00E676}" HorizontalOptions="End"/>
                                 </VerticalStackLayout>
 
-                                <!-- Przycisk Pobierania Trasy -->
-                                <Image Grid.Column="2"
+                                <!-- Napis "Trasa pobrana" gdy użytkownik pobrał już tę trasę -->
+                                <Label Grid.Column="2"
+                                       Text="Trasa pobrana"
+                                       IsVisible="{Binding IsDownloadedByMe}"
+                                       FontSize="11"
+                                       TextColor="{AppThemeBinding Light=#666666, Dark=#00E676}"
+                                       VerticalOptions="Center"
+                                       Margin="12,0,4,0" />
+
+                                <!-- Przycisk Pobierania Trasy (gdy jeszcze NIE pobrana) -->
+                                <Image Grid.Column="3"
                                        Source="{AppThemeBinding Light=icon_download_white.svg, Dark=icon_download_black.svg}"
+                                       IsVisible="{Binding IsNotDownloadedByMe}"
                                        WidthRequest="22" HeightRequest="22"
                                        VerticalOptions="Center"
-                                       Margin="15,0,0,0">
+                                       Margin="10,0,0,0">
                                     <Image.GestureRecognizers>
                                         <TapGestureRecognizer Tapped="OnDownloadRouteTapped" CommandParameter="{Binding .}" />
                                     </Image.GestureRecognizers>
                                 </Image>
+
+                                <!-- Ikona Checkmark (gdy JUŻ pobrana) -->
+                                <Image Grid.Column="3"
+                                       Source="{AppThemeBinding Light=checkmarkwhite.svg, Dark=checkmarkdark.svg}"
+                                       IsVisible="{Binding IsDownloadedByMe}"
+                                       WidthRequest="22" HeightRequest="22"
+                                       VerticalOptions="Center"
+                                       Margin="10,0,0,0" />
                             </Grid>
                         </Frame>
                     </DataTemplate>
