@@ -187,6 +187,33 @@ namespace Projekt_c4.Views
             }
         }
 
+        private void OnRegPasswordTextChanged(object sender, TextChangedEventArgs e)
+        {
+            string password = e.NewTextValue ?? "";
+
+            bool isMinLength = password.Length >= 8;
+            bool hasUppercase = password.Any(char.IsUpper);
+            bool hasSpecialChar = password.Any(ch => !char.IsLetterOrDigit(ch));
+
+            var greenColor = Color.FromArgb("#00E676");
+            var grayColor = Color.FromArgb("#888888");
+
+            // Zasada 1: min. 8 znaków
+            RuleMinLengthDot.Text = isMinLength ? "✓" : "•";
+            RuleMinLengthDot.TextColor = isMinLength ? greenColor : grayColor;
+            RuleMinLengthText.TextColor = isMinLength ? greenColor : grayColor;
+
+            // Zasada 2: Wielka litera
+            RuleUppercaseDot.Text = hasUppercase ? "✓" : "•";
+            RuleUppercaseDot.TextColor = hasUppercase ? greenColor : grayColor;
+            RuleUppercaseText.TextColor = hasUppercase ? greenColor : grayColor;
+
+            // Zasada 3: Znak specjalny
+            RuleSpecialCharDot.Text = hasSpecialChar ? "✓" : "•";
+            RuleSpecialCharDot.TextColor = hasSpecialChar ? greenColor : grayColor;
+            RuleSpecialCharText.TextColor = hasSpecialChar ? greenColor : grayColor;
+        }
+
         private async void OnRegisterConfirmClicked(object sender, EventArgs e)
         {
             string firstName = RegFirstNameEntry.Text?.Trim() ?? "";
@@ -199,6 +226,18 @@ namespace Projekt_c4.Views
             if (string.IsNullOrEmpty(firstName) || string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password))
             {
                 RegisterErrorLabel.Text = "Wypełnij wszystkie wymagane pola.";
+                RegisterErrorLabel.IsVisible = true;
+                return;
+            }
+
+            // Walidacja polityki haseł (8 znaków, duża litera, znak specjalny)
+            bool isMinLength = password.Length >= 8;
+            bool hasUppercase = password.Any(char.IsUpper);
+            bool hasSpecialChar = password.Any(ch => !char.IsLetterOrDigit(ch));
+
+            if (!isMinLength || !hasUppercase || !hasSpecialChar)
+            {
+                RegisterErrorLabel.Text = "Hasło nie spełnia wymagań (min. 8 znaków, duża litera, znak specjalny).";
                 RegisterErrorLabel.IsVisible = true;
                 return;
             }
