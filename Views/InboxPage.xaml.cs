@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.Maui.Controls;
+using Microsoft.Maui.Storage;
 using Projekt_c4.Models;
 using Projekt_c4.ViewModels;
 
@@ -43,7 +44,7 @@ namespace Projekt_c4.Views
                 });
             }
 
-            // 2. POBIERANIE OSTATNICH WIADOMOŚCI OD ZNAJOMYCH
+            // 2. POBIERANIE OSTATNICH WIADOMOŚCI OD ZNAJOMYCH (TYLKO NIEODCZYTANYCH)
             var friends = await App.FirebaseCloud.GetFriendsAsync(myId);
             foreach (var friend in friends)
             {
@@ -52,12 +53,18 @@ namespace Projekt_c4.Views
 
                 if (lastReceived != null)
                 {
-                    items.Add(new InboxItem
+                    long lastReadTicks = Preferences.Default.Get($"LastReadMsg_{myId}_{friend.Id}", 0L);
+                    bool isCleared = Preferences.Default.Get($"ClearedMsg_{lastReceived.Id}", false);
+
+                    if (!isCleared && lastReceived.Timestamp.Ticks > lastReadTicks)
                     {
-                        Type = InboxItemType.ChatMessage,
-                        Message = lastReceived,
-                        SenderUser = friend
-                    });
+                        items.Add(new InboxItem
+                        {
+                            Type = InboxItemType.ChatMessage,
+                            Message = lastReceived,
+                            SenderUser = friend
+                        });
+                    }
                 }
             }
 
@@ -89,7 +96,17 @@ namespace Projekt_c4.Views
         {
             if (sender is Image image && image.GestureRecognizers.FirstOrDefault() is TapGestureRecognizer tap && tap.CommandParameter is User friend)
             {
+                int myId = MainViewModel.Instance.CurrentUserId;
+                var inboxItem = image.BindingContext as InboxItem;
+
+                if (inboxItem?.Message != null)
+                {
+                    Preferences.Default.Set($"ClearedMsg_{inboxItem.Message.Id}", true);
+                    Preferences.Default.Set($"LastReadMsg_{myId}_{friend.Id}", inboxItem.Message.Timestamp.Ticks);
+                }
+
                 await Navigation.PushModalAsync(new ChatPage(friend));
+                await LoadRequests(); // Odśwież po wyjściu z czatu, by powiadomienie zniknęło ze skrzynki
             }
         }
 

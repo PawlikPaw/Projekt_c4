@@ -36,6 +36,11 @@ namespace Projekt_c4.Views
         protected override async void OnAppearing()
         {
             base.OnAppearing();
+            int myId = MainViewModel.Instance.CurrentUserId;
+            if (myId > 0 && _friend != null)
+            {
+                Microsoft.Maui.Storage.Preferences.Default.Set($"LastReadMsg_{myId}_{_friend.Id}", DateTime.Now.Ticks);
+            }
             await LoadMessagesAsync();
         }
 
