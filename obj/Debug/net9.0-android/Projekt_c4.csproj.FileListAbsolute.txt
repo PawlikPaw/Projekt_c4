@@ -1347,3 +1347,8 @@
 /Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-xhdpi/icon_chat_inactive.png
 /Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-hdpi/icon_chat_inactive.png
 /Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-mdpi/icon_chat_inactive.png
+/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-xxxhdpi/chat_pattern.png
+/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-xxhdpi/chat_pattern.png
+/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-xhdpi/chat_pattern.png
+/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-hdpi/chat_pattern.png
+/Users/michaltokarz/StudioProjects/Projekt_c43/obj/Debug/net9.0-android/resizetizer/r/drawable-mdpi/chat_pattern.png

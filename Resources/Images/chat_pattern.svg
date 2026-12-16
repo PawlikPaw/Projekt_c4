@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none" stroke="#666666" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Chat bubbles -->
+  <path d="M20 25 h25 a8 8 0 0 1 8 8 v12 a8 8 0 0 1 -8 8 h-12 l-8 6 v-6 h-5 a8 8 0 0 1 -8 -8 v-12 a8 8 0 0 1 8 -8 z" />
+  <path d="M135 115 h25 a8 8 0 0 1 8 8 v12 a8 8 0 0 1 -8 8 h-5 v6 l-8 -6 h-12 a8 8 0 0 1 -8 -8 v-12 a8 8 0 0 1 8 -8 z" />
+
+  <!-- Running shoe -->
+  <path d="M125 32 c8 0 20 12 28 12 c4 0 8 -4 12 -4 v8 h-50 z" />
+  <path d="M22 135 c8 0 20 12 28 12 c4 0 8 -4 12 -4 v8 h-50 z" />
+
+  <!-- Stars / Sparkles -->
+  <path d="M90 22 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z" />
+  <path d="M28 102 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z" />
+  <path d="M165 82 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z" />
+
+  <!-- Location Pin -->
+  <path d="M100 125 c-6 0 -12 5 -12 12 c0 10 12 20 12 20 c0 0 12 -10 12 -20 c0 -7 -6 -12 -12 -12 z" />
+
+  <!-- Trophy -->
+  <path d="M92 65 h16 v8 c0 6 -4 10 -8 10 c-4 0 -8 -4 -8 -10 z" />
+
+  <!-- Dots -->
+  <circle cx="55" cy="45" r="1.5" fill="#666666" />
+  <circle cx="145" cy="165" r="1.5" fill="#666666" />
+  <circle cx="65" cy="155" r="2" fill="#666666" />
+  <circle cx="115" cy="95" r="2" fill="#666666" />
+</svg>

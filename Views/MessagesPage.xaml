@@ -15,20 +15,20 @@
         <Grid Grid.Row="0" Margin="20,40,20,10" ColumnDefinitions="*, Auto">
             <Label Grid.Column="0" Text="Wiadomości" FontSize="26" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}" VerticalOptions="Center"/>
 
-            <!-- STARA IKONKA SKRZYNKI ODBIORCZEJ Z NAPISEM -->
-            <HorizontalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center" IsVisible="{Binding IsLoggedIn}">
+            <!-- STARA IKONKA SKRZYNKI ODBIORCZEJ Z NAPISEM PO LEWEJ STRONIE -->
+            <HorizontalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center" IsVisible="{Binding IsLoggedIn}">
                 <HorizontalStackLayout.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnOpenInboxTapped" />
                 </HorizontalStackLayout.GestureRecognizers>
-
-                <Image Source="{AppThemeBinding Light=skrzynkainactive.svg, Dark=skrzynkaactive.svg}"
-                       WidthRequest="22" HeightRequest="22"
-                       VerticalOptions="Center" />
 
                 <Label Text="Skrzynka odbiorcza"
                        FontSize="12"
                        FontAttributes="Bold"
                        TextColor="{AppThemeBinding Light=#555555, Dark=#00E676}"
+                       VerticalOptions="Center" />
+
+                <Image Source="{AppThemeBinding Light=skrzynkainactive.svg, Dark=skrzynkaactive.svg}"
+                       WidthRequest="32" HeightRequest="32"
                        VerticalOptions="Center" />
             </HorizontalStackLayout>
         </Grid>
