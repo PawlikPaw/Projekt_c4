@@ -15,16 +15,22 @@
         <Grid Grid.Row="0" Margin="20,40,20,10" ColumnDefinitions="*, Auto">
             <Label Grid.Column="0" Text="Wiadomości" FontSize="26" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}" VerticalOptions="Center"/>
 
-            <!-- STARA IKONKA SKRZYNKI ODBIORCZEJ (DLA ZAPROSZEŃ) -->
-            <Image Grid.Column="1"
-                   Source="{AppThemeBinding Light=skrzynkainactive.svg, Dark=skrzynkaactive.svg}"
-                   WidthRequest="28" HeightRequest="28"
-                   VerticalOptions="Center"
-                   IsVisible="{Binding IsLoggedIn}">
-                <Image.GestureRecognizers>
+            <!-- STARA IKONKA SKRZYNKI ODBIORCZEJ Z NAPISEM -->
+            <HorizontalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center" IsVisible="{Binding IsLoggedIn}">
+                <HorizontalStackLayout.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnOpenInboxTapped" />
-                </Image.GestureRecognizers>
-            </Image>
+                </HorizontalStackLayout.GestureRecognizers>
+
+                <Image Source="{AppThemeBinding Light=skrzynkainactive.svg, Dark=skrzynkaactive.svg}"
+                       WidthRequest="22" HeightRequest="22"
+                       VerticalOptions="Center" />
+
+                <Label Text="Skrzynka odbiorcza"
+                       FontSize="12"
+                       FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light=#555555, Dark=#00E676}"
+                       VerticalOptions="Center" />
+            </HorizontalStackLayout>
         </Grid>
 
         <!-- WIDOK CZATÓW DLA ZALOGOWANYCH -->
@@ -54,7 +60,7 @@
 
                                 <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Margin="15,0,0,0">
                                     <Label Text="{Binding FullName}" FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
-                                    <Label Text="Kliknij, aby otworzyć czat" TextColor="#00E676" FontSize="12" Margin="0,2,0,0"/>
+                                    <Label Text="Kliknij, aby otworzyć czat" TextColor="{AppThemeBinding Light=#666666, Dark=#00E676}" FontSize="12" Margin="0,2,0,0"/>
                                 </VerticalStackLayout>
 
                                 <Image Grid.Column="2" Source="{AppThemeBinding Light=rightwhite.svg, Dark=rightdark.svg}" WidthRequest="22" HeightRequest="22" VerticalOptions="Center" />
