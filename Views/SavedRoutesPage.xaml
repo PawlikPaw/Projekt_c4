@@ -91,7 +91,7 @@
         </VerticalStackLayout>
 
         <!-- DOLNY PASEK USUWANIA TRAS -->
-        <Grid Grid.Row="2" Padding="20,10,20,20" IsVisible="{Binding IsLoggedIn}">
+        <Grid Grid.Row="2" Padding="20,10,20,20" IsVisible="{Binding Source={x:Reference SavedRoutesPageNode}, Path=HasRoutes}">
             <Button Text="Usuń trasy"
                     TextColor="#FF5252"
                     BackgroundColor="Transparent"

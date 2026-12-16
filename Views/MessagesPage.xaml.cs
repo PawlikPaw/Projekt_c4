@@ -24,6 +24,17 @@ namespace Projekt_c4.Views
 
         public bool IsNotEditMode => !IsEditMode;
 
+        private bool _hasChats = false;
+        public bool HasChats
+        {
+            get => _hasChats;
+            set
+            {
+                _hasChats = value;
+                OnPropertyChanged();
+            }
+        }
+
         private List<UserSelectionItem> _chatItems = new List<UserSelectionItem>();
 
         public MessagesPage()
@@ -43,7 +54,12 @@ namespace Projekt_c4.Views
             {
                 var friends = await App.FirebaseCloud.GetFriendsAsync(MainViewModel.Instance.CurrentUserId);
                 _chatItems = friends.Select(f => new UserSelectionItem { User = f }).ToList();
+                HasChats = _chatItems.Count > 0;
                 FriendsCollectionView.ItemsSource = _chatItems;
+            }
+            else
+            {
+                HasChats = false;
             }
         }
 

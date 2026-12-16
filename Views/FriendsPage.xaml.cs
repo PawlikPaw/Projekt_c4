@@ -24,6 +24,17 @@ namespace Projekt_c4.Views
 
         public bool IsNotEditMode => !IsEditMode;
 
+        private bool _hasFriends = false;
+        public bool HasFriends
+        {
+            get => _hasFriends;
+            set
+            {
+                _hasFriends = value;
+                OnPropertyChanged();
+            }
+        }
+
         private List<UserSelectionItem> _friendItems = new List<UserSelectionItem>();
 
         public FriendsPage()
@@ -45,7 +56,12 @@ namespace Projekt_c4.Views
             {
                 var friends = await App.FirebaseCloud.GetFriendsAsync(myId);
                 _friendItems = friends.Select(f => new UserSelectionItem { User = f }).ToList();
+                HasFriends = _friendItems.Count > 0;
                 FriendsCollectionView.ItemsSource = _friendItems;
+            }
+            else
+            {
+                HasFriends = false;
             }
         }
 

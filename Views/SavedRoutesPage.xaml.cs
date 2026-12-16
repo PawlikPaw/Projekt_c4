@@ -24,6 +24,17 @@ namespace Projekt_c4.Views
 
         public bool IsNotEditMode => !IsEditMode;
 
+        private bool _hasRoutes = false;
+        public bool HasRoutes
+        {
+            get => _hasRoutes;
+            set
+            {
+                _hasRoutes = value;
+                OnPropertyChanged();
+            }
+        }
+
         private List<WorkoutSelectionItem> _routeItems = new List<WorkoutSelectionItem>();
 
         public SavedRoutesPage()
@@ -45,7 +56,12 @@ namespace Projekt_c4.Views
                 _routeItems = MainViewModel.Instance.Workouts
                     .Select(w => new WorkoutSelectionItem { Workout = w })
                     .ToList();
+                HasRoutes = _routeItems.Count > 0;
                 RoutesCollectionView.ItemsSource = _routeItems;
+            }
+            else
+            {
+                HasRoutes = false;
             }
         }
 

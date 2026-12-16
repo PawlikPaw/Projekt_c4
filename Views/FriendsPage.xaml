@@ -73,7 +73,7 @@
         </CollectionView>
 
         <!-- DOLNY PASEK EDYCJI / USUWANIA ZNAJOMYCH -->
-        <Grid Grid.Row="2" Padding="20,10,20,20">
+        <Grid Grid.Row="2" Padding="20,10,20,20" IsVisible="{Binding Source={x:Reference FriendsPageNode}, Path=HasFriends}">
             <!-- Przycisk wejścia w tryb usuwania (czerwony, w stylu "Usuń konto") -->
             <Button x:Name="EditModeButton"
                     Text="Usuń znajomych"
