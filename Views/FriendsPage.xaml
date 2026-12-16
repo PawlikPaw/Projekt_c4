@@ -2,10 +2,11 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Projekt_c4.Views.FriendsPage"
+             x:Name="FriendsPageNode"
              Shell.NavBarIsVisible="False"
              BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#16181F}">
 
-    <Grid RowDefinitions="Auto, *">
+    <Grid RowDefinitions="Auto, *, Auto">
         <!-- GÓRNY PASEK Z PRZYCISKIEM POWROTU ORAZ RANKINGIEM -->
         <Grid Grid.Row="0" Margin="15,40,15,15" ColumnDefinitions="Auto, *, Auto">
             <Frame Grid.Column="0" WidthRequest="40" HeightRequest="40" CornerRadius="20" BackgroundColor="{AppThemeBinding Light=#E0E0E0, Dark=#1A1D24}" Padding="0" HasShadow="False" BorderColor="Transparent">
@@ -36,19 +37,33 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <Frame Margin="0,5,0,10" Padding="15" CornerRadius="15" BackgroundColor="{AppThemeBinding Light=#E0E0E0, Dark=#1A1D24}" BorderColor="Transparent">
-                        <Grid ColumnDefinitions="Auto, *, Auto">
-                            <Frame Grid.Column="0" WidthRequest="50" HeightRequest="50" CornerRadius="25" BackgroundColor="{AppThemeBinding Light=#E0E0E0, Dark=#222731}" Padding="0" HasShadow="False" BorderColor="Transparent" VerticalOptions="Center">
-                                <Image Source="{Binding ProfileImageSource}" Aspect="AspectFill" />
+                        <Grid ColumnDefinitions="Auto, Auto, *, Auto">
+                            <!-- Checkbox do zaznaczania -->
+                            <CheckBox Grid.Column="0"
+                                      Color="#FF5252"
+                                      IsChecked="{Binding IsSelected}"
+                                      IsVisible="{Binding Source={x:Reference FriendsPageNode}, Path=IsEditMode}"
+                                      VerticalOptions="Center"
+                                      Margin="0,0,10,0" />
+
+                            <!-- Awatar -->
+                            <Frame Grid.Column="1" WidthRequest="50" HeightRequest="50" CornerRadius="25" BackgroundColor="{AppThemeBinding Light=#E0E0E0, Dark=#222731}" Padding="0" HasShadow="False" BorderColor="Transparent" VerticalOptions="Center">
+                                <Image Source="{Binding User.ProfileImageSource}" Aspect="AspectFill" />
                             </Frame>
 
-                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Margin="15,0,0,0">
-                                <Label Text="{Binding FullName}" FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
-                                <Label Text="{Binding Email}" TextColor="{AppThemeBinding Light=#666, Dark=#888}" FontSize="12" Margin="0,3,0,0"/>
+                            <VerticalStackLayout Grid.Column="2" VerticalOptions="Center" Margin="15,0,0,0">
+                                <Label Text="{Binding User.FullName}" FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                                <Label Text="{Binding User.Email}" TextColor="{AppThemeBinding Light=#666, Dark=#888}" FontSize="12" Margin="0,3,0,0"/>
                             </VerticalStackLayout>
 
-                            <Image Grid.Column="2" Source="{AppThemeBinding Light=rightwhite.png, Dark=rightdark.png}" WidthRequest="24" HeightRequest="24" VerticalOptions="Center">
+                            <!-- Strzałka przejścia -->
+                            <Image Grid.Column="3"
+                                   Source="{AppThemeBinding Light=rightwhite.png, Dark=rightdark.png}"
+                                   IsVisible="{Binding Source={x:Reference FriendsPageNode}, Path=IsNotEditMode}"
+                                   WidthRequest="24" HeightRequest="24"
+                                   VerticalOptions="Center">
                                 <Image.GestureRecognizers>
-                                    <TapGestureRecognizer Tapped="OnFriendTapped" CommandParameter="{Binding .}" />
+                                    <TapGestureRecognizer Tapped="OnFriendTapped" CommandParameter="{Binding User}" />
                                 </Image.GestureRecognizers>
                             </Image>
                         </Grid>
@@ -56,5 +71,41 @@
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
+
+        <!-- DOLNY PASEK EDYCJI / USUWANIA ZNAJOMYCH -->
+        <Grid Grid.Row="2" Padding="20,10,20,20">
+            <!-- Przycisk wejścia w tryb usuwania (czerwony, w stylu "Usuń konto") -->
+            <Button x:Name="EditModeButton"
+                    Text="Usuń znajomych"
+                    TextColor="#FF5252"
+                    BackgroundColor="Transparent"
+                    BorderColor="#FF5252"
+                    BorderWidth="1"
+                    CornerRadius="15"
+                    HeightRequest="45"
+                    FontAttributes="Bold"
+                    Clicked="OnToggleEditModeClicked"
+                    IsVisible="{Binding IsNotEditMode}" />
+
+            <!-- Pasek potwierdzenia usuwania zaznaczonych -->
+            <Grid x:Name="ConfirmDeletePanel" ColumnDefinitions="*, *" ColumnSpacing="10" IsVisible="{Binding IsEditMode}">
+                <Button Grid.Column="0"
+                        Text="POTWIERDŹ USUNIĘCIE"
+                        BackgroundColor="#FF5252"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="15"
+                        HeightRequest="45"
+                        Clicked="OnConfirmDeleteFriendsClicked" />
+                <Button Grid.Column="1"
+                        Text="ANULUJ"
+                        BackgroundColor="Transparent"
+                        TextColor="{AppThemeBinding Light=#666, Dark=#888}"
+                        FontAttributes="Bold"
+                        CornerRadius="15"
+                        HeightRequest="45"
+                        Clicked="OnCancelEditModeClicked" />
+            </Grid>
+        </Grid>
     </Grid>
 </ContentPage>

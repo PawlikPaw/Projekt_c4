@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:viewmodels="clr-namespace:Projekt_c4.ViewModels"
              x:Class="Projekt_c4.Views.MessagesPage"
+             x:Name="MessagesPageNode"
              Shell.NavBarIsVisible="False"
              BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#16181F}">
 
@@ -10,7 +11,7 @@
         <viewmodels:MainViewModel />
     </ContentPage.BindingContext>
 
-    <Grid RowDefinitions="Auto, *">
+    <Grid RowDefinitions="Auto, *, Auto">
         <!-- NAGŁÓWEK WIADOMOŚCI Z IKONKĄ SKRZYNKI ODBIORCZEJ W PRAWYM GÓRNYM ROGU -->
         <Grid Grid.Row="0" Margin="20,40,20,10" ColumnDefinitions="*, Auto">
             <Label Grid.Column="0" Text="Wiadomości" FontSize="26" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}" VerticalOptions="Center"/>
@@ -49,21 +50,33 @@
                     <DataTemplate>
                         <Frame Margin="0,5,0,10" Padding="15" CornerRadius="15" BackgroundColor="{AppThemeBinding Light=#E0E0E0, Dark=#1A1D24}" BorderColor="Transparent">
                             <Frame.GestureRecognizers>
-                                <TapGestureRecognizer Tapped="OnFriendChatTapped" CommandParameter="{Binding .}" />
+                                <TapGestureRecognizer Tapped="OnFriendChatTapped" CommandParameter="{Binding User}" />
                             </Frame.GestureRecognizers>
 
-                            <Grid ColumnDefinitions="Auto, *, Auto">
+                            <Grid ColumnDefinitions="Auto, Auto, *, Auto">
+                                <!-- Checkbox do zaznaczania -->
+                                <CheckBox Grid.Column="0"
+                                          Color="#FF5252"
+                                          IsChecked="{Binding IsSelected}"
+                                          IsVisible="{Binding Source={x:Reference MessagesPageNode}, Path=IsEditMode}"
+                                          VerticalOptions="Center"
+                                          Margin="0,0,10,0" />
+
                                 <!-- Awatar Znajomego -->
-                                <Frame Grid.Column="0" WidthRequest="50" HeightRequest="50" CornerRadius="25" BackgroundColor="{AppThemeBinding Light=#E0E0E0, Dark=#222731}" Padding="0" HasShadow="False" BorderColor="Transparent" VerticalOptions="Center">
-                                    <Image Source="{Binding ProfileImageSource}" Aspect="AspectFill" />
+                                <Frame Grid.Column="1" WidthRequest="50" HeightRequest="50" CornerRadius="25" BackgroundColor="{AppThemeBinding Light=#E0E0E0, Dark=#222731}" Padding="0" HasShadow="False" BorderColor="Transparent" VerticalOptions="Center">
+                                    <Image Source="{Binding User.ProfileImageSource}" Aspect="AspectFill" />
                                 </Frame>
 
-                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Margin="15,0,0,0">
-                                    <Label Text="{Binding FullName}" FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                                <VerticalStackLayout Grid.Column="2" VerticalOptions="Center" Margin="15,0,0,0">
+                                    <Label Text="{Binding User.FullName}" FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
                                     <Label Text="Kliknij, aby otworzyć czat" TextColor="{AppThemeBinding Light=#666666, Dark=#00E676}" FontSize="12" Margin="0,2,0,0"/>
                                 </VerticalStackLayout>
 
-                                <Image Grid.Column="2" Source="{AppThemeBinding Light=rightwhite.svg, Dark=rightdark.svg}" WidthRequest="22" HeightRequest="22" VerticalOptions="Center" />
+                                <Image Grid.Column="3"
+                                       Source="{AppThemeBinding Light=rightwhite.png, Dark=rightdark.png}"
+                                       IsVisible="{Binding Source={x:Reference MessagesPageNode}, Path=IsNotEditMode}"
+                                       WidthRequest="22" HeightRequest="22"
+                                       VerticalOptions="Center" />
                             </Grid>
                         </Frame>
                     </DataTemplate>
@@ -78,5 +91,38 @@
             <Label Text="Zaloguj się, aby pisać ze swoimi znajomymi." FontSize="14" TextColor="{AppThemeBinding Light=#666, Dark=#888}" HorizontalOptions="Center" HorizontalTextAlignment="Center" Margin="20,0"/>
             <Button Text="PRZEJDŹ DO LOGOWANIA" CornerRadius="25" HeightRequest="50" BackgroundColor="#00E676" TextColor="Black" FontAttributes="Bold" FontSize="14" Clicked="OnGoToLoginClicked" Margin="0,15,0,0" WidthRequest="250"/>
         </VerticalStackLayout>
+
+        <!-- DOLNY PASEK USUWANIA CZATÓW -->
+        <Grid Grid.Row="2" Padding="20,10,20,20" IsVisible="{Binding IsLoggedIn}">
+            <Button Text="Usuń wiadomości"
+                    TextColor="#FF5252"
+                    BackgroundColor="Transparent"
+                    BorderColor="#FF5252"
+                    BorderWidth="1"
+                    CornerRadius="15"
+                    HeightRequest="45"
+                    FontAttributes="Bold"
+                    Clicked="OnToggleEditModeClicked"
+                    IsVisible="{Binding Source={x:Reference MessagesPageNode}, Path=IsNotEditMode}" />
+
+            <Grid ColumnDefinitions="*, *" ColumnSpacing="10" IsVisible="{Binding Source={x:Reference MessagesPageNode}, Path=IsEditMode}">
+                <Button Grid.Column="0"
+                        Text="POTWIERDŹ USUNIĘCIE"
+                        BackgroundColor="#FF5252"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="15"
+                        HeightRequest="45"
+                        Clicked="OnConfirmDeleteChatsClicked" />
+                <Button Grid.Column="1"
+                        Text="ANULUJ"
+                        BackgroundColor="Transparent"
+                        TextColor="{AppThemeBinding Light=#666, Dark=#888}"
+                        FontAttributes="Bold"
+                        CornerRadius="15"
+                        HeightRequest="45"
+                        Clicked="OnCancelEditModeClicked" />
+            </Grid>
+        </Grid>
     </Grid>
 </ContentPage>

@@ -282,5 +282,41 @@ namespace Projekt_c4.Services
             }
             catch { return new List<ChatMessage>(); }
         }
+
+        public async Task RemoveFriendshipAsync(int user1Id, int user2Id)
+        {
+            try
+            {
+                var reqs = await firebaseClient
+                    .Child("FriendRequests")
+                    .OnceAsync<FriendRequest>();
+
+                var matches = reqs.Where(r =>
+                    (r.Object.SenderId == user1Id && r.Object.ReceiverId == user2Id) ||
+                    (r.Object.SenderId == user2Id && r.Object.ReceiverId == user1Id));
+
+                foreach (var match in matches)
+                {
+                    await firebaseClient
+                        .Child("FriendRequests")
+                        .Child(match.Key)
+                        .DeleteAsync();
+                }
+            }
+            catch { }
+        }
+
+        public async Task DeleteChatRoomAsync(int user1Id, int user2Id)
+        {
+            try
+            {
+                string roomId = GetChatRoomId(user1Id, user2Id);
+                await firebaseClient
+                    .Child("Chats")
+                    .Child(roomId)
+                    .DeleteAsync();
+            }
+            catch { }
+        }
     }
 }

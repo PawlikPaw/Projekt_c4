@@ -3,14 +3,19 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:viewmodels="clr-namespace:Projekt_c4.ViewModels"
              x:Class="Projekt_c4.Views.SavedRoutesPage"
+             x:Name="SavedRoutesPageNode"
              Shell.NavBarIsVisible="False"
              BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#16181F}">
 
-    <Grid RowDefinitions="Auto, *">
+    <ContentPage.BindingContext>
+        <viewmodels:MainViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto, *, Auto">
         <Label Grid.Row="0" Text="Zapisane Trasy" FontSize="26" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}" Margin="20,40,20,10"/>
 
-        <!-- Wyleciało zbugowane SelectionMode z CollectionView. Celowanie naprawione przez rzucenie twardego Click-targetu na całą ramkę (Frame)! -->
-        <CollectionView Grid.Row="1" ItemsSource="{Binding Workouts}" Margin="20,0,20,0" IsVisible="{Binding IsLoggedIn}">
+        <!-- LISTA TRAS -->
+        <CollectionView Grid.Row="1" x:Name="RoutesCollectionView" Margin="20,0,20,0" IsVisible="{Binding IsLoggedIn}">
             <!-- PUSTY STAN TRENINGÓW -->
             <CollectionView.EmptyView>
                 <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="15" Margin="0,100,0,0">
@@ -23,27 +28,52 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <Frame Margin="0,5,0,10" Padding="20" CornerRadius="15" BackgroundColor="{AppThemeBinding Light=#E0E0E0, Dark=#1A1D24}" BorderColor="Transparent">
-                        <Grid ColumnDefinitions="*, Auto, Auto, Auto">
-                            <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
-                                <Label Text="{Binding Title}" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
-                                <HorizontalStackLayout Spacing="5" IsVisible="{Binding IsDownloaded}" Margin="0,2,0,0">
+                        <Grid ColumnDefinitions="Auto, *, Auto, Auto, Auto">
+                            <!-- Checkbox do zaznaczania -->
+                            <CheckBox Grid.Column="0"
+                                      Color="#FF5252"
+                                      IsChecked="{Binding IsSelected}"
+                                      IsVisible="{Binding Source={x:Reference SavedRoutesPageNode}, Path=IsEditMode}"
+                                      VerticalOptions="Center"
+                                      Margin="0,0,10,0" />
+
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label Text="{Binding Workout.Title}" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                                <HorizontalStackLayout Spacing="5" IsVisible="{Binding Workout.IsDownloaded}" Margin="0,2,0,0">
                                     <Label Text="📥 Pobrana" FontSize="11" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#555555, Dark=#00E676}"/>
-                                    <Label Text="{Binding OriginalAuthor, StringFormat='(od: {0})'}" FontSize="11" TextColor="{AppThemeBinding Light=#666666, Dark=#888888}"/>
+                                    <Label Text="{Binding Workout.OriginalAuthor, StringFormat='(od: {0})'}" FontSize="11" TextColor="{AppThemeBinding Light=#666666, Dark=#888888}"/>
                                 </HorizontalStackLayout>
                             </VerticalStackLayout>
-                            <Image Grid.Column="1" Source="{AppThemeBinding Light=editwhite.png, Dark=editdark.png}" WidthRequest="22" HeightRequest="22" VerticalOptions="Center" Margin="0,0,15,0">
+
+                            <Image Grid.Column="2"
+                                   Source="{AppThemeBinding Light=editwhite.png, Dark=editdark.png}"
+                                   IsVisible="{Binding Source={x:Reference SavedRoutesPageNode}, Path=IsNotEditMode}"
+                                   WidthRequest="22" HeightRequest="22"
+                                   VerticalOptions="Center"
+                                   Margin="0,0,15,0">
                                 <Image.GestureRecognizers>
-                                    <TapGestureRecognizer Tapped="OnEditTapped" CommandParameter="{Binding .}" />
+                                    <TapGestureRecognizer Tapped="OnEditTapped" CommandParameter="{Binding Workout}" />
                                 </Image.GestureRecognizers>
                             </Image>
-                            <Image Grid.Column="2" Source="{AppThemeBinding Light=ikswhite.png, Dark=iksdark.png}" WidthRequest="22" HeightRequest="22" VerticalOptions="Center" Margin="0,0,15,0">
+
+                            <Image Grid.Column="3"
+                                   Source="{AppThemeBinding Light=ikswhite.png, Dark=iksdark.png}"
+                                   IsVisible="{Binding Source={x:Reference SavedRoutesPageNode}, Path=IsNotEditMode}"
+                                   WidthRequest="22" HeightRequest="22"
+                                   VerticalOptions="Center"
+                                   Margin="0,0,15,0">
                                 <Image.GestureRecognizers>
-                                    <TapGestureRecognizer Tapped="OnDeleteTapped" CommandParameter="{Binding .}" />
+                                    <TapGestureRecognizer Tapped="OnDeleteTapped" CommandParameter="{Binding Workout}" />
                                 </Image.GestureRecognizers>
                             </Image>
-                            <Image Grid.Column="3" Source="{AppThemeBinding Light=rightwhite.png, Dark=rightdark.png}" WidthRequest="24" HeightRequest="24" VerticalOptions="Center">
+
+                            <Image Grid.Column="4"
+                                   Source="{AppThemeBinding Light=rightwhite.png, Dark=rightdark.png}"
+                                   IsVisible="{Binding Source={x:Reference SavedRoutesPageNode}, Path=IsNotEditMode}"
+                                   WidthRequest="24" HeightRequest="24"
+                                   VerticalOptions="Center">
                                 <Image.GestureRecognizers>
-                                    <TapGestureRecognizer Tapped="OnRouteTapped" CommandParameter="{Binding .}" />
+                                    <TapGestureRecognizer Tapped="OnRouteTapped" CommandParameter="{Binding Workout}" />
                                 </Image.GestureRecognizers>
                             </Image>
                         </Grid>
@@ -59,5 +89,38 @@
             <Label Text="Zaloguj się, aby zapisywać i przeglądać swoje biegi." FontSize="14" TextColor="{AppThemeBinding Light=#666, Dark=#888}" HorizontalOptions="Center" HorizontalTextAlignment="Center" Margin="20,0"/>
             <Button Text="PRZEJDŹ DO LOGOWANIA" CornerRadius="25" HeightRequest="50" BackgroundColor="#00E676" TextColor="Black" FontAttributes="Bold" FontSize="14" Clicked="OnGoToLoginClicked" Margin="0,15,0,0" WidthRequest="250"/>
         </VerticalStackLayout>
+
+        <!-- DOLNY PASEK USUWANIA TRAS -->
+        <Grid Grid.Row="2" Padding="20,10,20,20" IsVisible="{Binding IsLoggedIn}">
+            <Button Text="Usuń trasy"
+                    TextColor="#FF5252"
+                    BackgroundColor="Transparent"
+                    BorderColor="#FF5252"
+                    BorderWidth="1"
+                    CornerRadius="15"
+                    HeightRequest="45"
+                    FontAttributes="Bold"
+                    Clicked="OnToggleEditModeClicked"
+                    IsVisible="{Binding Source={x:Reference SavedRoutesPageNode}, Path=IsNotEditMode}" />
+
+            <Grid ColumnDefinitions="*, *" ColumnSpacing="10" IsVisible="{Binding Source={x:Reference SavedRoutesPageNode}, Path=IsEditMode}">
+                <Button Grid.Column="0"
+                        Text="POTWIERDŹ USUNIĘCIE"
+                        BackgroundColor="#FF5252"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="15"
+                        HeightRequest="45"
+                        Clicked="OnConfirmDeleteRoutesClicked" />
+                <Button Grid.Column="1"
+                        Text="ANULUJ"
+                        BackgroundColor="Transparent"
+                        TextColor="{AppThemeBinding Light=#666, Dark=#888}"
+                        FontAttributes="Bold"
+                        CornerRadius="15"
+                        HeightRequest="45"
+                        Clicked="OnCancelEditModeClicked" />
+            </Grid>
+        </Grid>
     </Grid>
 </ContentPage>
