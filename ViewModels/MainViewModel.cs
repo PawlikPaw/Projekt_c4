@@ -22,6 +22,8 @@ namespace Projekt_c4.ViewModels
 
         public ObservableCollection<Workout> Workouts { get; set; } = new ObservableCollection<Workout>();
 
+        public IEnumerable<Workout> RecentWorkouts => Workouts.Where(w => !w.IsDownloaded);
+
         // Zmienna trzymająca imię aktualnie zalogowanego użytkownika
         private string _currentUserName = "Biegaczu";
         public string CurrentUserName
@@ -184,6 +186,7 @@ namespace Projekt_c4.ViewModels
                 }
             }
             TotalSteps = stepsSum;
+            OnPropertyChanged(nameof(RecentWorkouts));
         }
 
         public async Task DeleteWorkoutAsync(Workout workout)
@@ -201,6 +204,7 @@ namespace Projekt_c4.ViewModels
                 TotalSteps -= (int)(workout.DistanceKm * 1300);
                 if (TotalSteps < 0) TotalSteps = 0;
             }
+            OnPropertyChanged(nameof(RecentWorkouts));
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;

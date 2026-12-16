@@ -28,6 +28,7 @@ namespace Projekt_c4.Views
             var myWorkouts = myId > 0 ? await App.FirebaseCloud.PullWorkoutsAsync(myId) : new List<Workout>();
 
             var allWorkouts = cloudWorkouts
+                .Where(w => !w.IsDownloaded)
                 .GroupBy(w => new { w.Date, w.DistanceKm })
                 .Select(g => g.First())
                 .ToList();
